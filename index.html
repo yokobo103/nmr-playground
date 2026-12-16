@@ -123,6 +123,17 @@
       .deriv-btn .dtrait{ display:block; font-size:11.5px; color:var(--sub); line-height:1.5; margin-top:3px; }
       .deriv-btn.on{ background:#fff; border-color:#ea580c; box-shadow:0 3px 10px rgba(234,88,12,.16); }
       .deriv-btn.on .dname{ color:#c2410c; }
+      /* phenyl is not the next step in the pull series: a full-width
+         strip below it, in the ring-current purple */
+      .deriv-btn.phenyl{
+        grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:baseline;
+        gap:2px 14px; border-color:#c4b5fd; background:#f5f3ff; min-height:0;
+      }
+      .deriv-btn.phenyl .dtrait{ margin-top:0; }
+      .deriv-btn.phenyl.on{ border-color:#7c3aed; box-shadow:0 3px 10px rgba(124,58,237,.18); }
+      .deriv-btn.phenyl.on .dname{ color:#6d28d9; }
+      .deriv-ring-link{ border-color:#c4b5fd; background:#f5f3ff; color:#6d28d9; }
+      #derivCard > #derivName{ margin-top:auto; padding-top:10px; }
       @media (max-width:920px){ .deriv-row{ grid-template-columns:repeat(3,1fr); } }
       @media (max-width:560px){ .deriv-row{ grid-template-columns:1fr 1fr; } }
       /* integral card */
@@ -265,6 +276,18 @@
       .gchip .gmeta{ font-size:11.5px; color:var(--sub); line-height:1.35; }
       .gchip.on{ background:#fff; box-shadow:0 3px 12px rgba(30,58,95,.14); }
       .spec-foot{ font-size:11.5px; color:var(--sub); line-height:1.6; margin:8px 0 0; }
+      /* chapter 1 draws every group as one equal-height line: say so
+         right above the spectrum, where the peaks are read */
+      .pos-only-note{
+        border:1.5px solid #fdba74; background:#fff7ed; color:#7c2d12;
+        border-radius:10px; padding:7px 11px; margin:2px 0 6px;
+        font-size:12.5px; line-height:1.55;
+      }
+      .pos-only-note .pon-lab{
+        display:inline-block; background:#ea580c; color:#fff; font-weight:700;
+        font-size:11.5px; border-radius:999px; padding:1px 9px; margin-right:8px;
+        white-space:nowrap;
+      }
       /* console grid */
       .console-grid{
         display:grid; grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr);
@@ -579,6 +602,7 @@
       .cr-labels, .cr-atoms, .cr-bond-labs{ display:grid; grid-template-columns:56px 1fr 52px 1fr 52px 1fr 56px; align-items:center; }
       .cr-labels{ margin-top:2px; }
       .cr-labels span{ font-size:12.5px; font-weight:700; text-align:center; line-height:1.4; white-space:nowrap; }
+      .cr-labels small{ display:block; font-size:10.5px; font-weight:700; color:var(--sub); }
       .cr-lab-target{ grid-column:1; color:#c2410c; }
       .cr-lab-neighbor{ grid-column:7; color:#1d4ed8; }
       .cr-atoms{ position:relative; margin-top:36px; }
@@ -1245,12 +1269,46 @@
       .ex-head .ex-formula{ font-size:14px; color:var(--sub); font-weight:700; }
       .ex-head .ex-cond{ font-size:12.5px; color:var(--sub); margin-left:auto; text-align:right; line-height:1.6; }
       .ex-intro{ font-size:14px; line-height:1.75; margin:8px 0 0; }
-      .ex-grid{ display:grid; grid-template-columns:340px 1fr; gap:16px; margin-top:12px; align-items:start; }
+      .ex-grid{ display:grid; grid-template-columns:340px 1fr; gap:16px; margin-top:12px; align-items:stretch; }
       .ex-struct-box, .ex-spec-box{
         border:1px solid var(--line); border-radius:12px; padding:10px 12px; background:#fbfcfe;
+        display:flex; flex-direction:column; min-width:0;
       }
       .ex-box-lab{ font-size:12px; font-weight:700; color:var(--sub); margin:0 0 4px; }
       .ex-struct-box svg, .ex-spec-box svg{ display:block; width:100%; height:auto; }
+      #exStruct{ flex:1 1 auto; display:flex; align-items:center; }
+      #exStruct svg{ width:100%; }
+      /* the selected peak's letter lives on the structure side too, as a
+         draggable badge; placed letters stay pinned where put */
+      .ex-struct-status{
+        display:flex; align-items:center; gap:9px; min-height:38px;
+        width:fit-content; max-width:100%;
+        border:1.5px dashed #b9cbe2; border-radius:11px; background:#fff;
+        padding:5px 10px 5px 6px; margin:2px 0 6px;
+        font-size:12.5px; font-weight:700; line-height:1.45;
+      }
+      .ex-struct-status .ex-status-sub{ font-weight:400; color:var(--sub); font-size:11.5px; }
+      .ex-letter-badge{
+        flex:none; width:30px; height:30px; border-radius:50%;
+        display:inline-flex; align-items:center; justify-content:center;
+        color:#fff; font-size:15px; font-weight:700; line-height:1;
+        border:2.5px solid #fff; box-shadow:0 2px 8px rgba(30,58,95,.28);
+      }
+      .ex-letter-badge.draggable{ cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; }
+      .ex-letter-badge.draggable:active{ cursor:grabbing; }
+      .ex-letter-badge.inline{ width:24px; height:24px; font-size:13px; vertical-align:-6px; margin-right:2px; }
+      .ex-drag-ghost{
+        position:fixed; left:0; top:0; z-index:999; pointer-events:none;
+        width:38px; height:38px; border-radius:50%;
+        display:flex; align-items:center; justify-content:center;
+        color:#fff; font-size:18px; font-weight:700; line-height:1;
+        border:3px solid #fff; box-shadow:0 8px 22px rgba(30,58,95,.4);
+      }
+      .ex-part.drop-hover .ex-halo{ opacity:.34 !important; stroke:#1d4ed8; stroke-width:2.4; stroke-dasharray:none; }
+      .ex-struct-box.drop-ready{ border-color:#93c5fd; box-shadow:0 0 0 3px rgba(59,130,246,.16); }
+      .ex-hit{ touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none; }
+      .ex-hit:active{ cursor:grabbing; }
+      .ex-hit:focus{ outline:none; stroke:#1d4ed8; stroke-width:2; stroke-dasharray:5 4; }
       .ex-bond{ stroke:#334155; stroke-width:2.6; stroke-linecap:round; fill:none; }
       .ex-bond-thin{ stroke:#334155; stroke-width:2; stroke-linecap:round; fill:none; }
       .ex-atom{
@@ -1258,8 +1316,17 @@
         paint-order:stroke; stroke:#fbfcfe; stroke-width:5px;
       }
       .ex-atom-sm{ font-size:14.5px; }
-      .ex-halo{ fill:var(--hl,#2563eb); opacity:0; pointer-events:all; }
+      .ex-halo{ fill:var(--hl,#2563eb); opacity:0; pointer-events:none; }
+      .ex-hitarea{ fill:transparent; pointer-events:all; }
+      .ex-part-dot{ fill:var(--hl,#2563eb); opacity:0; pointer-events:none; }
+      .ex-part.hl .ex-part-dot{ opacity:.95; }
+      .ex-bond-inner{ stroke:#334155; stroke-width:2.2; stroke-linecap:round; fill:none; }
+      .ex-atom-o{ fill:#c2410c; }
+      .ex-atom-n{ fill:#1d4ed8; }
+      .ex-atom{ pointer-events:none; }
       .ex-part{ cursor:pointer; }
+      .ex-part:focus{ outline:none; }
+      .ex-part:focus .ex-halo{ opacity:.3; stroke:#1d4ed8; stroke-width:2.4; stroke-dasharray:none; }
       .ex-part.candidate .ex-halo{ opacity:.10; stroke:#2563eb; stroke-width:1.6; stroke-dasharray:4 3; }
       .ex-part.candidate:hover .ex-halo{ opacity:.22; }
       .ex-part.wrongpart{ opacity:.45; }
@@ -1267,37 +1334,19 @@
       .ex-part.hl .ex-halo{ opacity:.22; }
       .ex-part.hl .ex-bond, .ex-part.hl .ex-bond-thin{ stroke:var(--hl,#2563eb); stroke-width:4; }
       .ex-part.hl .ex-atom{ fill:var(--hl,#2563eb); }
-      .ex-spec-note{ font-size:12px; color:var(--sub); line-height:1.65; margin:6px 0 0; }
-      .ex-peaks{ display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }
-      .ex-peak-chip{
-        appearance:none; border:2px solid var(--line); background:#fff; border-radius:99px;
-        padding:6px 13px; font:inherit; font-size:13px; font-weight:700; cursor:pointer; min-height:38px;
-      }
-      .ex-peak-chip .ex-chip-sub{ font-weight:400; color:var(--sub); font-size:12px; margin-left:5px; }
-      .ex-peak-chip.on{ border-color:var(--blue); background:#eff5ff; color:var(--blue); }
-      .ex-peak-chip.solved{ border-color:#2f9e6e; background:#f0faf4; color:#157347; }
-      .ex-panel{
-        margin-top:12px; border:1px solid #c9dcf5; background:#f4f8fe;
-        border-radius:12px; padding:13px 15px;
-      }
-      .ex-panel-q{ font-size:14.5px; line-height:1.7; margin:0; }
-      .ex-choices{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
-      .ex-choice{
-        appearance:none; border:2px solid var(--line); background:#fff; border-radius:11px;
-        padding:8px 14px; font:inherit; font-size:13.5px; font-weight:700; cursor:pointer; min-height:42px;
-      }
-      .ex-choice:hover{ border-color:#b9cbe2; }
-      .ex-choice.right{ border-color:#2f9e6e; background:#e7f6ee; color:#157347; }
-      .ex-choice.wrong{ border-color:#f0b4b4; background:#fdf1f1; color:#b91c1c; opacity:.75; }
-      .ex-feedback{ font-size:13.5px; line-height:1.75; margin:10px 0 0; }
+      .ex-spec-note{ font-size:12px; color:var(--sub); line-height:1.65; margin:auto 0 0; padding-top:6px; }
+      .ex-spec-note p{ margin:0; }
+      .ex-spec-note details{ margin-top:2px; }
+      .ex-spec-note summary{ cursor:pointer; font-weight:700; color:var(--blue); padding:4px 0; }
+      .ex-spec-note details p{ margin:2px 0 4px; }
+      .ex-panel{ margin-top:10px; }
+      .ex-panel:empty{ display:none; }
+      .ex-feedback{ font-size:13.5px; line-height:1.75; margin:0; }
       .ex-feedback.good{ color:#157347; font-weight:700; }
       .ex-feedback.bad{ color:#b91c1c; }
       .ex-why{ font-size:13.5px; line-height:1.75; margin:8px 0 0; }
       .ex-tools{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:14px; }
-      .ex-progress{ font-size:13.5px; font-weight:700; }
-      .ex-progress-wrap{ display:flex; align-items:center; gap:10px; margin-right:auto; min-width:min(320px,100%); }
-      .ex-progress-track{ flex:1; height:9px; border-radius:99px; background:#e2e8f0; overflow:hidden; min-width:90px; }
-      .ex-progress-fill{ height:100%; border-radius:99px; background:#2f9e6e; transition:width .25s ease; }
+      .ex-tools .ex-btn.primary{ margin-left:auto; }
       .ex-btn{
         appearance:none; border:2px solid var(--line); background:#fff; border-radius:11px;
         padding:9px 16px; font:inherit; font-size:13.5px; font-weight:700; cursor:pointer; min-height:44px;
@@ -1305,6 +1354,8 @@
       .ex-btn:hover{ border-color:#b9cbe2; }
       .ex-btn.primary{ background:var(--blue); border-color:var(--blue); color:#fff; }
       .ex-btn.primary:hover{ background:#1a44bb; }
+      .ex-btn:disabled{ opacity:.45; cursor:default; }
+      .ex-btn.primary:disabled{ background:#94a9c4; border-color:#94a9c4; }
       .ex-hint{ margin-top:12px; font-size:13.5px; line-height:1.75; }
       .ex-hint summary{ cursor:pointer; font-weight:700; color:var(--blue); min-height:2rem; }
       .ex-hint p{ margin:4px 0 0; color:#3d4c63; }
@@ -1327,7 +1378,6 @@
         .ex-select{ grid-template-columns:repeat(3,1fr); gap:6px; }
         .ex-card{ padding:12px; }
         .ex-head .ex-cond{ margin-left:0; text-align:left; width:100%; }
-        .ex-choice{ flex:1 1 44%; }
       }
     </style>
     <style>
@@ -1337,6 +1387,13 @@
          detail under the molecule. Heights follow the viewport so
          spectrum-to-molecule fits one screen at 800-900px tall.
          The block lab keeps its shelves beside the molecule.
+
+         Equal-height rule: cards that sit side by side share the
+         exact same outer height and bottom edge. The two monitors
+         are both --monitor-h tall (their chart / model area flexes
+         to fill the card), and the operation card and the detail
+         column stretch to the same row height, with the detail
+         column's last visible card absorbing the difference.
          ============================================================ */
       @media (min-width:921px){
         #mainMode .card{ padding:12px 14px 13px; }
@@ -1352,7 +1409,27 @@
         .spec-foot{ font-size:11px; line-height:1.55; margin-top:6px; }
         .deriv-btn{ min-height:54px; }
         .preset-btn{ min-height:46px; }
-        /* exercise : structure + spectrum inside the first screen */
+        /* molecule card + detail column stretch together wherever
+           they sit side by side (921-1023px console, block lab) */
+        .console-grid{ align-items:stretch; }
+        .console-grid.app-layout .detail-col{ align-items:stretch; }
+        .mol-card{ display:flex; flex-direction:column; }
+        .mol-card .mol-wrap{ flex:1 1 auto; min-height:240px; }
+        .shelf-side{ display:flex; flex-direction:column; }
+        .shelf-side .dict-btn{ margin-top:auto; }
+        .shelf-side .block-dict{ margin-top:8px; }
+        .detail-col > .card:not([hidden]):not(:has(~ .card:not([hidden]))){
+          flex:1 1 auto;
+        }
+        /* stretched detail cards pin their footer element to the
+           bottom edge instead of leaving a blank tail */
+        .detail-col > .card{ display:flex; flex-direction:column; }
+        #shiftCard .dt-stats{ margin-bottom:12px; }
+        #shiftCard:has(> #whyPanel[hidden]) .why-btn{ margin-top:auto; }
+        #envCard .env-foot{ margin-top:auto; }
+        #splitCard #splitTapNote{ margin-top:auto; padding-top:10px; }
+        /* exercise : structure + spectrum inside the first screen,
+           boxes stretched to one height */
         .ex-wrap{ margin-top:10px; }
         .ex-read{ margin-bottom:7px; }
         .ex-select{ margin-bottom:9px; }
@@ -1370,27 +1447,49 @@
       }
       @media (min-width:1024px){
         #mainMode{
-          display:grid; align-items:start;
+          --monitor-h:calc(clamp(290px,34vh,420px) + 118px);
+          display:grid; align-items:stretch;
           grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
-          /* first row is the monitors' height, so operation / detail
-             start below them instead of sliding underneath */
-          grid-template-rows:calc(clamp(290px,34vh,420px) + 118px) auto;
+          /* first row is exactly the monitors' height, so operation /
+             detail start below them instead of sliding underneath */
+          grid-template-rows:var(--monitor-h) auto;
           grid-template-areas:"spec mol" "op detail";
           gap:12px 14px;
         }
+        /* chapter 3 shelf view has two operation cards on the left
+           (root explanation + coupling shelf): stack them in their
+           own rows and let the detail column span both, so the left
+           stack and the right column still end on the same edge */
+        #mainMode:has(> #shelfCard:not([hidden])){
+          grid-template-rows:var(--monitor-h) auto auto;
+          grid-template-areas:"spec mol" "op detail" "op2 detail";
+        }
         #mainMode > .card{ margin:0; min-width:0; }
         .console-grid{ display:contents; }
-        #mainMode .spec-card{
-          grid-area:spec; grid-row:1 / 3; position:sticky; top:10px; z-index:30;
+        #mainMode .spec-card, #mainMode .mol-card{
+          height:var(--monitor-h); align-self:start;
+          display:flex; flex-direction:column;
+          position:sticky; top:10px;
           box-shadow:0 8px 22px rgba(30,58,95,.10);
         }
-        #mainMode .mol-card{
-          grid-area:mol; grid-row:1 / 3; position:sticky; top:10px; z-index:20;
-          min-width:0; box-shadow:0 8px 22px rgba(30,58,95,.10);
-        }
+        #mainMode .spec-card{ grid-area:spec; grid-row:1 / 3; z-index:30; }
+        #mainMode .mol-card{ grid-area:mol; grid-row:1 / 3; z-index:20; min-width:0; }
+        #mainMode:has(> #shelfCard:not([hidden])) .spec-card,
+        #mainMode:has(> #shelfCard:not([hidden])) .mol-card{ grid-row:1 / 4; }
+        /* chart and model areas flex so both cards fill --monitor-h
+           exactly, whatever the captions and chips wrap to */
+        #mainMode .spec-card #specMain{ flex:1 1 auto; min-height:140px; }
         #coupleRootCard, #ringCard, #substCard, #derivCard,
-        #roofCard, #blockCard, #advCard, #shelfCard{ grid-area:op; }
-        .detail-col{ grid-area:detail; min-width:0; gap:12px; }
+        #roofCard, #blockCard, #advCard, #shelfCard{
+          grid-area:op; align-self:stretch;
+        }
+        #shelfCard{ grid-area:op2; }
+        .detail-col{ grid-area:detail; align-self:stretch; min-width:0; gap:12px; }
+        /* operation cards that stretch pin their last line to the
+           bottom edge */
+        #derivCard, #shelfCard{ display:flex; flex-direction:column; }
+        #derivCard > .note:last-child{ margin-top:auto; padding-top:10px; }
+        #shelfCard .shelf-row{ margin-top:auto; padding-top:10px; }
         /* narrower operation column: reflow its inner grids */
         .deriv-row{ grid-template-columns:repeat(3,1fr); }
         .shelf-row{ grid-template-columns:repeat(2,1fr); }
@@ -1402,36 +1501,52 @@
         /* block lab : shelves stay left / right of the molecule */
         body[data-room="app"] #mainMode{ display:block; }
         body[data-room="app"] .console-grid{ display:grid; margin-top:12px; }
-        body[data-room="app"] .spec-card{ position:sticky; }
+        body[data-room="app"] .spec-card{
+          position:sticky; height:auto; display:block;
+        }
         body[data-room="app"] #blockCard{ margin-top:12px; }
         body[data-room="app"] #specMain{ height:clamp(140px,18vh,190px); }
-        body[data-room="app"] #mainMode .mol-card{ position:static; grid-row:auto; }
+        body[data-room="app"] #mainMode .mol-card{
+          position:static; grid-row:auto; height:auto; align-self:stretch;
+        }
       }
       /* block lab on a wide PC: spectrum + presets on the left,
-         shelves flanking the molecule on the right, one screen tall */
+         shelves flanking the molecule on the right, one screen tall.
+         The spectrum card and the shelf / molecule row share one
+         height, and the preset card and the detail column below
+         them end on the same bottom edge. */
       @media (min-width:1240px){
         body[data-room="app"] #mainMode{
-          display:grid; align-items:start;
+          --app-row-h:calc(clamp(270px,34vh,380px) + 130px);
+          display:grid; align-items:stretch;
           grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
           grid-template-areas:"spec console" "block console";
-          grid-template-rows:calc(clamp(150px,19vh,200px) + 205px) auto;
+          grid-template-rows:var(--app-row-h) auto;
           gap:12px 14px;
         }
-        body[data-room="app"] .spec-card{ grid-area:spec; grid-row:auto; }
-        body[data-room="app"] #blockCard{ grid-area:block; margin-top:0; }
+        body[data-room="app"] .spec-card{
+          grid-area:spec; grid-row:auto; height:var(--app-row-h);
+          display:flex; flex-direction:column;
+        }
+        body[data-room="app"] .spec-card #specMain{ flex:1 1 auto; min-height:120px; }
+        body[data-room="app"] #blockCard{
+          grid-area:block; margin-top:0; align-self:stretch;
+          display:flex; flex-direction:column;
+        }
         body[data-room="app"] .console-grid{
-          grid-area:console; margin-top:0;
+          grid-area:console; margin-top:0; align-self:stretch;
           grid-template-columns:178px minmax(0,1fr) 178px;
+          grid-template-rows:var(--app-row-h) 1fr;
         }
         body[data-room="app"] .console-grid.app-layout .detail-col{
-          grid-template-columns:1fr;
+          display:flex; flex-direction:column;
         }
         body[data-room="app"] #specMain{ height:clamp(150px,19vh,200px); }
         body[data-room="app"] .mol-wrap{ height:clamp(270px,34vh,380px); }
         body[data-room="app"] .shelf-side .bchip{ min-height:37px; padding:3px 7px 3px 4px; gap:6px; }
         body[data-room="app"] .shelf-side .bchip .bname{ font-size:12.5px; }
         body[data-room="app"] .shelf-side .shelf-note{ display:none; }
-        body[data-room="app"] .shelf-side .dict-btn{ margin-top:7px; min-height:34px; }
+        body[data-room="app"] .shelf-side .dict-btn{ margin-top:auto; min-height:34px; }
       }
       @media (min-width:921px) and (max-height:920px){
         .doc-head{ padding-top:16px; }
@@ -1442,6 +1557,579 @@
         .mol-cloud-note{ display:none; }
         .ex-intro{ font-size:13px; }
       }
+    </style>
+    <style>
+      /* ============================================================
+         COMPACT PASS : spectrum wide + thin, molecule smaller, the
+         space handed back to text and controls. Coupling-onward
+         chapters (ch3-ch6, adv) drop the fixed two-monitor console:
+         only a thin spectrum stays resident at the top and the body
+         scrolls. The block lab gets its own layout so the shelves
+         and the molecule are never squeezed. Side-by-side cards
+         keep one outer height / bottom edge throughout.
+         ============================================================ */
+      /* entrance + chapter head, tighter */
+      .doc-head{ padding-top:14px; gap:10px 40px; }
+      .doc-title{ font-size:28px; }
+      .doc-sub{ font-size:14px; margin-top:3px; }
+      .route-lead{ font-size:12.5px; line-height:1.6; margin-top:7px; }
+      .room-btn{ padding:5px 6px; min-height:32px; }
+      .room-btn .rname{ font-size:13.5px; }
+      .room-head{ margin-top:11px; padding-top:11px; gap:4px 36px; }
+      .room-title{ font-size:23px; }
+      .room-takeaway{ font-size:14.5px; line-height:1.55; margin-top:5px; }
+      .room-feature{ font-size:12.5px; line-height:1.6; }
+      .modeseg{ margin-top:7px; }
+      .modeseg button{ min-height:34px; padding:5px 12px; font-size:13px; }
+      .chapter-foot, .summary-card{ margin-top:11px; }
+      .cf-card{ padding:10px 14px; }
+      .cf-line{ font-size:13px; line-height:1.6; }
+      .cf-next{ min-height:40px; padding:8px 16px; font-size:13.5px; }
+      .room-nav{ margin-top:12px; }
+      .room-nav .room-btn{ min-height:32px; padding:5px 11px; }
+
+      /* cards + controls, tighter but readable */
+      #mainMode{ padding:9px 14px 2px; }
+      #mainMode .card{ padding:10px 12px 11px; border-radius:12px; }
+      #mainMode .card h2{ margin-bottom:7px; font-size:11.5px; }
+      .spec-title, .mol-title, .block-title, .roof-title, .ring-title, .cr-title{ font-size:14.5px; }
+      .spec-hint, .mol-hint{ font-size:11px; }
+      .gchips{ gap:6px; margin-top:4px; }
+      .gchip{ flex:1 1 118px; min-height:40px; padding:4px 9px; gap:7px; border-radius:10px; }
+      .gchip .cdot{ width:11px; height:11px; }
+      .gchip .glab{ font-size:14px; }
+      .gchip .gmeta{ font-size:10.5px; }
+      .spec-foot{ font-size:10.5px; line-height:1.55; margin-top:5px; }
+      .mol-wrap{ margin-top:6px; border-radius:10px; }
+      .mol-legend{ left:8px; bottom:8px; padding:5px 9px; font-size:10.5px; line-height:1.55; }
+      .mol-sel{ top:8px; left:8px; padding:4px 10px; font-size:11.5px; }
+      .note{ font-size:11.5px; line-height:1.6; margin-top:7px; }
+      .dt-name{ font-size:18px; }
+      .dt-sub{ font-size:12px; }
+      .dt-stats{ gap:6px; margin-top:8px; }
+      .stat{ padding:5px 9px; font-size:11px; }
+      .stat b{ font-size:13.5px; }
+      .dt-desc{ font-size:12.5px; line-height:1.65; margin-top:8px; }
+      .why-btn{ min-height:38px; padding:7px 12px; font-size:13px; margin-top:9px; }
+      .meter-row{ margin-top:8px; }
+      .meter{ height:8px; }
+      .contrib{ margin-top:9px; padding-top:8px; }
+      .crow{ margin-top:4px; font-size:12px; }
+      .deriv-row{ gap:6px; margin-top:8px; }
+      .deriv-btn{ min-height:48px; padding:6px 9px; border-radius:10px; }
+      .deriv-btn .dname{ font-size:13px; }
+      .deriv-btn .dtrait{ font-size:10.5px; line-height:1.45; }
+      .preset-btn{ min-height:42px; padding:6px 10px; }
+      .shelf-btn{ min-height:50px; padding:7px 10px; }
+      .combo{ min-height:40px; padding:6px 10px; margin-bottom:5px; }
+      .int-row{ min-height:44px; padding:6px 10px; margin-bottom:6px; }
+      .nb-line{ font-size:13px; line-height:1.6; margin-bottom:8px; }
+      .env-row{ margin-bottom:9px; }
+      #mainMode input[type="range"]{ height:26px; }
+      .stepper button{ width:38px; height:38px; }
+      .roof-feature, .ring-lead, .cmap-read, .rel-read, .adv-read{ font-size:12.5px; line-height:1.65; }
+      .cr-lead{ font-size:14px; line-height:1.6; margin-top:6px; }
+      .ch5-sect{ margin-top:12px; padding-top:10px; }
+      .roof-cell canvas{ height:128px; }
+      .cmp-cell canvas{ height:104px; }
+      .cmp-ring svg{ width:80px; }
+      .cmp-trait{ font-size:11.5px; line-height:1.55; }
+      .ring-fig{ max-width:460px; margin-top:7px; }
+      .cmap-fig svg{ max-width:360px; }
+      .dd-fig svg{ max-width:340px; }
+      .adv-solv-panel{ padding:7px 9px; }
+      .ex-sel-btn{ min-height:46px; padding:5px 4px; }
+      .ex-sel-btn .ex-sel-name{ font-size:12.5px; white-space:nowrap; }
+      .ex-card{ padding:12px 14px; }
+
+      /* explanation overlay over the whole molecule card */
+      .mol-card{ position:relative; scroll-margin-top:196px; }
+      .why-overlay{
+        position:absolute; inset:0; z-index:6; border-radius:12px;
+        background:#fff; display:flex; flex-direction:column; overflow:hidden;
+      }
+      .why-overlay-head{
+        flex:none; display:flex; align-items:center; gap:8px;
+        padding:9px 12px; border-bottom:1px solid var(--line); background:#f4f8fd;
+      }
+      .why-overlay-title{ font-size:14px; font-weight:700; color:var(--blue); }
+      .why-overlay-group{ font-size:12px; font-weight:700; color:var(--sub); min-width:0;
+        white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .why-close-btn{
+        margin-left:auto; flex:none; appearance:none; cursor:pointer; font:inherit;
+        border:1.5px solid #c3d2e4; background:#fff; color:var(--blue);
+        border-radius:9px; padding:5px 12px; font-size:12.5px; font-weight:700; min-height:34px;
+      }
+      .why-overlay-body{ flex:1 1 auto; min-height:0; overflow-y:auto; padding:4px 14px 12px;
+        overscroll-behavior:contain; }
+      .why-overlay-body .meter-row:first-child{ margin-top:10px; }
+
+      /* block-lab shelves: names never wrap */
+      .shelf-side .bchip .bname{ white-space:nowrap; }
+      .shelf-side .shelf-group{ white-space:nowrap; }
+      .shelf-side .shelf-head{ flex-wrap:nowrap; white-space:nowrap; }
+
+      @media (min-width:921px){
+        #specMain{ height:clamp(150px,20vh,205px); }
+        .mol-wrap{ height:clamp(250px,30vh,340px); }
+        .gchip{ min-height:38px; }
+        .deriv-btn{ min-height:48px; }
+        .preset-btn{ min-height:42px; }
+      }
+      /* light chapters (1-2): compact side-by-side console kept */
+      @media (min-width:1024px){
+        body[data-room="ch1"] #mainMode, body[data-room="ch2"] #mainMode{
+          --monitor-h:calc(clamp(240px,29vh,330px) + 92px);
+          grid-template-columns:minmax(0,1.24fr) minmax(0,.76fr);
+          gap:10px 12px;
+        }
+        body[data-room="ch1"] .mol-wrap, body[data-room="ch2"] .mol-wrap{
+          height:clamp(240px,29vh,330px);
+        }
+        body[data-room="ch1"] .deriv-row{ grid-template-columns:repeat(5,1fr); }
+        body[data-room="ch1"] .mol-card, body[data-room="ch2"] .mol-card{ scroll-margin-top:10px; }
+      }
+      /* thin resident spectrum: chart wide on the left, chips + note
+         in a side column, so the sticky card stays short */
+      @media (min-width:1024px){
+        body[data-room="ch3"] #mainMode .spec-card,
+        body[data-room="ch4"] #mainMode .spec-card,
+        body[data-room="ch5"] #mainMode .spec-card,
+        body[data-room="ch6"] #mainMode .spec-card,
+        body[data-room="adv"] #mainMode .spec-card,
+        body[data-room="app"] #mainMode .spec-card{
+          display:grid; height:auto; align-self:start;
+          grid-template-columns:minmax(0,1fr) 330px;
+          grid-template-areas:"shead shead" "scan chips" "scan foot";
+          column-gap:12px; position:sticky; top:8px; z-index:30;
+          box-shadow:0 8px 22px rgba(30,58,95,.12);
+        }
+        body[data-room="ch3"] .spec-head, body[data-room="ch4"] .spec-head,
+        body[data-room="ch5"] .spec-head, body[data-room="ch6"] .spec-head,
+        body[data-room="adv"] .spec-head, body[data-room="app"] .spec-head{ grid-area:shead; }
+        body[data-room="ch3"] #specMain, body[data-room="ch4"] #specMain,
+        body[data-room="ch5"] #specMain, body[data-room="ch6"] #specMain,
+        body[data-room="adv"] #specMain, body[data-room="app"] #specMain{
+          grid-area:scan; height:136px; min-height:0; flex:none;
+        }
+        body[data-room="ch4"] #specMain, body[data-room="ch5"] #specMain,
+        body[data-room="ch6"] #specMain{ height:190px; }
+        body[data-room="ch3"] .gchips, body[data-room="ch4"] .gchips,
+        body[data-room="ch5"] .gchips, body[data-room="ch6"] .gchips,
+        body[data-room="adv"] .gchips, body[data-room="app"] .gchips{
+          grid-area:chips; display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:2px;
+        }
+        body[data-room="ch3"] .gchip, body[data-room="ch4"] .gchip,
+        body[data-room="ch5"] .gchip, body[data-room="ch6"] .gchip,
+        body[data-room="adv"] .gchip, body[data-room="app"] .gchip{
+          flex:none; min-height:36px; padding:3px 8px; min-width:0;
+        }
+        body[data-room="ch3"] .spec-foot, body[data-room="ch4"] .spec-foot,
+        body[data-room="ch5"] .spec-foot, body[data-room="ch6"] .spec-foot,
+        body[data-room="adv"] .spec-foot, body[data-room="app"] .spec-foot{
+          grid-area:foot; margin-top:6px;
+        }
+      }
+      @media (min-width:1024px){
+        body[data-room="ch3"] .gchip .glab, body[data-room="ch4"] .gchip .glab,
+        body[data-room="ch5"] .gchip .glab, body[data-room="ch6"] .gchip .glab,
+        body[data-room="adv"] .gchip .glab{ font-size:13px; }
+        /* chip meta duplicates the spectrum labels and detail stats;
+           dropping it keeps the resident spectrum genuinely thin */
+        body[data-room="ch3"] .gchip .gmeta, body[data-room="ch4"] .gchip .gmeta,
+        body[data-room="ch5"] .gchip .gmeta, body[data-room="ch6"] .gchip .gmeta,
+        body[data-room="adv"] .gchip .gmeta{ display:none; }
+        body[data-room="ch3"] .gchip br, body[data-room="ch4"] .gchip br,
+        body[data-room="ch5"] .gchip br, body[data-room="ch6"] .gchip br,
+        body[data-room="adv"] .gchip br{ display:none; }
+      }
+      /* heavy chapters: body scrolls under the thin spectrum; the
+         operation card takes the wide column, molecule + detail the
+         narrow one, both columns ending on the same bottom edge */
+      @media (min-width:1024px){
+        body[data-room="ch3"] #mainMode, body[data-room="ch4"] #mainMode,
+        body[data-room="ch5"] #mainMode, body[data-room="ch6"] #mainMode,
+        body[data-room="adv"] #mainMode{
+          grid-template-columns:minmax(0,1fr) minmax(340px,400px);
+          grid-template-rows:auto 1fr;
+          grid-template-areas:"spec spec" "op console";
+          gap:10px 12px;
+        }
+        body[data-room="ch3"] #mainMode:has(> #shelfCard:not([hidden])){
+          grid-template-rows:auto auto 1fr;
+          grid-template-areas:"spec spec" "op console" "op2 console";
+        }
+        body[data-room="ch3"] #mainMode .spec-card, body[data-room="ch4"] #mainMode .spec-card,
+        body[data-room="ch5"] #mainMode .spec-card, body[data-room="ch6"] #mainMode .spec-card,
+        body[data-room="adv"] #mainMode .spec-card{ grid-area:spec; grid-row:auto; }
+        body[data-room="ch3"] .console-grid, body[data-room="ch4"] .console-grid,
+        body[data-room="ch5"] .console-grid, body[data-room="ch6"] .console-grid,
+        body[data-room="adv"] .console-grid{
+          grid-area:console; display:flex; flex-direction:column; gap:10px;
+          min-width:0; align-self:stretch; margin-top:0;
+        }
+        body[data-room="ch3"] #mainMode .mol-card, body[data-room="ch4"] #mainMode .mol-card,
+        body[data-room="ch5"] #mainMode .mol-card, body[data-room="ch6"] #mainMode .mol-card,
+        body[data-room="adv"] #mainMode .mol-card{
+          grid-area:auto; grid-row:auto; height:auto; position:relative; flex:none;
+        }
+        body[data-room="ch3"] .mol-wrap, body[data-room="ch4"] .mol-wrap,
+        body[data-room="ch5"] .mol-wrap, body[data-room="ch6"] .mol-wrap,
+        body[data-room="adv"] .mol-wrap{ height:clamp(225px,27vh,295px); min-height:0; flex:none; }
+        body[data-room="ch3"] .mol-cloud-note, body[data-room="ch4"] .mol-cloud-note,
+        body[data-room="ch5"] .mol-cloud-note, body[data-room="ch6"] .mol-cloud-note,
+        body[data-room="adv"] .mol-cloud-note{ display:none; }
+        body[data-room="ch3"] .detail-col, body[data-room="ch4"] .detail-col,
+        body[data-room="ch5"] .detail-col, body[data-room="ch6"] .detail-col,
+        body[data-room="adv"] .detail-col{ flex:1 1 auto; gap:10px; }
+        /* wider operation column: inner grids spread back out */
+        body[data-room="ch6"] .cmp-grid{ grid-template-columns:repeat(5,1fr); gap:8px; }
+        body[data-room="ch3"] .cr-grid{ grid-template-columns:minmax(0,1.3fr) minmax(0,.85fr); }
+        body[data-room="ch3"] .shelf-row{ grid-template-columns:repeat(4,1fr); }
+      }
+      /* block lab, dedicated: thin spectrum on top, shelves at a
+         fixed readable width flanking a wide molecule, presets and
+         detail below ending on one bottom edge */
+      @media (min-width:921px){
+        body[data-room="app"] #mainMode{
+          display:grid; align-items:stretch;
+          grid-template-columns:238px minmax(0,1fr) 238px;
+          grid-template-areas:"spec spec spec" "shelfL mol shelfR" "block block block" "detail detail detail";
+          grid-template-rows:auto auto auto auto;
+          gap:10px 12px;
+        }
+        body[data-room="app"] .console-grid{ display:contents; }
+        body[data-room="app"] #mainMode .spec-card{
+          grid-area:spec; grid-row:auto; height:auto; position:sticky; top:8px; z-index:30;
+          display:grid; grid-template-columns:minmax(0,1fr) 330px;
+          grid-template-areas:"shead shead" "scan chips" "scan foot"; column-gap:12px;
+          box-shadow:0 8px 22px rgba(30,58,95,.12);
+        }
+        body[data-room="app"] .spec-head{ grid-area:shead; }
+        body[data-room="app"] #specMain{ grid-area:scan; height:128px; min-height:0; flex:none; }
+        body[data-room="app"] .gchips{
+          grid-area:chips; display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:2px;
+        }
+        body[data-room="app"] .gchip{ flex:none; min-height:36px; padding:3px 8px; min-width:0; }
+        body[data-room="app"] .spec-foot{ grid-area:foot; margin-top:6px; }
+        body[data-room="app"] .shelf-side-l{ grid-area:shelfL; }
+        body[data-room="app"] .shelf-side-r{ grid-area:shelfR; }
+        body[data-room="app"] #mainMode .mol-card{
+          grid-area:mol; grid-row:auto; height:auto; position:relative; align-self:stretch;
+        }
+        body[data-room="app"] .mol-wrap{ height:clamp(360px,46vh,470px); min-height:0; flex:none; }
+        body[data-room="app"] .mol-card .note{ margin-top:auto; padding-top:8px; }
+        body[data-room="app"] #blockCard{
+          grid-area:block; margin-top:0; align-self:stretch;
+          display:flex; flex-direction:column;
+        }
+        body[data-room="app"] .console-grid.app-layout .detail-col{
+          grid-area:detail; align-self:stretch; display:grid;
+          grid-template-columns:1fr 1fr; align-items:stretch; gap:10px;
+        }
+        body[data-room="app"] .shelf-side{ padding:10px 11px 11px; }
+        body[data-room="app"] .shelf-side .shelf-head{
+          font-size:14px; flex-wrap:wrap; white-space:normal; row-gap:1px;
+        }
+        body[data-room="app"] .shelf-side .shelf-cur{ flex-basis:100%; }
+        body[data-room="app"] .shelf-side .block-chips{ gap:4px; }
+        body[data-room="app"] .shelf-side .shelf-group{ margin:7px 0 4px; }
+        body[data-room="app"] .shelf-side .bchip{ min-height:36px; padding:2px 8px 2px 5px; gap:7px; }
+        body[data-room="app"] .shelf-side .bchip .bname{ font-size:13px; }
+        body[data-room="app"] .shelf-side .shelf-note{ display:none; }
+        body[data-room="app"] .gchip .glab{ font-size:13px; }
+        body[data-room="app"] .gchip .gmeta{ font-size:9.5px; letter-spacing:-.2px; }
+        body[data-room="app"] .spec-foot{ font-size:10px; }
+      }
+      @media (min-width:921px) and (max-width:1023px){
+        body[data-room="app"] #mainMode{ grid-template-columns:222px minmax(0,1fr) 222px; }
+        body[data-room="app"] #mainMode .spec-card{ grid-template-columns:minmax(0,1fr) 290px; }
+        .console-grid{ grid-template-columns:minmax(0,1fr) minmax(320px,.8fr); gap:10px; margin-top:10px; }
+        .mol-wrap{ height:clamp(240px,30vh,320px); }
+      }
+      /* narrow screens: same compacting, spectrum stays resident */
+      @media (max-width:920px){
+        .doc-head{ padding-top:12px; }
+        .doc-title{ font-size:25px; }
+        .room-title{ font-size:21px; }
+        #mainMode{ padding:8px 10px 2px; }
+        #mainMode .card{ padding:9px 11px 10px; }
+        .spec-card{ top:6px; }
+        #specMain{ height:132px; }
+        .spec-card.tol-zoom #specMain{ height:118px; }
+        .gchip{ min-height:40px; }
+        .mol-wrap{ height:300px; }
+        .mol-card{ scroll-margin-top:202px; }
+        .console-grid{ gap:9px; margin-top:9px; }
+        .detail-col{ gap:9px; }
+      }
+      @media (max-width:640px){
+        .doc-title{ font-size:23px; }
+        .route-lead{ font-size:11.5px; }
+        .room-head{ padding:10px 12px 0; margin-top:10px; }
+        .room-title{ font-size:20px; }
+        .room-takeaway{ font-size:13.5px; }
+        .room-feature{ font-size:11.5px; }
+        #specMain{ height:116px; }
+        .spec-card.tol-zoom #specMain{ height:92px; }
+        .spec-card.tol-zoom #insetStrip{ height:100px; }
+        .gchip{ min-height:38px; }
+        .mol-wrap{ height:272px; }
+        .mol-card{ scroll-margin-top:208px; }
+        .shelf-side .shelf-head{ flex-wrap:wrap; white-space:normal; }
+        .shelf-side .bchip{ gap:4px; padding:3px 5px 3px 3px; }
+        .shelf-side .bchip .bname{ font-size:10px; letter-spacing:-.3px; }
+        .shelf-side .shelf-group{ font-size:9px; letter-spacing:-.4px; }
+        .shelf-side .bchip .bmini{ width:20px; height:17px; }
+        .why-overlay-body{ padding:4px 12px 10px; }
+      }
+    </style>
+    <style>
+      /* ============================================================
+         MODEL VISIBILITY : nothing overlays the molecule. The
+         selection pill, legend and cloud note live under the model
+         (they used to cover the ring / methyl end), the molecule
+         column is wider from the start in the heavy chapters, and
+         the camera distance is fitted to each molecule's real
+         extent (labels included) in JS, so the whole molecule is
+         inside the frame at any width.
+         ============================================================ */
+      .mol-bar{
+        display:flex; flex-wrap:wrap; align-items:center; gap:5px 8px;
+        margin-top:7px;
+      }
+      .mol-sel{
+        position:static; pointer-events:none;
+        background:#f4f8fd; backdrop-filter:none;
+        border:1px solid var(--line); border-radius:999px; padding:3px 11px;
+        font-size:12px; font-weight:700; line-height:1.5;
+      }
+      .mol-spin-note{
+        position:static; pointer-events:none;
+        background:#fff5f5; backdrop-filter:none;
+        border:1.5px solid #f0b4b4; border-radius:999px; padding:3px 11px;
+        font-size:12px; font-weight:700; color:var(--ink); white-space:nowrap;
+        line-height:1.5;
+      }
+      .mol-field{
+        position:static; pointer-events:none;
+        background:rgba(124,58,237,.93); color:#fff; border-radius:999px;
+        padding:3px 11px; font-size:11.5px; font-weight:700; line-height:1.5;
+        max-width:none; text-align:left;
+      }
+      .mol-legend{
+        position:static; pointer-events:none;
+        display:flex; flex-wrap:wrap; gap:2px 14px;
+        background:none; backdrop-filter:none; border:0; border-radius:0;
+        padding:0; margin-top:6px;
+        font-size:11px; line-height:1.6; color:var(--ink);
+      }
+      .mol-cloud-note{
+        position:static; pointer-events:none; display:block;
+        max-width:none; text-align:left;
+        font-size:11px; color:var(--sub); line-height:1.6; margin:5px 0 0;
+      }
+      .annu-bar{
+        display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px;
+        margin-top:7px;
+      }
+      .annu-legend{
+        position:static; pointer-events:none;
+        display:flex; flex-wrap:wrap; gap:2px 14px;
+        background:none; backdrop-filter:none; border:0; border-radius:0;
+        padding:0; font-size:11.5px; line-height:1.6;
+      }
+      .annu-hint{
+        position:static; pointer-events:none; margin-left:auto;
+        background:#f4f8fd; border:1px solid var(--line); border-radius:999px;
+        padding:3px 10px; font-size:11px; color:var(--sub); white-space:nowrap;
+      }
+      @media (min-width:1024px){
+        /* heavy chapters: molecule column wide from the start */
+        body[data-room="ch3"] #mainMode, body[data-room="ch4"] #mainMode,
+        body[data-room="ch5"] #mainMode, body[data-room="ch6"] #mainMode,
+        body[data-room="adv"] #mainMode{
+          grid-template-columns:minmax(0,1fr) clamp(410px,36vw,560px);
+        }
+        body[data-room="ch3"] .mol-wrap, body[data-room="ch4"] .mol-wrap,
+        body[data-room="ch5"] .mol-wrap, body[data-room="ch6"] .mol-wrap,
+        body[data-room="adv"] .mol-wrap{ height:clamp(255px,30vh,335px); }
+        body[data-room="ch3"] .mol-cloud-note, body[data-room="ch4"] .mol-cloud-note,
+        body[data-room="ch5"] .mol-cloud-note, body[data-room="ch6"] .mol-cloud-note,
+        body[data-room="adv"] .mol-cloud-note{ display:block; }
+        /* light chapters: molecule takes a bigger share, and the
+           monitor height grows by the legend bar under the model */
+        body[data-room="ch1"] #mainMode, body[data-room="ch2"] #mainMode{
+          --monitor-h:calc(clamp(240px,29vh,330px) + 185px);
+          grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+        }
+      }
+      @media (min-width:921px){
+        body[data-room="app"] .mol-wrap{ height:clamp(335px,43vh,445px); }
+      }
+      @media (max-width:920px){
+        .mol-wrap{ height:300px; }
+        .mol-cloud-note{ display:block; }
+      }
+      @media (max-width:640px){
+        .mol-wrap{ height:288px; }
+        .mol-legend{ font-size:10.5px; gap:2px 11px; }
+        .annu-legend{ font-size:10.5px; }
+      }
+    </style>
+    <style>
+      /* ============================================================
+         ALIGNMENT PASS : every card edge comes from one grid.
+         Root cause of the drift: the molecule canvas kept the
+         intrinsic width of the previous chapter, and flex/grid
+         items default to min-width:auto, so the molecule card
+         was forced wider than its column and stuck out past the
+         spectrum card above it (and its text lines ran wider
+         than the cards below). No item may force its track wider
+         than the grid gives it, ever.
+         ============================================================ */
+      #mainMode > *, .console-grid > *, .detail-col > *,
+      .spec-card > *, .mol-card > *, .shelf-side > *,
+      .doc-head > *, .room-head > *{ min-width:0; }
+      .mol-card, .spec-card, .console-grid, .detail-col,
+      .mol-wrap, .mol-head, .spec-head{ min-width:0; max-width:100%; }
+      .mol-wrap canvas.gl, #specMain, #insetStrip,
+      .cmp-cell canvas, .roof-cell canvas{ max-width:100%; min-width:0; }
+      .spec-hint, .mol-hint{ min-width:0; }
+      .mol-card .note, .mol-card .mol-cloud-note,
+      .mol-card .mol-legend, .mol-card .mol-bar{ width:100%; }
+      /* basic mode shares the same outer frame as every chapter */
+      #basicMode .layout{ max-width:1280px; padding:12px 14px; }
+
+      /* toluene chapters: taller spectrum so the aromatic zoom
+         inset has a real peak area (it was ~8px tall, peaks flat
+         and labels stacked on them) */
+      @media (min-width:1024px){
+        body[data-room="ch4"] #specMain, body[data-room="ch5"] #specMain,
+        body[data-room="ch6"] #specMain{ height:248px; }
+      }
+      @media (max-width:920px){
+        .spec-card.tol-zoom #specMain{ height:150px; }
+      }
+
+      /* chapter 3 : the transmission diagram is a wide, short card
+         across the full width; below it the molecule model and the
+         spin-combination card sit side by side, so both are on
+         screen together without scrolling between them */
+      @media (min-width:1024px){
+        body[data-room="ch3"] #mainMode{
+          grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+          grid-template-rows:auto auto auto auto;
+          grid-template-areas:"spec spec" "root root" "mol detail" "shelf shelf";
+        }
+        body[data-room="ch3"] #coupleRootCard{ grid-area:root; }
+        body[data-room="ch3"] .console-grid{ display:contents; }
+        body[data-room="ch3"] #mainMode .mol-card{
+          grid-area:mol; align-self:stretch;
+        }
+        body[data-room="ch3"] .detail-col{
+          grid-area:detail; align-self:stretch;
+        }
+        body[data-room="ch3"] #shelfCard{ grid-area:shelf; }
+        /* combinations first, right beside the model; the
+           neighbour-count stepper follows under it */
+        body[data-room="ch3"] #splitCard{ order:1; }
+        body[data-room="ch3"] #envCard{ order:2; }
+        body[data-room="ch3"] .mol-wrap{ height:clamp(300px,36vh,400px); }
+        /* wide root card, kept short: lead + switch on one line,
+           stage and peak side by side with capped heights */
+        body[data-room="ch3"] .cr-lead{ display:inline; }
+        body[data-room="ch3"] .cr-controls{ margin-top:8px; }
+        body[data-room="ch3"] .cr-grid{
+          grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);
+          margin-top:9px; align-items:stretch;
+        }
+        body[data-room="ch3"] .cr-stage{ padding:12px 18px 10px; }
+        body[data-room="ch3"] .cr-stage > *{ max-width:660px; margin-left:auto; margin-right:auto; }
+        body[data-room="ch3"] .cr-through{ height:26px; }
+        body[data-room="ch3"] .cr-atoms{ margin-top:46px; }
+        body[data-room="ch3"] .cr-spec svg{ max-width:330px; }
+        body[data-room="ch3"] .cr-bridge{ margin-top:9px; }
+      }
+
+      /* Placement rule for every chapter: what is read on its own
+         (ring-current diagram, resonance figures, five-case
+         comparison, OH/NH explanation) takes the full width and
+         is never squeezed beside the model; what is read against
+         the model (spectrum, spin combinations, detail) sits
+         beside it. So in ch4/ch5/ch6/adv the reading card is a
+         full-width row and the model pairs with the detail cards
+         below it, edges on the same grid. */
+      @media (min-width:1024px){
+        body[data-room="ch4"] #mainMode, body[data-room="ch5"] #mainMode,
+        body[data-room="ch6"] #mainMode, body[data-room="adv"] #mainMode{
+          grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+          grid-template-rows:auto auto auto;
+          grid-template-areas:"spec spec" "op op" "mol detail";
+        }
+        body[data-room="ch4"] .console-grid, body[data-room="ch5"] .console-grid,
+        body[data-room="ch6"] .console-grid, body[data-room="adv"] .console-grid{
+          display:contents;
+        }
+        body[data-room="ch4"] #mainMode .mol-card, body[data-room="ch5"] #mainMode .mol-card,
+        body[data-room="ch6"] #mainMode .mol-card, body[data-room="adv"] #mainMode .mol-card{
+          grid-area:mol; align-self:stretch;
+        }
+        body[data-room="ch4"] .detail-col, body[data-room="ch5"] .detail-col,
+        body[data-room="ch6"] .detail-col, body[data-room="adv"] .detail-col{
+          grid-area:detail; align-self:stretch;
+        }
+        body[data-room="ch4"] .mol-wrap, body[data-room="ch5"] .mol-wrap,
+        body[data-room="ch6"] .mol-wrap, body[data-room="adv"] .mol-wrap{
+          height:clamp(300px,36vh,400px);
+        }
+        /* reading cards spread their inner figures out at full width */
+        body[data-room="ch4"] .ring-fig{ max-width:640px; }
+        body[data-room="ch5"] .subst-res{ gap:14px; }
+        body[data-room="ch5"] .res-panel svg{ max-width:360px; }
+      }
+      /* five cases as readable horizontal rows at any desktop
+         width: ring, spectrum and explanation side by side,
+         never five narrow vertical strips */
+      @media (min-width:761px){
+        body[data-room="ch6"] .cmp-grid, .cmp-grid{ grid-template-columns:1fr; gap:9px; }
+        .cmp-cell{
+          display:grid; align-items:center;
+          grid-template-columns:112px minmax(0,1.15fr) minmax(0,1fr);
+          grid-template-areas:"step step step" "title title title" "ring spec trait";
+          column-gap:16px; row-gap:1px; padding:10px 14px 11px;
+        }
+        .cmp-cell .cmp-step{ grid-area:step; }
+        .cmp-cell h3{ grid-area:title; min-height:0; font-size:14.5px; margin:0 0 4px; }
+        .cmp-ring{ grid-area:ring; padding:0; }
+        .cmp-ring svg{ width:104px; }
+        .cmp-cell canvas{ grid-area:spec; height:138px; margin-top:0; }
+        .cmp-trait{ grid-area:trait; font-size:12.5px; line-height:1.7; margin:0; }
+      }
+      @media (min-width:761px) and (max-width:1023px){
+        .cmp-cell{ grid-template-columns:92px minmax(0,1fr) minmax(0,1fr); column-gap:12px; }
+        .cmp-ring svg{ width:86px; }
+        .cmp-cell canvas{ height:124px; }
+      }
+
+      /* text never clips or collides: heads wrap instead of
+         running off the card, long labels break cleanly */
+      .spec-head, .mol-head, .ring-head, .cr-head, .roof-head,
+      .block-head, .ex-head{ min-width:0; }
+      .spec-title, .mol-title{ min-width:0; overflow-wrap:anywhere; }
+      @media (min-width:921px){
+        .spec-head{ flex-wrap:wrap; }
+        .spec-title{ white-space:normal; }
+        .spec-hint{ white-space:normal; overflow:visible; text-overflow:clip; text-align:right; }
+      }
+      @media (max-width:920px){
+        .spec-head{ flex-wrap:wrap; }
+        .spec-title{ white-space:normal; overflow:visible; text-overflow:clip; }
+        .spec-hint{ white-space:normal; overflow:visible; text-overflow:clip; }
+      }
+      .gchip, .deriv-btn, .preset-btn, .shelf-btn, .bchip,
+      .combo, .int-row{ min-width:0; }
+      .gchip > span, .combo > span{ min-width:0; }
     </style>
   </head>
   <body data-room="ch1">
@@ -1523,20 +2211,20 @@
           <span class="cr-title">まず根っこ ― カップリングって、そもそも何？</span>
           <span class="spec-hint">隣の水素の向きを替えてみてください</span>
         </div>
-        <p class="cr-lead">カップリングは、<b>隣の水素のスピンの向き</b>が、<b>結合を介して</b>伝わる現象です。</p>
+        <p class="cr-lead">カップリングは、<b>隣の水素の各核スピンの向き</b>が、まず<b>結合の電子</b>に伝わり、結合を介して見ている水素まで届く現象です。</p>
         <div class="cr-controls">
-          <span class="cr-ctl-lab">隣の水素のスピン（小さな磁石の向き）</span>
-          <div class="modeseg" role="group" aria-label="隣の水素のスピンの向き">
+          <span class="cr-ctl-lab">隣の水素（代表の1個）の核スピン（小さな磁石の向き）</span>
+          <div class="modeseg" role="group" aria-label="隣の水素（代表の1個）の核スピンの向き">
             <button class="cr-dir-btn on" data-dir="up">↑ 上向き</button>
             <button class="cr-dir-btn" data-dir="down">↓ 下向き</button>
           </div>
         </div>
         <div class="cr-grid">
-          <div class="cr-stage" role="img" aria-label="見ている水素と隣の水素が炭素2個を介してつながる H-C-C-H の図。各結合では電子スピンの向きがわずかに偏り、多数派の向きは結合をたどるたびにひっくり返って、隣の水素から見ている水素へ伝わる模式図。見ている水素の吹き出しは、隣の水素の向きを言っています。空間を直接伝わるのではないことを示す破線にはバツ印がついています">
+          <div class="cr-stage" role="img" aria-label="見ている水素と隣の水素が炭素2個を介してつながる H-C-C-H の図。どちらも代表の1個だけを描いていて、実際は基の水素それぞれについて同じことが起きます。隣の水素の核スピンの向きが結合の電子に伝わり、各結合では電子スピンの向きがわずかに偏り、多数派の向きは結合をたどるたびにひっくり返って、見ている水素へ届く模式図。見ている水素の吹き出しは、隣の水素の核スピンの向きを言っています。空間を直接伝わるのではないことを示す破線にはバツ印がついています">
             <div class="cr-through" aria-hidden="true"><span class="cr-through-lab"><span class="cr-x">✕</span> 空間を直接ではない</span></div>
             <div class="cr-labels" aria-hidden="true">
-              <span class="cr-lab-target">見ている水素</span>
-              <span class="cr-lab-neighbor">隣の水素</span>
+              <span class="cr-lab-target">見ている水素<small>代表の1個</small></span>
+              <span class="cr-lab-neighbor">隣の水素<small>代表の1個</small></span>
             </div>
             <div class="cr-atoms" aria-hidden="true">
               <span class="cr-bubble" id="crBubble">上向きなんだ</span>
@@ -1554,8 +2242,8 @@
               <span></span><span class="cr-bond-lab dn">↓が少し多い</span>
               <span></span>
             </div>
-            <div class="cr-transmit" aria-hidden="true">電子が伝令 ― 結合を3本たどって伝わる</div>
-            <p class="cr-stage-cap">小さい丸は結合の電子スピンの偏りです。多数派は<b>結合をたどるたびにひっくり返ります</b>。実際の偏りはごく小さいので、差を誇張して描いています。</p>
+            <div class="cr-transmit" aria-hidden="true">電子が伝令 ― 核スピンの向きが結合の電子に伝わり、結合を3本たどって届く</div>
+            <p class="cr-stage-cap"><b>図は代表の1個ずつです。</b>実際の基では、CH₃なら水素3個、CH₂なら水素2個のそれぞれについて同じことが起き、<b>水素の各核スピンの向き</b>の組み合わせで割れ方が決まります。小さい丸は結合の電子スピンの偏りで、多数派は<b>結合をたどるたびにひっくり返ります</b>（実際の偏りはごく小さいので、差を誇張しています）。</p>
           </div>
           <div class="cr-spec">
             <h3>見ている水素のピーク</h3>
@@ -1576,10 +2264,10 @@
             <p class="cr-read" id="crRead" aria-live="polite"></p>
           </div>
         </div>
-        <p class="cr-bridge">隣が1個で2本。では隣が2個・3個なら何本？ ― 下のスペクトルと組み合わせの絵で数え、<b>カップリング棚</b>で隣の数を替えて確かめます。</p>
+        <p class="cr-bridge">隣が1個なら2本。では隣の水素が2個・3個なら、各核スピンの向きの組み合わせで何本？ ― 下のスペクトルと組み合わせの絵で数え、<b>カップリング棚</b>で隣の数を替えて確かめます。</p>
         <button class="why-btn" id="crWhyBtn" aria-expanded="false" aria-controls="crWhyPanel">なぜ？ ― 電子が伝令をする仕組みと、「直接ではない」理由を開く</button>
         <div class="cr-why" id="crWhyPanel" hidden>
-          <p><b>伝わり方。</b>隣の水素の核スピンが上向きだと、その水素と炭素をつなぐ結合の電子スピンに偏りができます。同じ炭素につながる次の結合では偏りが逆向きに、という具合に、偏りは結合ごとに交互に反転しながら、炭素―炭素の結合を越えて、見ている水素まで届きます。届いた偏りで見ている水素が感じる磁場がわずかに変わり、ピークの位置がずれます。隣の向きが逆なら、偏りも全部逆になって、ずれも反対側になります。</p>
+          <p><b>伝わり方。</b>隣の水素それぞれの核スピンが上向きだと、その水素と炭素をつなぐ結合の電子スピンに偏りができ、核スピンの向きが電子側へ伝わります。同じ炭素につながる次の結合では偏りが逆向きに、という具合に、偏りは結合ごとに交互に反転しながら、炭素―炭素の結合を越えて、見ている水素まで届きます。届いた偏りで見ている水素が感じる磁場がわずかに変わり、ピークの位置がずれます。隣の向きが逆なら、偏りも全部逆になって、ずれも反対側になります。</p>
           <p><b>矢印の意味。</b>電子は各結合で対になっていて、図の矢印は「どちらの向きがわずかに多いか」という偏りを、2対1に誇張した模式図です。実際の偏りはごく小さいものです。電子そのものが隣から移動してくるわけではありません。「伝令」は、偏りの伝わり方のたとえです。</p>
           <p><b>磁石同士が直接引き合っているのではありません。</b>水素同士は小さな磁石ですが、液体中では分子が絶えず回転し、空間越しの磁石同士の影響は平均化されて消えます。残るのは結合の電子を通る影響で、だから結合を何本たどるかで強さが決まります。隣は3本で強く、1つ飛ばしは4本で弱く、向かいは5本でほぼゼロです（第6章の図につながります）。芳香環では電子が環全体に広がっているので、離れた相手にも影響が届きやすくなります。</p>
           <p><b>二重線とJ。</b>試料の中には、隣が上向きの分子と下向きの分子がほぼ半分ずつあります。だから見ている水素のピークは2つの位置に、同じ高さで出て二重線になります。2本の間隔が結合定数 J（Hz）で、装置の磁場の強さによらず一定です。どちらが左になるかはJの符号で決まります。隣同士の水素のJ（³J）はふつう正なので、この図では上向きが右、下向きが左です。大事なのは、向きによって位置が2つに分かれることです。</p>
@@ -1592,6 +2280,7 @@
           <span class="spec-title" id="specTitle">¹H NMRスペクトル ― エタノール</span>
           <span class="spec-hint">ピークのまとまりをタップすると、分子の対応する水素が光ります</span>
         </div>
+        <p class="pos-only-note" id="posOnlyNote"><span class="pon-lab">位置だけ見る章です</span>各基は高さのそろった<b>単一ピーク（1本）</b>で示しています。実際の<b>割れ方（多重度）と面積（積分）は描いていません</b>。</p>
         <canvas id="specMain"></canvas>
         <canvas id="insetStrip" aria-label="芳香族領域の拡大図"></canvas>
         <div class="gchips" id="gchips" role="group" aria-label="水素の基を選ぶ"></div>
@@ -1679,12 +2368,15 @@
         <div class="annu-panel" id="annuPanel" hidden>
           <p class="annu-lead">炭素18個の大きな環、<b>［18］アヌレン</b>（C₁₈H₁₈）です。水素は環の<span class="hot">外側に12個</span>、<span class="cool">内側に6個</span>ついています。同じ分子の中なのに、出る場所は <b>12 ppm 以上</b>離れます。</p>
           <div class="annu-grid">
-            <div class="annu-stage" id="annuStage" aria-label="［18］アヌレンの3Dモデル。橙が環の外側の水素、青が環の内側の水素">
-              <div class="annu-hint">ドラッグで回転</div>
-              <div class="annu-legend">
-                <div class="row"><span class="dot" style="background:#ea580c"></span>外側の水素 12個</div>
-                <div class="row"><span class="dot" style="background:#0284c7"></span>内側の水素 6個</div>
-                <div class="row"><span class="dot" style="background:#3b4756"></span>炭素 18個</div>
+            <div>
+              <div class="annu-stage" id="annuStage" aria-label="［18］アヌレンの3Dモデル。橙が環の外側の水素、青が環の内側の水素"></div>
+              <div class="annu-bar">
+                <div class="annu-legend">
+                  <div class="row"><span class="dot" style="background:#ea580c"></span>外側の水素 12個</div>
+                  <div class="row"><span class="dot" style="background:#0284c7"></span>内側の水素 6個</div>
+                  <div class="row"><span class="dot" style="background:#3b4756"></span>炭素 18個</div>
+                </div>
+                <span class="annu-hint">ドラッグで回転</span>
               </div>
             </div>
             <div>
@@ -1911,9 +2603,10 @@
           <span class="block-title">骨格は CH₃–CH₂–X で固定 ― Xだけ替える</span>
           <span class="block-formula mono" id="derivFormula">CH₃–CH₂–OH</span>
         </div>
-        <p class="note" style="margin:0">橙のCH₂ピークの<b>横の位置だけ</b>を見てください。高さはそろえ、割れ方と面積はここでは描いていません。X側の水素のピークも省略しています。</p>
+        <p class="note" style="margin:0">上の5つは<b>電子を引く強さ</b>の並びです。下のフェニル基は、引っ張りとは<b>別の理由（環電流）</b>で移動する例で、環の水素（紫）も出します。それ以外のX側の水素のピークは省略しています。</p>
         <div class="deriv-row" role="group" aria-label="官能基Xを選ぶ" id="derivRow"></div>
         <p class="note" id="derivName" style="margin-bottom:0"></p>
+        <button class="why-btn deriv-ring-link" id="derivRingLink" hidden>環電流の仕組みは第4章「なぜ芳香族は7 ppm？」へ</button>
       </section>
 
       <!-- chapter 6 : why o/m/p split differently (benzene -> para -> toluene) -->
@@ -1921,11 +2614,6 @@
         <div class="ch5-sect">
           <div class="roof-head">
             <span class="roof-title">対称性が崩れるほど、割れ方は複雑になる</span>
-            <div class="modeseg fieldseg" role="group" aria-label="装置の磁場の強さ">
-              <button class="field-btn" data-field="60">60 MHz</button>
-              <button class="field-btn on" data-field="400">400 MHz</button>
-              <button class="field-btn" data-field="900">900 MHz</button>
-            </div>
           </div>
           <p class="roof-feature">第3章の「隣の数＋1」は、<b>相手がみんな同じで、ピーク同士が離れている</b>ときの話でした。芳香環ではその前提が崩れます。置換ベンゼンを5つ、対称性が高い順に並べました。どこで崩れるか見てください（位置・Jは代表値、横軸は Hz 換算どおり）。</p>
           <div class="cmp-grid">
@@ -2299,24 +2987,35 @@
         </section>
 
         <!-- 3D molecule -->
-        <section class="card mol-card" aria-label="3D分子">
+        <section class="card mol-card" id="molCard" aria-label="3D分子">
           <div class="mol-head">
             <span class="mol-title" id="molTitle">分子 ― エタノール</span>
             <span class="mol-hint">ドラッグで回転 ／ 水素のまとまりをタップで選択</span>
           </div>
-          <div class="mol-wrap" id="molWrap">
-            <div class="mol-sel" id="molSelLabel">選択中：CH₂</div>
-            <div class="mol-spin-note" id="molSpinNote" hidden></div>
-            <div class="mol-field" id="fieldNote" hidden></div>
-            <div class="mol-legend" id="molLegend">
+          <div class="mol-wrap" id="molWrap"></div>
+          <div class="mol-bar">
+            <span class="mol-sel" id="molSelLabel">選択中：CH₂</span>
+            <span class="mol-spin-note" id="molSpinNote" hidden></span>
+            <span class="mol-field" id="fieldNote" hidden></span>
+          </div>
+          <div class="mol-legend" id="molLegend">
               <div class="row"><span class="dot" style="background:#3b4756"></span>炭素 C</div>
               <div class="row"><span class="dot" style="background:#e23b3b"></span>酸素 O</div>
               <div class="row"><span class="dot" style="background:#e8edf3;border:1px solid #b6c2d2"></span>水素 H</div>
               <div class="row"><span class="dot" style="background:#7cc4ff"></span>電子雲（選択中の水素）</div>
-            </div>
-            <div class="mol-cloud-note" id="cloudNote">水色の雲が、選んだ水素のまわりの電子雲です。<br />酸素に引っ張られて薄くなると、遮蔽が弱まります。</div>
           </div>
+          <p class="mol-cloud-note" id="cloudNote">水色の雲が、選んだ水素のまわりの電子雲です。酸素に引っ張られて薄くなると、遮蔽が弱まります。</p>
           <p class="note">光り方：選択中の基は濃く、<button class="term" data-term="coupling">スピン結合</button>の相手（隣の基）は淡く光ります。</p>
+          <!-- explanation overlay: covers the whole molecule card while
+               the spectrum stays visible; long text scrolls inside -->
+          <div class="why-overlay" id="whyOverlay" hidden>
+            <div class="why-overlay-head">
+              <span class="why-overlay-title">解説と内訳</span>
+              <span class="why-overlay-group" id="whyOverlayGroup"></span>
+              <button class="why-close-btn" id="whyCloseBtn" type="button">閉じる ×</button>
+            </div>
+            <div class="why-overlay-body" id="whyOverlayBody"></div>
+          </div>
         </section>
 
         <!-- block lab : right shelf, right of the molecule -->
@@ -2444,7 +3143,7 @@
     <!-- ======== EXERCISE MODE : assign the peaks ======== -->
     <main id="exerciseMode" hidden>
       <div class="ex-wrap">
-        <p class="ex-read"><b>読み順はいつも同じです。</b><span class="ex-step">1 位置</span>→<span class="ex-step">2 面積</span>→<span class="ex-step">3 割れ方</span><span>ピークを選んで、構造のどこか当ててみてください。答えは開くまで見えません。</span></p>
+        <p class="ex-read"><b>読み順はいつも同じです。</b><span class="ex-step">1 位置</span>→<span class="ex-step">2 割れ方</span>→<span class="ex-step">詰まったら積分（ヒント）</span><span>ピークのラベル（A・B…）を全部、構造の部位へドラッグして置いてください。タップでも置けます。1つの部位に置けるラベルは1つまでで、置き直しは自由です。正誤は「これで決定」を押して提出するまで出ません。</span></p>
         <nav class="ex-select" id="exSelect" aria-label="演習の化合物"></nav>
         <section class="ex-card" aria-label="帰属演習">
           <div class="ex-head">
@@ -2454,27 +3153,32 @@
           </div>
           <p class="ex-intro" id="exIntro"></p>
           <div class="ex-grid">
-            <div class="ex-struct-box">
-              <p class="ex-box-lab">構造式 ― 候補部位（破線の丸）をタップしても選べます</p>
+            <div class="ex-struct-box" id="exStructBox">
+              <p class="ex-box-lab">構造式（炭素は折れ点・端点）― ラベルを部位（破線の丸）へドラッグ、またはタップ</p>
+              <div class="ex-struct-status" id="exStructStatus" aria-live="polite"></div>
               <div id="exStruct"></div>
             </div>
             <div class="ex-spec-box">
-              <p class="ex-box-lab">¹H NMRスペクトル（代表値で描いた模式スペクトル）</p>
+              <p class="ex-box-lab">¹H NMRスペクトル（400 MHz・代表値の模式スペクトル）― ピークをドラッグできます</p>
               <div id="exSpec"></div>
-              <p class="ex-spec-note" id="exSpecNote"></p>
+              <div class="ex-spec-note" id="exSpecNote">
+                <p>位置と割れ方で考え、詰まったら積分値（ヒント）を開けてください。</p>
+                <details>
+                  <summary>詳しい説明を開く</summary>
+                  <p>割れ幅は400 MHz換算（J Hz ÷ 400 = ppm）どおりで、重なり具合も400 MHzで見える姿にそろえ、高さだけ圧縮しています。これは文献の代表値をもとにした模式スペクトルで、帰属は位置・割れ方（開けば積分）からの推定です。実測では溶媒・濃度・温度で位置が動き、重なった芳香族水素のように厳密には分けられないものは、実務では2D NMRなどで確認します。ピークをタップで選び、ラベルを構造の部位へドラッグして全部置いてから、「これで決定」で提出してください。</p>
+                </details>
+              </div>
+              <button class="ex-btn" id="exIntBtn" type="button" aria-expanded="false">ヒント：積分値を見る</button>
             </div>
           </div>
-          <div class="ex-peaks" id="exPeaks" role="group" aria-label="ピークを選ぶ"></div>
           <div class="ex-panel" id="exPanel"></div>
           <details class="ex-hint" id="exHintBox">
             <summary>ヒントを開く</summary>
             <p id="exHint"></p>
           </details>
           <div class="ex-tools">
-            <span class="ex-progress-wrap"><span class="ex-progress" id="exProgress"></span><span class="ex-progress-track" aria-hidden="true"><span class="ex-progress-fill" id="exProgressFill" style="display:block;width:0%"></span></span></span>
-            <button class="ex-btn" id="exResetBtn">最初からやり直す</button>
-            <button class="ex-btn" id="exRevealBtn" aria-expanded="false">答えを見る</button>
-            <button class="ex-btn primary" id="exNextBtn">次の化合物へ</button>
+            <button class="ex-btn primary" id="exSubmitBtn" disabled>これで決定</button>
+            <button class="ex-btn" id="exNextBtn">次の化合物へ</button>
           </div>
           <div class="ex-answers" id="exAnswers" hidden>
             <h3>帰属と根拠</h3>
@@ -2658,7 +3362,7 @@ var MOLECULES = {
   ethanol: {
     name: "エタノール", formula: "CH₃–CH₂–OH", ppmMax: 5,
     order: ["ch2", "oh", "ch3"], chipOrder: ["ch3", "oh", "ch2"], def: "ch2",
-    cloudNote: "水色の雲が、選んだ水素のまわりの電子雲です。<br />酸素に引っ張られて薄くなると、遮蔽が弱まります。",
+    cloudNote: "水色の雲が、選んだ水素のまわりの電子雲です。酸素に引っ張られて薄くなると、遮蔽が弱まります。",
     foot: "ピークの分裂間隔は J ≈ 7 Hz（見やすいよう間隔は広げて表示）。OH は分子同士の水素の交換のため、通常はシングレットとして現れます。ピーク下の数字は<button class=\"term\" data-term=\"integral\">積分値</button>（面積比 ＝ 水素の個数比 3 : 2 : 1）です。",
     legend: "<div class=\"row\"><span class=\"dot\" style=\"background:#3b4756\"></span>炭素 C</div>" +
             "<div class=\"row\"><span class=\"dot\" style=\"background:#e23b3b\"></span>酸素 O</div>" +
@@ -2702,7 +3406,7 @@ var MOLECULES = {
   toluene: {
     name: "トルエン", formula: "C₆H₅–CH₃", ppmMax: 9,
     order: ["t_o", "t_m", "t_p", "t_ch3"], chipOrder: ["t_ch3", "t_o", "t_m", "t_p"], def: "t_o",
-    cloudNote: "ベンゼン環の上下の水色の雲がπ電子雲です。<br />青い玉が環に沿って回るのが環電流、紫の矢印が誘起磁場です。環の水素は o位（紫）・m位（桃）・p位（橙）に色分けしています。",
+    cloudNote: "ベンゼン環の上下の水色の雲がπ電子雲、青い玉が環に沿って回るのが環電流です。紫の矢印は誘起磁場で、環の外側では B₀ を強め、環の内側・上下では打ち消します。環の水素は o位（紫）・m位（桃）・p位（橙）に色分けしています。",
     foot: "芳香環の水素は o位・m位・p位の3種類（積分比 2 : 2 : 1）で、互いにカップリングして 7.1〜7.3 ppm 付近にマルチプレットとして現れます。並びは低磁場側から m位（約 7.25 ppm）・o位（約 7.18 ppm）・p位（約 7.11 ppm）の順です（代表値で、溶媒で少し動きます。理由は第5章の置換基の対比で）。全体図では潰れて見えるため、紫の枠の範囲を拡大図に常時表示しています（拡大図は Hz 換算どおりの間隔で、破線が屋根の傾きです）。ピーク下の数字は<button class=\"term\" data-term=\"integral\">積分値</button>（CH₃ : o : m : p ＝ 3 : 2 : 2 : 1）です。",
     legend: "<div class=\"row\"><span class=\"dot\" style=\"background:#3b4756\"></span>炭素 C</div>" +
             "<div class=\"row\"><span class=\"dot\" style=\"background:#e8edf3;border:1px solid #b6c2d2\"></span>水素 H</div>" +
@@ -2726,7 +3430,7 @@ var MOLECULES = {
         shift: 7.18, dec: 2, integral: 2, color: "#7c3aed",
         neighbor: "t_m", neighbors: ["t_m", "t_p"], neighborCount: 0, countEditable: false,
         mult: "マルチプレット（dd様）", multShort: "マルチプレット",
-        countNote: "o位は m位（J ≈ 7.5 Hz）と p位（J ≈ 1.5 Hz）にカップリングします。割れ方は磁場の強さ（拡大図の切替）で変わります。",
+        countNote: "o位は m位（J ≈ 7.5 Hz）と p位（J ≈ 1.5 Hz）にカップリングします。割れ方は装置の磁場の強さで変わります。",
         shield: 0.12, eff: 0.93, shieldSlope: 0.10, effSlope: 0.08,
         shiftRange: [5.68, 8.68], pullLabel: "環電流の強さ",
         cloud: { r: 0.34, op: 0.18, pull: 0.05, elong: 1.0 },
@@ -2768,7 +3472,7 @@ var MOLECULES = {
   lab: {
     name: "ブロック実験室", formula: "", ppmMax: 8,
     order: [], chipOrder: [], def: "ch2",
-    cloudNote: "水色の雲が、選んだ水素のまわりの電子雲です（差し替え後は薄い灰色の雲が前の雲）。<br />π系ブロックがあるとき、紫の矢印がCH₂の場所で磁場を強める向きと強さを示します。",
+    cloudNote: "水色の雲が、選んだ水素のまわりの電子雲です（差し替え後は薄い灰色の雲が前の雲）。フェニル基があるとき、紫の矢印がCH₂の場所で磁場を強める向きと強さを示します。環の外側は磁場を強めるゾーン、上下は弱めるゾーンです。",
     foot: "ピーク位置は<button class=\"term\" data-term=\"shoolery\">加算則</button>による見積もりです（フェニル基の o/m/p は代表値、積分比 2 : 2 : 1）。両側に水素があるときは左右を別々の組として掛け算で数え（例：左3個 × 右2個で最大12本）、結合定数Jが近いと線が重なって見かけの本数は減ります。主図の分裂間隔は模式的に広げて表示しています。ピーク下の数字は<button class=\"term\" data-term=\"integral\">積分値</button>（水素の個数）です。右端の灰色のピークが基準（TMS・0 ppm）です。",
     legend: "<div class=\"row\"><span class=\"dot\" style=\"background:#3b4756\"></span>炭素 C</div>" +
             "<div class=\"row\"><span class=\"dot\" style=\"background:#84cc16\"></span>ハロゲン F・Cl・Br・I</div>" +
@@ -2782,8 +3486,8 @@ var MOLECULES = {
   deriv: {
     name: "エタノール誘導体", formula: "CH₃–CH₂–OH", ppmMax: 5,
     order: ["ch2", "ch3"], chipOrder: ["ch2", "ch3"], def: "ch2",
-    cloudNote: "橙のCH₂の水素のまわりの雲が電子雲です。<br />Xに引っ張られて薄く・橙色になるほど、遮蔽が弱まります。",
-    foot: "ピーク位置は代表値です（溶媒や濃度で少し動きます）。この章では横の位置だけに注目するため、高さはそろえ、割れ方と面積は描いていません。X側の水素のピークも省略しています。右端の灰色のピークが基準（TMS・0 ppm）です。",
+    cloudNote: "橙のCH₂の水素のまわりの雲が電子雲です。Xに引っ張られて薄く・橙色になるほど、遮蔽が弱まります。",
+    foot: "ピーク位置は代表値です（溶媒や濃度で少し動きます）。右端の灰色のピークが基準（TMS・0 ppm）です。",
     legend: "<div class=\"row\"><span class=\"dot\" style=\"background:#3b4756\"></span>炭素 C</div>" +
             "<div class=\"row\"><span class=\"dot\" style=\"background:#e8edf3;border:1px solid #b6c2d2\"></span>水素 H</div>" +
             "<div class=\"row\"><span class=\"dot\" style=\"background:#7cc4ff\"></span>電子雲（CH₂の水素）</div>",
@@ -2832,6 +3536,7 @@ function levelLabel(v, kind) {
   return "弱い";
 }
 function cloudAt(g) {
+  if (curMol === "deriv" && g.id === "ph") return g.cloud;
   if (curMol === "deriv") return labCloudFor(liveShift(g), g.id === "ch2" ? 0.16 : 0.05);
   if (g.cloudStatic) return g.cloud;
   var p = pullP(g), pa = pullPA(g), c = g.cloud;
@@ -3052,7 +3757,9 @@ var specInsetGeom = null; // aromatic zoom inset box, for click-to-select
 var stripGeom = null; // narrow-width inset strip below the main spectrum
 function specGeom() {
   var W = specCanvas.clientWidth, H = specCanvas.clientHeight;
-  var L = 42, R = 14, T = 30, B = 54;
+  // chapter 1 hides the integral marks under the axis, so the bottom
+  // margin can shrink and the peaks keep their height on a phone
+  var L = 42, R = 14, T = 30, B = curRoom === "ch1" ? 34 : 54;
   return { W: W, H: H, L: L, R: R, T: T, B: B, plotW: W - L - R, plotH: H - T - B, baseY: T + (H - T - B) };
 }
 function sizeSpec() {
@@ -3179,7 +3886,7 @@ function drawSpectrum() {
       ctx.moveTo(bx1, by - 4); ctx.lineTo(bx1, by + 4);
       ctx.moveTo(bx0, by - 4); ctx.lineTo(bx0, by + 4);
       ctx.stroke();
-      bracketLabel = { text: (W < 520 ? "+" : "基準からのずれ +") + selShift.toFixed(2) + " ppm", cx: W < 520 ? bx1 + (bx0 - bx1) * 0.3 : (bx1 + bx0) / 2, y: by };
+      bracketLabel = { text: (W < 520 ? "+" : "基準からのずれ +") + selShift.toFixed(2) + " ppm", cx: W < 520 ? bx1 + (bx0 - bx1) * 0.52 : (bx1 + bx0) / 2, y: by };
       ctx.restore();
     }
   })();
@@ -3284,8 +3991,11 @@ function drawSpectrum() {
       ctx.fillStyle = j.color; ctx.font = "700 13.5px 'Noto Sans JP', sans-serif";
       ctx.textAlign = "center";
       var labelY = Math.max(38, Math.min(j.topY - 20, baseY - 50));
+      ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 3.5; ctx.lineJoin = "round";
+      ctx.strokeText(j.label, j.lx, labelY);
       ctx.fillText(j.label, j.lx, labelY);
       ctx.fillStyle = "#64748b"; ctx.font = "500 11px 'IBM Plex Mono', monospace";
+      ctx.strokeText(j.ppmText, j.lx, labelY + 14);
       ctx.fillText(j.ppmText, j.lx, labelY + 14);
       ctx.restore();
       if (hideIntegral) return;
@@ -3345,9 +4055,9 @@ function drawSpectrum() {
     // spectrum (an in-axis box would be too small to read); the frame on
     // the main spectrum still shows where the strip comes from
     var narrow = window.innerWidth <= 760;
-    var ix0 = L + geo.plotW * 0.315;
-    var ix1 = L + geo.plotW * 0.685;
-    var iy0 = geo.T + 6, iy1 = baseY - 26;
+    var ix0 = L + geo.plotW * 0.30;
+    var ix1 = L + geo.plotW * 0.70;
+    var iy0 = geo.T + 2, iy1 = baseY - 4;
     ctx.save();
     ctx.strokeStyle = "rgba(124,58,237,.55)"; ctx.lineWidth = 1.3; ctx.setLineDash([4, 3]);
     ctx.beginPath();
@@ -3364,11 +4074,6 @@ function drawSpectrum() {
     ctx.strokeStyle = "#7c3aed"; ctx.lineWidth = 1.6;
     ctx.strokeRect(fx0, fy0, fx1 - fx0, fy1 - fy0);
     ctx.setLineDash([]);
-    if (!narrow) {
-      ctx.fillStyle = "#7c3aed"; ctx.font = "700 10.5px 'Noto Sans JP', sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("拡大範囲", (fx0 + fx1) / 2, fy0 - 5);
-    }
     ctx.restore();
     if (narrow) {
       var strip = $("insetStrip");
@@ -3394,7 +4099,9 @@ function drawSpectrum() {
     ctx.strokeStyle = "#c4b5fd"; ctx.lineWidth = 1.6; ctx.stroke();
     ctx.restore();
     var px0 = ix0 + 14, px1 = ix1 - 14;
-    var pbase = iy1 - 20, ptop = iy0 + 46;
+    // title row, then o/m/p labels, then a real peak area below them:
+    // labels sit above the tallest peak, never on top of it
+    var pbase = iy1 - 20, ptop = iy0 + 58;
     function IX(ppm) { return px0 + (hi - ppm) / (hi - lo) * (px1 - px0); }
     if (narrow) stripGeom = { px0: px0, px1: px1, lo: lo, hi: hi };
     else specInsetGeom = { x0: ix0, x1: ix1, y0: iy0, y1: iy1, px0: px0, px1: px1, lo: lo, hi: hi };
@@ -3431,7 +4138,7 @@ function drawSpectrum() {
         if (v > maxV) maxV = v;
       });
     });
-    var scaleY = (pbase - ptop) * 0.62 / maxV;
+    var scaleY = (pbase - ptop) * 0.9 / maxV;
     var labelJobs2 = [];
     series.forEach(function (se) {
       var g = se.g;
@@ -3496,12 +4203,19 @@ function drawSpectrum() {
       });
     });
     labelJobs2.sort(function (a, b) { return a.x - b.x; });
-    var minSep = ix1 - ix0 >= 250 ? 58 : 38;
+    var minSep = ix1 - ix0 >= 250 ? 62 : 42;
     for (var li = 1; li < labelJobs2.length; li++) {
       if (labelJobs2[li].x - labelJobs2[li - 1].x < minSep) {
         labelJobs2[li].x = labelJobs2[li - 1].x + minSep;
       }
     }
+    for (var lj = labelJobs2.length - 1; lj >= 0; lj--) {
+      labelJobs2[lj].x = Math.min(labelJobs2[lj].x, px1 - 24 - (labelJobs2.length - 1 - lj) * minSep);
+      if (lj > 0 && labelJobs2[lj].x - labelJobs2[lj - 1].x < minSep) {
+        labelJobs2[lj - 1].x = labelJobs2[lj].x - minSep;
+      }
+    }
+    labelJobs2.forEach(function (j) { j.x = Math.max(px0 + 24, j.x); });
     labelJobs2.forEach(function (j) {
       ctx.save();
       ctx.globalAlpha = j.alpha; ctx.fillStyle = j.color;
@@ -3922,6 +4636,8 @@ function renderDetail() {
   var dv = (trans && curMol === "lab" && selGroup === "ch2") ? displayValues(performance.now()) : null;
   var shiftDisp = dv ? dv.shift : liveShift(g);
   $("whyPanel").hidden = !whyOpen;
+  $("whyOverlay").hidden = !whyOpen;
+  $("whyOverlayGroup").textContent = g.label + "（" + fmtShift(g, shiftDisp) + " ppm）";
   $("whyBtn").setAttribute("aria-expanded", whyOpen ? "true" : "false");
   $("whyBtn").textContent = whyOpen ? "解説と内訳を閉じる" : "なぜ？ ― 解説と内訳を開く";
   $("dtBadge").style.background = g.color;
@@ -4033,11 +4749,26 @@ $("envReset").addEventListener("click", function () {
   selSub = -1;
   refreshLive();
 });
-$("whyBtn").addEventListener("click", function () {
-  whyOpen = !whyOpen;
+/* the explanation lives on the molecule card's face, not in the
+   detail column: opening it covers the model, the spectrum stays */
+$("whyOverlayBody").appendChild($("whyPanel"));
+function setWhyOpen(open) {
+  whyOpen = open;
   renderDetail();
   drawSpectrum();
-});
+  if (whyOpen) {
+    var r = $("molCard").getBoundingClientRect();
+    var spec = document.querySelector(".spec-card");
+    var sr = spec.getBoundingClientRect();
+    var occluded = getComputedStyle(spec).position === "sticky" &&
+      sr.bottom > r.top && sr.top < r.bottom && sr.right > r.left && sr.left < r.right;
+    if (r.top < 0 || r.bottom > window.innerHeight || occluded) {
+      $("molCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+}
+$("whyBtn").addEventListener("click", function () { setWhyOpen(!whyOpen); });
+$("whyCloseBtn").addEventListener("click", function () { setWhyOpen(false); });
 
 /* ============================================================
    Molecule (Three.js) : ethanol + toluene
@@ -4086,6 +4817,7 @@ function addHalo(vis, mesh, colorHex) {
   var r = mesh.geometry.parameters.radius + 0.17;
   var mat = new THREE.MeshBasicMaterial({ color: new THREE.Color(colorHex), transparent: true, opacity: 0, depthWrite: false });
   var h = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 18), mat);
+  h.userData.noFit = true;
   h.position.copy(mesh.position);
   h.visible = false;
   (mesh.parent || vis.root).add(h);
@@ -4094,6 +4826,7 @@ function addHalo(vis, mesh, colorHex) {
 function addCloud(vis, gid, hPos, pullDir) {
   var mat = new THREE.MeshBasicMaterial({ color: 0x7cc4ff, transparent: true, opacity: 0.3, depthWrite: false });
   var c = new THREE.Mesh(new THREE.SphereGeometry(1, 26, 20), mat);
+  c.userData.noFit = true;
   c.visible = false;
   buildRoot.add(c);
   vis.clouds.push({ mesh: c, group: gid, hPos: hPos.clone(), pullDir: pullDir.clone(), baseScale: new THREE.Vector3(1, 1, 1), phase: Math.random() * 6.28 });
@@ -4138,6 +4871,7 @@ function addProxy(pos, gid, r) {
     new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
   m.position.copy(pos);
   m.userData.group = gid;
+  m.userData.noFit = true;
   buildRoot.add(m);
 }
 
@@ -4226,8 +4960,8 @@ var ringSpeed = 1.2;
     vis.hMeshes["t_" + posOf[i]].push(hm);
     vis.groupMeshes["t_" + posOf[i]].push(hm);
     addCloud(vis, "t_" + posOf[i], hp, dir);
-    var posLab = makeTextSprite(posOf[i], TG["t_" + posOf[i]].color, 0.5);
-    posLab.position.copy(dir.clone().multiplyScalar(RING_R + 1.45)).add(V(0, 0.28, 0));
+    var posLab = makeTextSprite(posOf[i], TG["t_" + posOf[i]].color, 0.46);
+    posLab.position.copy(dir.clone().multiplyScalar(RING_R + 1.38)).add(V(0, 0.24, 0));
     tolRoot.add(posLab);
     addProxy(hp.clone(), "t_" + posOf[i], 0.72);
   }
@@ -4265,21 +4999,19 @@ var ringSpeed = 1.2;
     }
   });
   // B0 arrow + induced-field arrows
-  var b0a = new THREE.ArrowHelper(V(0, 1, 0), V(-2.15, -1.7, 0), 3.4, 0x6b7280, 0.3, 0.16);
+  var b0a = new THREE.ArrowHelper(V(0, 1, 0), V(-2.05, -1.35, 0), 2.7, 0x6b7280, 0.3, 0.16);
   tolRoot.add(b0a);
-  var b0lab = makeTextSprite("B₀", "#6b7280", 0.8); b0lab.position.set(-2.15, 2.05, 0); tolRoot.add(b0lab);
+  var b0lab = makeTextSprite("B₀", "#6b7280", 0.7); b0lab.position.set(-2.05, 1.62, 0); tolRoot.add(b0lab);
   var PURPLE = 0x7c3aed;
   tolRoot.add(new THREE.ArrowHelper(V(0, -1, 0), V(0, 0.85, 0), 1.7, PURPLE, 0.26, 0.14));
   [1, 4].forEach(function (idx) {
     var hp = ringH[idx];
     tolRoot.add(new THREE.ArrowHelper(V(0, 1, 0), V(hp.x, 0.08, hp.z), 0.85, PURPLE, 0.2, 0.11));
   });
-  var labOut = makeTextSprite("外側：B₀を強める", "#7c3aed", 2.5);
-  labOut.position.set(ringH[1].x, 1.5, ringH[1].z); tolRoot.add(labOut);
-  var labIn = makeTextSprite("内側：打ち消す", "#7c3aed", 2.2);
-  labIn.position.set(0, -1.5, 0); tolRoot.add(labIn);
-  var labC = makeGroupLabel("CH", "3", "#2563eb"); labC.position.copy(Cm).add(V(0.15, 1.0, 0)); tolRoot.add(labC);
-  var labR = makeTextSprite("芳香環のH（o・m・p）", "#7c3aed", 2.4); labR.position.set(0, 1.3, 0); tolRoot.add(labR);
+  /* no sentence labels on the model: "outside strengthens B0 /
+     inside cancels" lives in the note under the model, where it
+     cannot cover the ring */
+  var labC = makeGroupLabel("CH", "3", "#2563eb"); labC.position.copy(Cm).add(V(0.15, 0.95, 0)); tolRoot.add(labC);
   vis.ringSets = [{
     gid: "t_o", gids: ["t_o", "t_m", "t_p"], piMats: piMats,
     electrons: electrons.map(function (e) {
@@ -4317,7 +5049,7 @@ function refreshMolecule() {
       c.baseScale.set(cp.r, cp.r, cp.r);
     }
     c.mesh.material.opacity = cp.op;
-    if (curMol === "deriv") {
+    if (curMol === "deriv" && selGroup !== "ph") {
       // electron density made visible: thick blue cloud -> thin orange cloud
       var dens = Math.max(0, Math.min(1, (liveShift(GROUPS.ch2) - 0.86) / (4.12 - 0.86)));
       c.mesh.material.color.setRGB(0.49 + dens * 0.47, 0.77 - dens * 0.15, 1 - dens * 0.89);
@@ -4347,6 +5079,9 @@ function refreshMolecule() {
         var pAr = pullP(GROUPS.t_o);
         op = 0.16 + pAr * 0.30 + ((rs.gids || [rs.gid]).indexOf(selGroup) >= 0 ? 0.10 : 0);
         vis.ringSpeed = 0.5 + pAr * 1.8;
+      } else if (curMol === "deriv") {
+        op = selGroup === "ph" ? 0.30 : 0.20;
+        vis.ringSpeed = 1.3;
       } else {
         op = (rs.gids || [rs.gid]).indexOf(selGroup) >= 0 ? 0.42 : 0.26;
         vis.ringSpeed = 1.3;
@@ -4448,7 +5183,7 @@ function updateSpinArrows() {
 }
 
 /* orbit + tap selection */
-var camAz = 0.55, camEl = 0.38, camR = 7.6;
+var camAz = 0.55, camEl = 0.38, camZoom = 1; // zoom factor on the fitted distance
 var pointers = new Map(), pinchD = 0, downInfo = null, lastInteract = 0;
 var mcvs = molRenderer.domElement;
 var raycaster = new THREE.Raycaster();
@@ -4474,7 +5209,7 @@ mcvs.addEventListener("pointermove", function (e) {
   } else if (pointers.size === 2) {
     var p = Array.from(pointers.values());
     var d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
-    if (pinchD > 0) camR = Math.max(5, Math.min(12, camR * pinchD / d));
+    if (pinchD > 0) camZoom = Math.max(0.5, Math.min(1.8, camZoom * pinchD / d));
     pinchD = d;
   }
 });
@@ -4501,15 +5236,72 @@ mcvs.addEventListener("pointercancel", function (e) { pointers.delete(e.pointerI
 mcvs.addEventListener("wheel", function (e) {
   e.preventDefault();
   lastInteract = performance.now();
-  camR = Math.max(5, Math.min(12, camR * (1 + e.deltaY * 0.001)));
+  camZoom = Math.max(0.5, Math.min(1.8, camZoom * (1 + e.deltaY * 0.001)));
 }, { passive: false });
 
+/* Camera fit: measure the current molecule's real extent (atoms,
+   bonds, arrows and text labels; tap proxies, halos and electron
+   clouds excluded) and put the camera just far enough that the
+   whole bounding box is inside the frame at the entry angle.
+   The model therefore uses the full width of its card from the
+   start and is never cut off sideways, whatever molecule or
+   card width a chapter gives it. Pinch / wheel zoom scales
+   this fitted distance. */
+var molCenter = new THREE.Vector3(0, 0.15, 0);
+var molFitDist = 7.6;
+function computeMolFit() {
+  var vis = molVis[curMol];
+  if (!vis || !vis.root || !molCamera.aspect) return;
+  var root = vis.root;
+  root.updateWorldMatrix(true, true);
+  var box = new THREE.Box3(), tmp = new THREE.Box3(), corners = [];
+  (function walk(o) {
+    if (o !== root && (o.visible === false || o.userData.noFit)) return;
+    if (o.geometry) {
+      o.geometry.computeBoundingBox();
+      if (o.geometry.boundingBox && !o.geometry.boundingBox.isEmpty()) {
+        tmp.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);
+        box.union(tmp);
+        /* keep each part's own corners: fitting the union box's
+           corners would reserve space for empty corners and leave
+           the molecule small in the middle of its card */
+        [tmp.min.x, tmp.max.x].forEach(function (x) {
+          [tmp.min.y, tmp.max.y].forEach(function (y) {
+            [tmp.min.z, tmp.max.z].forEach(function (z) {
+              corners.push(new THREE.Vector3(x, y, z));
+            });
+          });
+        });
+      }
+    }
+    o.children.forEach(walk);
+  })(root);
+  if (box.isEmpty()) return;
+  molCenter.copy(box.getCenter(new THREE.Vector3()));
+  var dir = new THREE.Vector3(
+    Math.cos(camEl) * Math.sin(camAz), Math.sin(camEl),
+    Math.cos(camEl) * Math.cos(camAz));
+  var right = new THREE.Vector3().crossVectors(dir, V(0, 1, 0)).normalize();
+  var up = new THREE.Vector3().crossVectors(right, dir).normalize();
+  var tanV = Math.tan(molCamera.fov * Math.PI / 360);
+  var tanH = tanV * molCamera.aspect;
+  var req = 0;
+  corners.forEach(function (corner) {
+    corner.sub(molCenter);
+    var dz = corner.dot(dir);
+    req = Math.max(req,
+      dz + Math.abs(corner.dot(right)) / tanH,
+      dz + Math.abs(corner.dot(up)) / tanV);
+  });
+  molFitDist = Math.max(3.6, req * 1.13);
+}
 function molResize() {
   var w = molWrap.clientWidth, h = molWrap.clientHeight;
   if (!w || !h) return;
   molRenderer.setSize(w, h);
   molCamera.aspect = w / h;
   molCamera.updateProjectionMatrix();
+  computeMolFit();
 }
 var molStart = performance.now();
 function molAnimate(now) {
@@ -4548,12 +5340,13 @@ function molAnimate(now) {
       });
     });
   }
+  var camDist = molFitDist * camZoom;
   molCamera.position.set(
-    camR * Math.cos(camEl) * Math.sin(camAz),
-    camR * Math.sin(camEl) + 0.25,
-    camR * Math.cos(camEl) * Math.cos(camAz)
+    molCenter.x + camDist * Math.cos(camEl) * Math.sin(camAz),
+    molCenter.y + camDist * Math.sin(camEl),
+    molCenter.z + camDist * Math.cos(camEl) * Math.cos(camAz)
   );
-  molCamera.lookAt(0, 0.15, 0);
+  molCamera.lookAt(molCenter);
   molRenderer.render(molScene, molCamera);
 }
 
@@ -5099,11 +5892,15 @@ function buildBlock(vis, side, dir, C0) {
   if (key === "CH3") {
     regAtom(vis, O0, 0.42, 0x3b4756, gid, false);
     methylH(vis, O0, V(-1, 0, 0), gid, V(-1, 0, 0));
-    var lab1 = makeGroupLabel("CH", "3", B.color); lab1.position.set(0.2, 1.05, 0); bg.add(lab1);
+    var lab1 = makeGroupLabel("CH", "3", B.color);
+    lab1.position.copy(V(0, 1.3, 0).applyQuaternion(bg.quaternion.clone().invert()));
+    bg.add(lab1);
     addProxy(O0.clone(), gid, 1.0);
   } else if (key === "F" || key === "Cl" || key === "Br" || key === "I") {
     regAtom(vis, O0, B.atomR, B.atomColor, "ch2", false);
-    var lab2 = makeTextSprite(key, B.color, 0.85); lab2.position.set(0.15, B.atomR + 0.45, 0); bg.add(lab2);
+    var lab2 = makeTextSprite(key, B.color, 0.85);
+    lab2.position.copy(V(0, B.atomR + 0.55, 0).applyQuaternion(bg.quaternion.clone().invert()));
+    bg.add(lab2);
     addProxy(O0.clone(), "ch2", 0.95);
   } else if (key === "ET" || key === "IP" || key === "TB") {
     // Alkyl blocks: local +X points outward, attached carbon at the origin.
@@ -5145,8 +5942,8 @@ function buildBlock(vis, side, dir, C0) {
       addCloud(vis, gidA, hpI, V(-1, 0, 0));
       methylAt(outDir(210), gidB);
       methylAt(outDir(330), gidB);
-      var labIp = makeTextSprite("イソプロピル", B.color, 2.5);
-      labIp.position.set(0.55, 1.55, 0); bg.add(labIp);
+      var labIp = makeTextSprite("イソプロピル", B.color, 2.2);
+      labIp.position.set(0.55, 1.62, 0); bg.add(labIp);
       addProxy(O0.clone(), gidA, 0.95);
     } else {
       // t-Bu: quaternary attached carbon, three equivalent methyls, no H
@@ -5201,8 +5998,8 @@ function buildBlock(vis, side, dir, C0) {
     var cCenter = V(0, 0, 0);
     cRing.forEach(function (p) { cCenter.add(p); });
     cCenter.multiplyScalar(1 / 6);
-    var labCy = makeTextSprite("シクロヘキシル", B.color, 2.6);
-    labCy.position.copy(cCenter).add(V(0.25, 1.28, 0)); bg.add(labCy);
+    var labCy = makeTextSprite("シクロヘキシル", B.color, 2.3);
+    labCy.position.copy(cCenter).add(V(0.25, 1.5, 0)); bg.add(labCy);
     addProxy(cCenter.clone(), "ch2", 1.55);
   } else if (key === "PH") {
     var center = V(1.15, 0, 0), RR = 1.15, i, a;
@@ -5252,16 +6049,13 @@ function buildBlock(vis, side, dir, C0) {
     });
     vis.ringSets.push({ gid: gid, gids: ["O", "M", "P"].map(function (sf) { return blockGid(side, key, sf); }), piMats: piMats, electrons: els });
     var PURPLE = 0x7c3aed;
-    bg.add(new THREE.ArrowHelper(V(0, 0, 1), center.clone().add(V(-2.1, -1.4, -1.7)), 3.4, 0x6b7280, 0.3, 0.16));
-    var b0l = makeTextSprite("B₀", "#6b7280", 0.8); b0l.position.copy(center).add(V(-2.1, -1.4, 2.0)); bg.add(b0l);
+    bg.add(new THREE.ArrowHelper(V(0, 0, 1), center.clone().add(V(-2.1, -1.4, -1.3)), 2.6, 0x6b7280, 0.3, 0.16));
+    var b0l = makeTextSprite("B₀", "#6b7280", 0.7); b0l.position.copy(center).add(V(-2.1, -1.4, 1.58)); bg.add(b0l);
     bg.add(new THREE.ArrowHelper(V(0, 0, -1), center.clone().add(V(0, 0, 0.9)), 1.8, PURPLE, 0.26, 0.14));
     [1, 4].forEach(function (idx) {
       bg.add(new THREE.ArrowHelper(V(0, 0, 1), ringH[idx].clone().add(V(0, 0, 0.05)), 0.85, PURPLE, 0.2, 0.11));
     });
-    var labOut = makeTextSprite("外側：B₀を強める", "#7c3aed", 2.5);
-    labOut.position.copy(ringH[1]).add(V(0, 0, 1.35)); bg.add(labOut);
-    var labIn = makeTextSprite("内側：打ち消す", "#7c3aed", 2.2);
-    labIn.position.copy(center).add(V(0.9, 0, -1.6)); bg.add(labIn);
+    /* field wording is in the note under the model, not on it */
     // anisotropy zones: deshielding donut in the ring plane, shielding cones on the axis
     var deshMat2 = new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.13, depthWrite: false, side: THREE.DoubleSide });
     var donut = new THREE.Mesh(new THREE.TorusGeometry(RR + 0.55, 0.34, 12, 48), deshMat2);
@@ -5276,7 +6070,7 @@ function buildBlock(vis, side, dir, C0) {
       bg.add(cone2);
       vis.zoneMats.push({ mat: coneMat2, side: side, kind: "ph", zone: "shield", base: 0.11 });
     });
-    var lab6 = makeTextSprite("フェニル（o・m・p）", B.color, 2.6); lab6.position.copy(center).add(V(0, 1.85, 0)); bg.add(lab6);
+    var lab6 = makeTextSprite("フェニル", B.color, 1.7); lab6.position.copy(center).add(V(0, 1.95, 0)); bg.add(lab6);
     addProxy(center.clone(), gid, 1.0);
     addProxy(O0.clone(), gid, 0.9);
   }
@@ -5358,7 +6152,11 @@ var DERIV_X = [
     desc: "酸素は塩素よりさらに電子を引き寄せます。エタノールのCH₂は 3.65 ppm。次の章から追うエタノールのピークは、こうして左へ寄った位置に出ています。" },
   { key: "OAc", formula: "CH₃–CH₂–OCOCH₃", name: "酢酸エチル", xLabel: "–OCOCH₃", trait: "引っ張り：もっと強い（酸素＋カルボニル）",
     ch2: 4.12, ch3: 1.26,
-    desc: "酸素の先にカルボニル基（C=O）がつくと、引っ張りはさらに強くなります。酢酸エチルのOCH₂は 4.12 ppm。電子を引く力が強い官能基ほど、CH₂ピークは低磁場（左）へ移動する、という並びが完成します。" }
+    desc: "酸素の先にカルボニル基（C=O）がつくと、引っ張りはさらに強くなります。酢酸エチルのOCH₂は 4.12 ppm。電子を引く力が強い官能基ほど、CH₂ピークは低磁場（左）へ移動する、という並びが完成します。" },
+  { key: "PH", formula: "CH₃–CH₂–C₆H₅", name: "エチルベンゼン", xLabel: "–C₆H₅", trait: "エチルベンゼン<br />引っ張り：弱い／環電流：あり ― 環のHは約7.2 ppm",
+    ch2: 2.65, ch3: 1.24, ph: 7.20,
+    desc: "フェニル基の引っ張りは弱いのに、隣のCH₂は 2.65 ppm まで左にいます。環の平面内・外側では環電流の誘起磁場が B₀ と同じ向きに重なり、感じる磁場が強くなるためです。もっと劇的なのは環自身の水素（紫）で、約 7.20 ppm。電子を引く官能基の並びとは別の理由で移動しています。仕組みは第4章「なぜ芳香族は7 ppm？」で扱います。",
+    phDesc: "環の水素5個です。フェニル基が電子を強く引くわけではありません。π電子の環電流が作る誘起磁場が環の外側で B₀ と同じ向きに重なり、感じる磁場が強くなって共鳴周波数が上がるため、約 7.20 ppm と遠く左に出ます。実際は o/m/p位で位置が少し違いマルチプレットになりますが、この章では位置だけ見るため単一ピークにまとめています。環電流の向きの図は第4章にあります。" }
 ];
 var derivX = "OH";
 var derivAnim = 0;
@@ -5368,18 +6166,28 @@ function derivDef() {
 }
 function buildDerivGroups() {
   var d = derivDef();
+  var isPh = d.key === "PH";
+  MOLECULES.deriv.order = isPh ? ["ph", "ch2", "ch3"] : ["ch2", "ch3"];
+  MOLECULES.deriv.chipOrder = MOLECULES.deriv.order;
+  MOLECULES.deriv.ppmMax = isPh ? 8 : 5;
+  PPM_MAX = MOLECULES.deriv.ppmMax;
   var gs = {
     ch2: {
       id: "ch2", label: "CH₂（主役）", specLabel: "CH₂",
-      sub: d.key === "H" ? "主役の炭素（X = H ではCH₃で、左と等価）" : "メチレン基（Xの隣の炭素についた水素）",
+      sub: d.key === "H" ? "主役の炭素（X = H ではCH₃で、左と等価）"
+        : isPh ? "メチレン基（フェニル基の隣の炭素についた水素）"
+        : "メチレン基（Xの隣の炭素についた水素）",
       shift: d.ch2, dec: 2, integral: 2, color: "#ea580c",
       neighbor: "ch3", neighbors: ["ch3"], neighborCount: 0, countEditable: false,
       mult: "シングレット", multShort: "シングレット",
       shield: labShield(d.ch2), eff: labEff(d.ch2), shieldSlope: 0.16, effSlope: 0.15,
       shiftRange: [0.86, 4.12], pullLabel: "Xの引っ張りの強さ",
       cloudStatic: true, cloud: labCloudFor(d.ch2, 0.16),
-      contrib: { base: 0.86, elec: d.ch2 - 0.86, curr: 0,
-        note: "基準は X = H（エタン）の 0.86 ppm。そこから左への移動分が、Xが電子を引く効果です。位置は代表値で、溶媒や濃度で少し動きます。" },
+      contrib: isPh
+        ? { base: 0.86, elec: 0.69, curr: 1.10,
+            note: "基準 0.86 ppm に、環炭素の引っ張り（①）と環電流の誘起磁場（②）が重なって 2.65 ppm です。内訳は目安です。" }
+        : { base: 0.86, elec: d.ch2 - 0.86, curr: 0,
+            note: "基準は X = H（エタン）の 0.86 ppm。そこから左への移動分が、Xが電子を引く効果です。位置は代表値で、溶媒や濃度で少し動きます。" },
       currFrom: [], desc: d.desc
     },
     ch3: {
@@ -5396,6 +6204,21 @@ function buildDerivGroups() {
       desc: "Xから遠いCH₃です。引っ張りの影響は弱く、位置はあまり動きません。大きく動くのは、官能基のすぐ隣のCH₂です。"
     }
   };
+  if (isPh) {
+    gs.ph = {
+      id: "ph", label: "環の水素（C₆H₅）", specLabel: "環のH",
+      sub: "フェニル基の水素 ×5（実際は o/m/p位）",
+      shift: d.ph, dec: 2, integral: 5, color: "#7c3aed",
+      neighbor: null, neighbors: [], neighborCount: 0, countEditable: false,
+      mult: "マルチプレット（ここでは1本に集約）", multShort: "マルチプレット",
+      shield: 0.12, eff: 0.93, shieldSlope: 0.10, effSlope: 0.08,
+      shiftRange: [5.7, 8.7], pullLabel: "環電流の強さ",
+      cloudStatic: true, cloud: { r: 0.30, op: 0.10, pull: 0.05, elong: 1.0 },
+      contrib: { base: 5.40, elec: 0.32, curr: 1.48,
+        note: "基準と電子密度だけでは約 5.72 ppm。残りの +1.48 ppm が環電流の誘起磁場の分です（内訳は目安で、o/m/pの小さな差はここではまとめています）。" },
+      currFrom: [], desc: d.phDesc
+    };
+  }
   MOLECULES.deriv.groups = gs;
   MOLECULES.deriv.formula = d.formula;
   GROUPS = gs;
@@ -5415,8 +6238,8 @@ function buildDerivVis() {
   var d = derivDef();
   var Ca = POS.Ca, Cb = POS.Cb, Xp = POS.O;
   vis.oPos = Xp;
-  vis.groupMeshes = { ch3: [], ch2: [], x: [] };
-  vis.hMeshes = { ch3: [], ch2: [], x: [] };
+  vis.groupMeshes = { ch3: [], ch2: [], x: [], ph: [] };
+  vis.hMeshes = { ch3: [], ch2: [], x: [], ph: [] };
   bond(Ca, Cb);
   [POS.h1, POS.h2, POS.h3].forEach(function (hp) { bond(Ca, hp); });
   [POS.h4, POS.h5].forEach(function (hp) { bond(Cb, hp); });
@@ -5451,6 +6274,50 @@ function buildDerivVis() {
     xAtom(Xp, 0.46, 0xe23b3b);
     regAtom(vis, POS.Ho, 0.27, 0xe8edf3, "x", true);
     xLab = makeTextSprite("–OH", "#0f9488", 1.3); xLab.position.copy(Xp).add(V(0.95, 0.8, 0));
+  } else if (d.key === "PH") {
+    // phenyl ring: same compact ring + pi cloud as the block lab's
+    // phenyl, hung on the Cb-X axis so the CH2 sits in the ring plane
+    bond(Cb, Xp);
+    var u = new THREE.Vector3().subVectors(Xp, Cb).normalize();
+    var v = new THREE.Vector3().crossVectors(V(0, 0, 1), u).normalize();
+    var w = new THREE.Vector3().crossVectors(u, v).normalize();
+    var RR = 1.15, center = Xp.clone().addScaledVector(u, RR);
+    var ringC = [], ringDir = [], i;
+    for (i = 0; i < 6; i++) {
+      var th = i * Math.PI / 3;
+      var rd = u.clone().multiplyScalar(-Math.cos(th)).addScaledVector(v, Math.sin(th));
+      ringDir.push(rd);
+      ringC.push(center.clone().addScaledVector(rd, RR));
+    }
+    for (i = 0; i < 6; i++) {
+      bond(ringC[i], ringC[(i + 1) % 6], 0.10);
+      if (i % 2 === 0) {
+        bond(center.clone().add(ringC[i].clone().sub(center).multiplyScalar(0.84)),
+             center.clone().add(ringC[(i + 1) % 6].clone().sub(center).multiplyScalar(0.84)), 0.05);
+      }
+    }
+    for (i = 0; i < 6; i++) regAtom(vis, ringC[i], 0.40, 0x3b4756, "ph", false);
+    for (i = 1; i < 6; i++) {
+      var hpPh = ringC[i].clone().addScaledVector(ringDir[i], 0.92);
+      bond(ringC[i], hpPh, 0.08);
+      regAtom(vis, hpPh, 0.27, 0x7c3aed, "ph", true);
+      addCloud(vis, "ph", hpPh, ringDir[i]);
+    }
+    var piMats = [];
+    [-1, 1].forEach(function (sd) {
+      var mat = new THREE.MeshBasicMaterial({ color: 0x7cc4ff, transparent: true, opacity: 0.26, depthWrite: false });
+      var torus = new THREE.Mesh(new THREE.TorusGeometry(RR, 0.30, 12, 44), mat);
+      torus.quaternion.setFromUnitVectors(V(0, 0, 1), w);
+      torus.scale.set(1, 1, 0.55);
+      torus.position.copy(center).addScaledVector(w, sd * 0.42);
+      derivRoot.add(torus);
+      piMats.push(mat);
+    });
+    vis.ringSets.push({ gid: "ph", gids: ["ph"], piMats: piMats, electrons: [] });
+    xLab = makeTextSprite("フェニル基", "#7c3aed", 1.9);
+    xLab.position.copy(center).add(V(0, 2.15, 0));
+    xLab.renderOrder = 10;
+    addProxy(center.clone(), "ph", 1.1);
   } else { // OCOCH3 : -O-C(=O)-CH3
     bond(Cb, Xp);
     xAtom(Xp, 0.46, 0xe23b3b);
@@ -5475,8 +6342,8 @@ function buildDerivVis() {
   var lab2 = makeGroupLabel("CH", "2", "#ea580c"); lab2.position.copy(Cb).add(V(0.05, 1.3, 0)); derivRoot.add(lab2);
   addProxy(Ca.clone().add(V(-0.3, 0, 0)), "ch3");
   addProxy(Cb.clone().add(V(0, 0.05, 0.25)), "ch2");
-  derivRoot.position.x = d.key === "OAc" ? -0.85 : 0;
-  camR = d.key === "OAc" ? 9.6 : 7.6;
+  derivRoot.position.x = d.key === "OAc" ? -0.85 : (d.key === "PH" ? -1.1 : 0);
+  camZoom = 1; // distance is fitted to the molecule, OAc included
   buildRoot = ethRoot;
 }
 function buildDerivButtons() {
@@ -5484,16 +6351,41 @@ function buildDerivButtons() {
   wrap.innerHTML = "";
   DERIV_X.forEach(function (d) {
     var b = document.createElement("button");
-    b.className = "deriv-btn" + (d.key === derivX ? " on" : "");
+    b.className = "deriv-btn" + (d.key === "PH" ? " phenyl" : "") + (d.key === derivX ? " on" : "");
     b.setAttribute("data-x", d.key);
-    b.innerHTML = "<span class='dname'>X = " + d.xLabel + "</span><span class='dtrait'>" + d.name + "<br />" + d.trait + "</span>";
+    b.innerHTML = d.key === "PH"
+      ? "<span class='dname'>もう一つの理由：X = " + d.xLabel + "（フェニル基）</span><span class='dtrait'>" + d.trait + "</span>"
+      : "<span class='dname'>X = " + d.xLabel + "</span><span class='dtrait'>" + d.name + "<br />" + d.trait + "</span>";
     b.addEventListener("click", function () { if (derivX !== d.key) setDerivX(d.key); });
     wrap.appendChild(b);
   });
   var cur = derivDef();
+  var isPh = cur.key === "PH";
   $("derivFormula").textContent = cur.formula;
-  $("derivName").textContent = cur.name + " ― CH₂ピークは " + cur.ch2.toFixed(2) + " ppm（代表値）です。";
+  $("derivName").textContent = isPh
+    ? cur.name + " ― 環の水素は約 7.20 ppm、CH₂は 2.65 ppm（代表値）です。"
+    : cur.name + " ― CH₂ピークは " + cur.ch2.toFixed(2) + " ppm（代表値）です。";
+  $("derivRingLink").hidden = !isPh;
+  $("specTitle").textContent = isPh
+    ? "¹H NMRスペクトル ― 位置だけ見る（環のHは7 ppm付近）"
+    : "¹H NMRスペクトル ― CH₂ピークの位置だけ見る";
+  var hint = document.querySelector(".spec-card .spec-hint");
+  if (hint) hint.textContent = isPh
+    ? "紫の環のHと橙のCH₂の位置を見てください"
+    : "橙のCH₂ピークの横の位置だけ見てください";
+  $("specFoot").innerHTML = isPh
+    ? "紫の環の水素（約 7.20 ppm）は環電流で左に出ます。実際は o/m/p位のマルチプレットですが、ここでは単一ピークにまとめています。右端の灰色のピークが基準（TMS・0 ppm）です。"
+    : MOLECULES.deriv.foot;
+  $("molLegend").innerHTML = MOLECULES.deriv.legend + (isPh
+    ? "<div class=\"row\"><span class=\"dot\" style=\"background:#7cc4ff\"></span>π電子雲（環の上下）</div>" +
+      "<div class=\"row\"><span class=\"dot\" style=\"background:#7c3aed\"></span>環の水素</div>"
+    : "");
+  $("cloudNote").innerHTML = isPh
+    ? "環の上下の水色の雲がπ電子雲です。環の外側では環電流の誘起磁場が B₀ と同じ向きに重なります（向きの図は第4章）。"
+    : MOLECULES.deriv.cloudNote;
+  bindTerms();
 }
+$("derivRingLink").addEventListener("click", function () { setRoom("ch4"); });
 function setDerivX(key) {
   var from = GROUPS.ch2 ? liveShift(GROUPS.ch2) : null;
   if (from !== null) ghostPeak = { shift: from, ratios: [1], spacing: 0 };
@@ -5505,7 +6397,7 @@ function setDerivX(key) {
   buildDerivButtons();
   buildChips();
   $("molTitle").textContent = "分子 ― " + derivDef().formula;
-  selectGroup("ch2");
+  selectGroup(key === "PH" ? "ph" : "ch2");
   // slide the CH2 peak from the old position to the new one
   var to = derivDef().ch2, token = ++derivAnim;
   if (from === null || Math.abs(from - to) < 0.01) { resizeMain(); return; }
@@ -5593,6 +6485,7 @@ function startTransition(prev, side) {
   vis.ghostClouds = prev.clouds.map(function (ct) {
     var m = new THREE.Mesh(new THREE.SphereGeometry(1, 26, 20),
       new THREE.MeshBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.14, depthWrite: false, side: THREE.DoubleSide }));
+    m.userData.noFit = true;
     m.position.copy(ct.pos);
     m.quaternion.copy(ct.quat);
     m.scale.copy(ct.scale).multiplyScalar(1.04);
@@ -5824,13 +6717,19 @@ function drawRoofCell(cv, series, opts) {
   });
   labelJobs.sort(function (a, b) { return a.x - b.x; });
   for (var li = 1; li < labelJobs.length; li++) {
-    if (labelJobs[li].x - labelJobs[li - 1].x < 62) labelJobs[li].x = labelJobs[li - 1].x + 62;
+    if (labelJobs[li].x - labelJobs[li - 1].x < 66) labelJobs[li].x = labelJobs[li - 1].x + 66;
+  }
+  for (var lj = labelJobs.length - 1; lj >= 0; lj--) {
+    labelJobs[lj].x = Math.min(labelJobs[lj].x, W - R - 34 - (labelJobs.length - 1 - lj) * 66);
+    if (lj > 0 && labelJobs[lj].x - labelJobs[lj - 1].x < 66) {
+      labelJobs[lj - 1].x = labelJobs[lj].x - 66;
+    }
   }
   labelJobs.forEach(function (j) {
     ctx.save();
     ctx.globalAlpha = j.alpha; ctx.fillStyle = j.color;
     ctx.font = "700 12.5px 'Noto Sans JP', sans-serif"; ctx.textAlign = "center";
-    ctx.fillText(j.label, Math.max(L + 28, Math.min(W - R - 28, j.x)), j.y);
+    ctx.fillText(j.label, Math.max(L + 34, j.x), j.y);
     ctx.restore();
   });
 }
@@ -6024,8 +6923,8 @@ function updateCoupleRoot(dir, animate) {
   $("crLabUp").classList.toggle("on", up);
   $("crLabDown").classList.toggle("on", !up);
   $("crRead").innerHTML = up
-    ? "隣が<b>上向き</b>の分子では、見ている水素が感じる磁場が<b>わずかに弱く</b>、ピークは<b>右</b>の位置に出ます。試料には上向きと下向きの分子がほぼ半分ずつあるので、左右2本に分かれて<b>二重線</b>になります。"
-    : "隣が<b>下向き</b>の分子では、見ている水素が感じる磁場が<b>わずかに強く</b>、ピークは<b>左</b>の位置に出ます。試料には上向きと下向きの分子がほぼ半分ずつあるので、左右2本に分かれて<b>二重線</b>になります。";
+    ? "隣の水素（代表の1個）の核スピンが<b>上向き</b>の分子では、見ている水素が感じる磁場が<b>わずかに弱く</b>、ピークは<b>右</b>の位置に出ます。試料には上向きと下向きの分子がほぼ半分ずつあるので、左右2本に分かれて<b>二重線</b>になります。"
+    : "隣の水素（代表の1個）の核スピンが<b>下向き</b>の分子では、見ている水素が感じる磁場が<b>わずかに強く</b>、ピークは<b>左</b>の位置に出ます。試料には上向きと下向きの分子がほぼ半分ずつあるので、左右2本に分かれて<b>二重線</b>になります。";
 }
 document.querySelectorAll(".cr-dir-btn").forEach(function (b) {
   b.addEventListener("click", function () { updateCoupleRoot(b.getAttribute("data-dir"), true); });
@@ -6100,7 +6999,7 @@ function setMolecule(mid) {
   tolRoot.visible = mid === "toluene";
   if (labRoot) labRoot.visible = mid === "lab";
   if (derivRoot) derivRoot.visible = mid === "deriv";
-  camR = mid === "lab" ? 8.8 : 7.6;
+  camZoom = 1;
   $("specTitle").textContent = mid === "lab" ? "¹H NMRスペクトル ― ブロック実験室"
     : mid === "deriv" ? "¹H NMRスペクトル ― CH₂ピークの位置だけ見る"
     : "¹H NMRスペクトル ― " + M.name;
@@ -6117,7 +7016,7 @@ function setMolecule(mid) {
     buildDerivButtons();
     $("molTitle").textContent = "分子 ― " + derivDef().formula;
     buildChips();
-    selectGroup("ch2");
+    selectGroup(derivX === "PH" ? "ph" : "ch2");
   }
   else { buildChips(); selectGroup(M.def); }
   resizeMain();
@@ -6133,9 +7032,9 @@ function setMolecule(mid) {
 var ROOMS = {
   ch1: {
     title: "第1章　なぜ移動する？ ― 化学シフト",
-    takeaway: "ピークの<b>横の位置</b>は、水素のまわりの電子環境で決まります。",
-    feature: "骨格 CH₃–CH₂–X は固定して、官能基Xだけを替えます。電子を引くXほどCH₂の電子密度が下がり、ピークは低磁場（左）へ移動します。ここでは位置だけに注目してください。",
-    canSay: "位置で環境が分かる ― 電子を引く官能基の隣ほど、ピークは低磁場（左）に出る。",
+    takeaway: "ピークの<b>横の位置</b>は、水素のまわりの電子環境と、環電流が作る磁場で決まります。",
+    feature: "骨格 CH₃–CH₂–X は固定して、官能基Xだけを替えます。電子を引くXほどCH₂の電子密度が下がり、ピークは低磁場（左）へ移動します。最後のフェニル基だけは別の理由で、環の水素が環電流で約7 ppmに出ます（仕組みは第4章）。",
+    canSay: "位置で環境が分かる ― 電子を引く官能基の隣ほどピークは低磁場（左）に出て、芳香環の水素は環電流で約7 ppmに出る。",
     nextQ: "でも、水素が何個あるかは位置だけでは分からない。",
     next: "ch2", nextLabel: "第2章　面積は何を表す？ へ"
   },
@@ -6150,8 +7049,8 @@ var ROOMS = {
   ch3: {
     title: "第3章　なぜ分かれる？ ― カップリング",
     takeaway: "隣に<b>等価な</b>水素が <b>n 個</b>いれば、ピークは <b>n+1 本</b>に割れます。",
-    feature: "まず隣1個で、スピンの向きが結合の電子を通して伝わる様子を見ます。次にエタノールのCH₃（三重線）とCH₂（四重線）で組み合わせを数え、カップリング棚で隣の数を 3→2→1→0 と替えて確かめます。",
-    canSay: "向きが電子を通して伝わるから割れる ― 割れ方で隣が分かり、「+1」はスピンの向きの組み合わせの種類の数、強さの比はパスカルの三角形。",
+    feature: "まず代表の1個で、核スピンの向きが結合の電子に伝わる様子を見ます。次にエタノールのCH₃（三重線）とCH₂（四重線）で組み合わせを数え、カップリング棚で隣の数を 3→2→1→0 と替えて確かめます。",
+    canSay: "各核スピンの向きが電子を通して伝わるから割れる ― 割れ方で隣が分かり、「+1」は向きの組み合わせの種類の数、強さの比はパスカルの三角形。",
     nextQ: "芳香族の水素は、なぜ 7 ppm という遠い場所に出るのだろう？",
     next: "ch4", nextLabel: "第4章　なぜ芳香族は7 ppm？ へ"
   },
@@ -6174,7 +7073,7 @@ var ROOMS = {
   ch6: {
     title: "第6章　なぜo/m/pで本数が違う？ ― 複雑な割れ方の読み方",
     takeaway: "割れ方は、<b>相手が誰で・何個いて・どれだけ近いか</b>で決まります。",
-    feature: "ベンゼン（全部同じで1本）→ 1,3,5-三置換（置換基3つでも全部同じ）→ para-二置換（2種類）→ 1,2,4-三置換（全部違うが d・dd・d と読める）→ トルエン（全部違って近い）の順に、対称性が崩れる過程を見ます。環の上で位置を選ぶと相手が光り、磁場（60 / 400 / 900 MHz）を替えると寄りかかりの強さが変わります。",
+    feature: "ベンゼン（全部同じで1本）→ 1,3,5-三置換（置換基3つでも全部同じ）→ para-二置換（2種類）→ 1,2,4-三置換（全部違うが d・dd・d と読める）→ トルエン（全部違って近い）の順に、対称性が崩れる過程を見ます。環の上で位置を選ぶと相手が光ります。最後の屋根効果では、磁場（60 / 400 / 900 MHz）を替えると寄りかかりの強さが変わります。",
     canSay: "本数の違いは相手の違い ― 全部同じなら1本、相手の組み合わせが位置ごとに違えば本数も形も違う。傾きの方向で相手のいる側が分かる。",
     nextQ: "位置・面積・割れ方を、自由な組み合わせで試してみよう。",
     next: "app", nextLabel: "応用編　ブロック実験室 へ"
@@ -6197,8 +7096,8 @@ var ROOMS = {
   },
   ex: {
     title: "演習編　ピークを帰属してみよう",
-    takeaway: "位置→面積→割れ方の順に読めば、知らない化合物のピークも<b>根拠を持って帰属</b>できます。",
-    feature: "アセトンからメントールまで9化合物。ピークを選んで構造のどこか当ててみてください。スペクトルは代表値で描いた模式スペクトルで、溶媒は各化合物に明記しています。答えと根拠は開いたときだけ見えます。",
+    takeaway: "位置→割れ方の順に読み、詰まったら積分を開けば、知らない化合物のピークも<b>根拠を持って帰属</b>できます。",
+    feature: "アセトンからメントールまで9化合物、ピークを選んで構造のどこか当ててみてください。",
     canSay: "帰属は根拠の積み重ね ― 位置が環境を、面積が数を、割れ方が隣を教えてくれる。重なって読めない所は、読めないと言えることも実務の力。",
     nextQ: "そもそも、ピークの裏側で磁化は何をしているのだろう？",
     next: "basic", nextLabel: "基礎編　磁化の動き へ"
@@ -6225,9 +7124,10 @@ function applyRoomVisibility() {
   $("shiftSeg").hidden = room !== "ch3";
   $("coupleRootCard").hidden = room !== "ch3";
   $("derivCard").hidden = room !== "ch1";
+  $("posOnlyNote").hidden = room !== "ch1";
   $("ringCard").hidden = room !== "ch4";
   document.querySelector(".spec-card").classList.toggle("tol-zoom", room === "ch4" || room === "ch5" || room === "ch6");
-  document.querySelector(".spec-card").classList.toggle("no-sticky", room === "ch6");
+  document.querySelector(".spec-card").classList.remove("no-sticky");
   $("integralCard").hidden = room !== "ch2";
   $("substCard").hidden = room !== "ch5";
   $("roofCard").hidden = room !== "ch6";
@@ -6283,7 +7183,6 @@ function setRoom(room) {
     if (window.__basicResize) window.__basicResize();
   } else if (room === "ch1") {
     setMolecule("deriv");
-    if (hint) hint.textContent = "橙のCH₂ピークの横の位置だけ見てください";
   } else if (room === "ch2") {
     setMolecule("ethanol");
     selectGroup("ch3");
@@ -6419,7 +7318,7 @@ function annuResize() {
   if (!w || !h) return;
   annu.renderer.setSize(w, h);
   annu.camera.aspect = w / h;
-  annu.dist = annu.camera.aspect >= 1.3 ? 11.0 : (annu.camera.aspect >= 1 ? 12.4 : 13.8);
+  annu.dist = annu.camera.aspect >= 1.3 ? 11.9 : (annu.camera.aspect >= 1 ? 13.2 : 14.6);
   annu.camera.updateProjectionMatrix();
 }
 function buildAnnulene() {
@@ -6499,12 +7398,12 @@ function buildAnnulene() {
       electrons.push({ mesh: em, y: side * 0.34, ang0: j * Math.PI * 2 / 9 + (side > 0 ? 0.35 : 0) });
     }
   });
-  var labOutA = makeTextSprite("外側H 約9.3 ppm", "#c2410c", 4.1);
+  var labOutA = makeTextSprite("外側H 約9.3 ppm", "#c2410c", 3.1);
   var oa = 280 * Math.PI / 180;
-  labOutA.position.set(Math.cos(oa) * (R + 1.55), 0.7, Math.sin(oa) * (R + 1.55));
+  labOutA.position.set(Math.cos(oa) * (R + 1.7), 1.05, Math.sin(oa) * (R + 1.7));
   group.add(labOutA);
-  var labInA = makeTextSprite("内側H 約−3 ppm", "#0369a1", 4.1);
-  labInA.position.set(0, 0.9, 0);
+  var labInA = makeTextSprite("内側H 約−3 ppm", "#0369a1", 3.1);
+  labInA.position.set(0, 1.2, 0);
   group.add(labInA);
 
   annu = { renderer: renderer, scene: scene, camera: camera, group: group,
@@ -6673,7 +7572,7 @@ var GLOSSARY = {
   chemicalshift: ["化学シフト", "ピークが現れる位置（ppm）。水素のまわりの電子環境で決まります。基準物質からのずれで表すため、装置の磁場の強さによらず同じ値になります。"],
   tms: ["基準（TMS）", "テトラメチルシラン。¹H NMRの基準物質で、その水素のピークを 0 ppm と決めます。化学シフトは、基準の水素と比べてどれだけ低磁場側（左）へずれているかを表す数です。スペクトルの右端の灰色のピークが基準です。"],
   shielding: ["遮蔽", "水素のまわりの電子雲が、外部磁場を打ち消す方向に働くこと。遮蔽が強い水素は実効磁場が弱くなり、高磁場側（右、小さい ppm）にピークが出ます。酸素など電気陰性度の高い原子の近くでは電子雲が引かれて遮蔽が弱まります。"],
-  coupling: ["スピン結合（スピン–スピン分裂）", "隣の水素のスピンの向きが、結合の電子を介して伝わり、ピークが複数本に割れる現象。空間を飛んで磁石同士が直接引き合うのではありません。割れ方は隣のスピンの向きの組み合わせで決まります。"],
+  coupling: ["スピン結合（スピン–スピン分裂）", "隣の水素の各核スピンの向きが、まず結合の電子に伝わり、結合を介して見ている水素まで届いてピークが複数本に割れる現象。空間を飛んで磁石同士が直接引き合うのではありません。割れ方は、水素の各核スピンの向きの組み合わせで決まります。"],
   multiplicity: ["多重度", "ピークの割れ方（本数と形）の呼び方。1本はシングレット、2本はダブレット、3本はトリプレット、4本はカルテット。隣に等価な水素が n 個あると n+1 本に割れます。相手が別々の組（左右で違う基など）なら、組ごとに (n+1) を掛け算した本数が最大で、結合定数Jが近いと線が重なって見かけの本数はそれより少なくなります。"],
   jconst: ["結合定数 J", "カップリングで割れた線同士の間隔（Hz）。装置の磁場の強さによらず一定です。アルキル同士の隣り合う水素ではどちらも約7 Hzと近いため、別々の組の線が重なって、見かけは合計個数+1本に近づくことが多いです。"],
   integral: ["積分値", "ピークの面積。含まれる水素の個数に比例します。エタノールでは CH₃ : CH₂ : OH ＝ 3 : 2 : 1 になり、基ごとの水素の個数を読み取る手がかりになります。"],
@@ -7271,21 +8170,6 @@ function halo(x, y, r) {
   return '<circle class="ex-halo" cx="' + n1(x) + '" cy="' + n1(y) + '" r="' + r + '"/>';
 }
 function part(id, inner) { return '<g class="ex-part" data-part="' + id + '">' + inner + "</g>"; }
-function vx(cx, cy, r, deg) {
-  var a = deg * Math.PI / 180;
-  return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
-}
-function ring(cx, cy, r, startDeg) {
-  var pts = [], i, p;
-  for (i = 0; i < 6; i++) { p = vx(cx, cy, r, startDeg + i * 60); pts.push(n1(p[0]) + "," + n1(p[1])); }
-  return '<polygon class="ex-bond" points="' + pts.join(" ") + '"/>' +
-    '<circle class="ex-bond-thin" cx="' + cx + '" cy="' + cy + '" r="' + n1(r * 0.6) + '"/>';
-}
-function dbl(x1, y1, x2, y2) {
-  var dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
-  var ox = -dy / len * 3.6, oy = dx / len * 3.6;
-  return ln(x1 + ox, y1 + oy, x2 + ox, y2 + oy) + ln(x1 - ox, y1 - oy, x2 - ox, y2 - oy);
-}
 function wedge(x1, y1, x2, y2) {
   var dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
   var ox = -dy / len * 5, oy = dx / len * 5;
@@ -7300,10 +8184,90 @@ function hashBond(x1, y1, x2, y2) {
   }
   return out;
 }
-function ringPlain(cx, cy, r, startDeg) {
-  var pts = [], i, p;
-  for (i = 0; i < 6; i++) { p = vx(cx, cy, r, startDeg + i * 60); pts.push(n1(p[0]) + "," + n1(p[1])); }
-  return '<polygon class="ex-bond" points="' + pts.join(" ") + '"/>';
+
+
+/* ----- RDKit depiction -----
+   Atom coordinates and bonds computed by RDKit from SMILES
+   (atoms = [element, x, y], bonds = [a, b, order], 1.5 =
+   aromatic). Carbons are skeletal vertices / line ends,
+   hetero atoms carry their element symbol (OH / NH where
+   the hydrogen is the point). Assignment sites (mol.sites)
+   sit on atom coordinates: a dashed halo plus a generous
+   invisible hit circle, resolved to the nearest atom centre
+   so neighbouring ring carbons never steal each other's tap. */
+function drawMol(c) {
+  var m = c.mol, atoms = m.atoms;
+  var xs = atoms.map(function (a) { return a[1]; });
+  var ys = atoms.map(function (a) { return a[2]; });
+  var mx = (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2;
+  var my = (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2;
+  var w = Math.max.apply(null, xs) - Math.min.apply(null, xs) || 1;
+  var h = Math.max.apply(null, ys) - Math.min.apply(null, ys) || 1;
+  var scale = Math.min(264 / w, 168 / h, 42);
+  function P(i) { return [170 + (atoms[i][1] - mx) * scale, 120 - (atoms[i][2] - my) * scale]; }
+  function lab(i) {
+    if (m.labels && m.labels[i]) return m.labels[i];
+    return atoms[i][0] === "C" ? "" : atoms[i][0];
+  }
+  function trim(i) { var t = lab(i); return t ? (t.length > 1 ? 15 : 11) : 0; }
+  var stereo = {};
+  (m.stereo || []).forEach(function (st) { stereo[st[0] + "-" + st[1]] = st[2]; });
+  var out = [];
+  m.bonds.forEach(function (b, bi) {
+    var a = P(b[0]), d = P(b[1]);
+    var dx = d[0] - a[0], dy = d[1] - a[1], len = Math.hypot(dx, dy) || 1;
+    var ux = dx / len, uy = dy / len, ox = -uy, oy = ux;
+    var a2 = [a[0] + ux * trim(b[0]), a[1] + uy * trim(b[0])];
+    var d2 = [d[0] - ux * trim(b[1]), d[1] - uy * trim(b[1])];
+    var kind = stereo[b[0] + "-" + b[1]] || stereo[b[1] + "-" + b[0]];
+    if (kind === "wedge" || kind === "hash") {
+      /* narrow end on the ring carbon, wide end on the substituent */
+      var from = stereo[b[0] + "-" + b[1]] ? a : d;
+      var to = stereo[b[0] + "-" + b[1]] ? d2 : a2;
+      out.push(kind === "wedge" ? wedge(from[0], from[1], to[0], to[1])
+                                : hashBond(from[0], from[1], to[0], to[1]));
+      return;
+    }
+    if (b[2] === 2) {
+      out.push(ln(a2[0] + ox * 3.4, a2[1] + oy * 3.4, d2[0] + ox * 3.4, d2[1] + oy * 3.4));
+      out.push(ln(a2[0] - ox * 3.4, a2[1] - oy * 3.4, d2[0] - ox * 3.4, d2[1] - oy * 3.4));
+      return;
+    }
+    out.push(ln(a2[0], a2[1], d2[0], d2[1]));
+    if (b[2] === 1.5 && (m.dblA || []).indexOf(bi) >= 0) {
+      /* Kekule inner line, offset toward the ring centre
+         (first listed ring wins for a fused bond) */
+      var ringAtoms = (m.rings || []).filter(function (r) {
+        return r.indexOf(b[0]) >= 0 && r.indexOf(b[1]) >= 0;
+      })[0] || [];
+      var cen = [0, 0];
+      ringAtoms.forEach(function (i) { var q = P(i); cen[0] += q[0] / ringAtoms.length; cen[1] += q[1] / ringAtoms.length; });
+      var side = (cen[0] - (a[0] + d[0]) / 2) * ox + (cen[1] - (a[1] + d[1]) / 2) * oy >= 0 ? 1 : -1;
+      var ix = ox * side * 5.6, iy = oy * side * 5.6, sh = len * 0.22;
+      out.push(ln(a[0] + ux * sh + ix, a[1] + uy * sh + iy,
+                  d[0] - ux * sh + ix, d[1] - uy * sh + iy, "ex-bond-inner"));
+    }
+  });
+  /* assignment sites on atom coordinates */
+  var haloR = Math.max(15, Math.min(20, scale * 0.42));
+  c.parts.forEach(function (pt) {
+    var inner = "";
+    (m.sites[pt.id] || []).forEach(function (i) {
+      var q = P(i);
+      inner += halo(q[0], q[1], haloR) +
+        '<circle class="ex-hitarea" cx="' + n1(q[0]) + '" cy="' + n1(q[1]) + '" r="25"/>' +
+        '<circle class="ex-part-dot" cx="' + n1(q[0]) + '" cy="' + n1(q[1]) + '" r="3.4"/>';
+    });
+    out.push(part(pt.id, inner));
+  });
+  /* hetero labels last, so halos never cross the letters */
+  atoms.forEach(function (at, i) {
+    var t = lab(i);
+    if (!t) return;
+    var q = P(i);
+    out.push(tx(q[0], q[1] + 6, t, at[0] === "O" ? "ex-atom-o" : "ex-atom-n"));
+  });
+  return out.join("");
 }
 
 /* ----- compound data : representative 1H shifts ----- */
@@ -7311,33 +8275,27 @@ var EX = [
 {
   name: "アセトン", formula: "C₃H₆O", level: "入門", solvent: "CDCl₃",
   ppm: [5, 0],
-  intro: "まずピーク1本だけのスペクトルです。なぜ1本で、なぜ面積が6Hなのかを説明できれば合格です。",
+  intro: "まずピーク1本だけのスペクトルです。なぜ1本なのかを説明できれば合格です。",
   hint: "分子の中に水素の組はいくつありますか。2つのCH₃は同じ環境ですか。隣に水素はいますか。",
-  struct:
-    dbl(170, 118, 170, 68) + tx(170, 52, "O") +
-    part("ch3", halo(92, 148, 30) + halo(248, 148, 30) + ln(170, 118, 104, 142) + ln(170, 118, 236, 142) +
-      tx(88, 156, "CH₃") + tx(252, 156, "CH₃")),
+  mol: { atoms: [["C",-1.299,-0.75],["C",0,0],["C",1.299,-0.75],["O",0,1.5]],
+    bonds: [[0,1,1],[1,2,1],[1,3,2]], sites: { ch3: [0,2] } },
   parts: [{ id: "ch3", label: "2つのCH₃（等価）" }],
   peaks: [
-    { d: 2.10, mult: "シングレット（s）", pat: "s", int: 6, part: "ch3",
-      why: "位置2.10 ppmはカルボニル基（C=O）の隣。2つのCH₃は等価なので面積は合わせて6H、隣の炭素に水素がないので割れません。" }
+    { d: 2.17, mult: "シングレット（s）", pat: "s", int: 6, part: "ch3",
+      why: "位置2.17 ppm（CDCl₃中の代表値）はカルボニル基（C=O）の隣。2つのCH₃は等価なので面積は合わせて6H、隣の炭素に水素がないので割れません。" }
   ]
 },
 {
   name: "ジエチルエーテル", formula: "C₄H₁₀O", level: "入門", solvent: "CDCl₃",
   ppm: [5, 0],
-  intro: "カルテットとトリプレットのペアです。積分比は2 : 3（4H : 6H）。どちらが酸素の隣でしょう。",
+  intro: "カルテットとトリプレットのペアです。どちらが酸素の隣でしょう。",
   hint: "割れ方は相手を教えてくれます。4本に割れる方は隣に水素3個、3本の方は隣に2個。位置は酸素の隣ほど低磁場（左）です。",
-  struct:
-    part("ch3", halo(52, 146, 28) + halo(288, 146, 28) + ln(66, 138, 104, 110) + ln(274, 138, 236, 110) +
-      tx(50, 154, "CH₃") + tx(290, 154, "CH₃")) +
-    part("ch2", halo(118, 100, 28) + halo(222, 100, 28) + ln(132, 108, 156, 130) + ln(208, 108, 184, 130) +
-      tx(118, 108, "CH₂") + tx(222, 108, "CH₂")) +
-    tx(170, 146, "O"),
+  mol: { atoms: [["C",-2.598,-0.3],["C",-1.299,0.45],["O",0,-0.3],["C",1.299,0.45],["C",2.598,-0.3]],
+    bonds: [[0,1,1],[1,2,1],[2,3,1],[3,4,1]], sites: { ch3: [0,4], ch2: [1,3] } },
   parts: [{ id: "ch3", label: "2つのCH₃（等価）" }, { id: "ch2", label: "酸素の両隣のCH₂（等価）" }],
   peaks: [
-    { d: 3.38, mult: "カルテット（q, J≈7.1 Hz）", pat: "q", j: 7.1, int: 4, part: "ch2",
-      why: "酸素の隣なので低磁場の3.38 ppm。隣のCH₃（水素3個）で4本に割れ、左右等価なCH₂が2つで面積4Hです。" },
+    { d: 3.48, mult: "カルテット（q, J≈7.1 Hz）", pat: "q", j: 7.1, int: 4, part: "ch2",
+      why: "酸素の隣なので低磁場の3.48 ppm（CDCl₃中の代表値）。隣のCH₃（水素3個）で4本に割れ、左右等価なCH₂が2つで面積4Hです。" },
     { d: 1.21, mult: "トリプレット（t, J≈7.1 Hz）", pat: "t", j: 7.1, int: 6, part: "ch3",
       why: "酸素から遠いので高磁場の1.21 ppm。隣のCH₂（水素2個）で3本に割れ、等価なCH₃が2つで面積6H。Jが同じことが相手同士の証拠です。" }
   ]
@@ -7345,14 +8303,10 @@ var EX = [
 {
   name: "酢酸エチル", formula: "C₄H₈O₂", level: "基礎", solvent: "CDCl₃",
   ppm: [5, 0],
-  intro: "シングレット1つと、カルテット・トリプレットのペア。3本のピークを位置・面積・割れ方で切り分けます。",
+  intro: "シングレット1つと、カルテット・トリプレットのペア。3本のピークを位置と割れ方で切り分けます。",
   hint: "カルテットとトリプレットはJが同じペアです。残るシングレットは、カルボニルの隣のCH₃。2 ppm付近が目印です。",
-  struct:
-    part("ac", halo(48, 92, 28) + ln(66, 100, 98, 120) + tx(46, 100, "CH₃")) +
-    dbl(112, 128, 112, 176) + tx(112, 198, "O") +
-    ln(112, 128, 152, 104) + tx(168, 104, "O") +
-    part("och2", halo(224, 124, 28) + ln(184, 104, 210, 118) + tx(226, 132, "CH₂")) +
-    part("ch3", halo(292, 92, 28) + ln(240, 120, 276, 102) + tx(294, 100, "CH₃")),
+  mol: { atoms: [["C",-2.875,-0.22],["C",-1.483,0.339],["O",-0.303,-0.588],["C",1.089,-0.03],["C",2.269,-0.956],["O",1.302,1.455]],
+    bonds: [[0,1,1],[1,2,1],[2,3,1],[3,4,1],[3,5,2]], sites: { ac: [4], och2: [1], ch3: [0] } },
   parts: [
     { id: "ac", label: "カルボニルの隣のCH₃" },
     { id: "och2", label: "酸素の隣のCH₂" },
@@ -7369,34 +8323,29 @@ var EX = [
 },
 {
   name: "トルエン", formula: "C₇H₈", level: "基礎", solvent: "CDCl₃",
-  ppm: [8.5, 0],
-  intro: "本編で見たトルエンですが、今度は帰属する側です。積分比は5 : 3。芳香族の山の中身まで言えるでしょうか。",
-  hint: "7 ppm台は環電流（第4章）。面積5Hの山の中では o/m/p が全部違う環境で重なっています（第5・6章）。",
-  struct:
-    part("ring", halo(148, 118, 62) + ring(148, 118, 52, 0)) +
-    part("ch3", halo(270, 114, 28) + ln(200, 118, 244, 118) + tx(272, 126, "CH₃")),
+  ppm: [8, 0],
+  intro: "本編で見たトルエンですが、今度は帰属する側です。400 MHzでは芳香族の水素はo/m/pが重なったマルチプレットとして割れて見えます。その中身まで言えるでしょうか。",
+  hint: "7 ppm台は環電流（第4章）。その山の中では o/m/p が全部違う環境で重なっています（第5・6章）。",
+  mol: { atoms: [["C",2.571,0],["C",1.071,0],["C",0.321,1.299],["C",-1.179,1.299],["C",-1.929,0],["C",-1.179,-1.299],["C",0.321,-1.299]],
+    bonds: [[0,1,1],[1,2,1.5],[2,3,1.5],[3,4,1.5],[4,5,1.5],[5,6,1.5],[6,1,1.5]],
+    rings: [[1,2,3,4,5,6]], dblA: [1,3,5], sites: { ring: [2,3,4,5,6], ch3: [0] } },
   parts: [{ id: "ring", label: "芳香環の水素5個" }, { id: "ch3", label: "環の隣のCH₃" }],
   peaks: [
-    { d: 7.18, dLabel: "7.25–7.11", mult: "マルチプレット（m）", pat: "m", int: 5, part: "ring",
-      lines: [[-0.07, 1.4], [-0.045, 2], [-0.02, 1.2], [0, 2.2], [0.025, 1.4], [0.05, 1.9], [0.07, 1.1]],
-      why: "環電流で7 ppm台に出る芳香環の水素5個。o/m/pは全部違う環境（並びは低磁場側からm・o・p）で近くに重なり、マルチプレットになります。溶媒の残留CHCl₃（7.26 ppm）が重なることもある場所です。" },
-    { d: 2.34, mult: "シングレット（s）", pat: "s", int: 3, part: "ch3",
-      why: "環の隣のCH₃は環電流の影響で2.34 ppm。付け根の炭素に水素がないのでシングレットです。" }
+    { d: 7.18, dLabel: "7.25–7.11", mult: "マルチプレット（m、o/m/pの重なり）", pat: "tolAr", int: 5, part: "ring",
+      why: "環電流で7 ppm台に出る芳香環の水素5個。o/m/pは全部違う環境（並びは低磁場側からm・o・p）で近くに重なり、マルチプレットになります。実務ではこの山をo/m/pに厳密に分けて積分することはできず、まとめて5Hと読むのが普通です。溶媒の残留CHCl₃（7.26 ppm）が重なることもある場所です。" },
+    { d: 2.36, mult: "シングレット（s）", pat: "s", int: 3, part: "ch3",
+      why: "環の隣のCH₃は環電流の影響で2.36 ppm（CDCl₃中の代表値）。付け根の炭素に水素がないのでシングレットです。" }
   ]
 },
 {
   name: "アセトアミノフェン", formula: "C₈H₉NO₂", level: "応用", solvent: "DMSO-d₆（CDCl₃に溶けにくいため）",
-  ppm: [10.5, 0],
+  ppm: [10, 0],
   intro: "解熱鎮痛薬です。para-二置換の屋根、アセチル、そして9 ppm台に2本。アドバンス編の知識が要ります。",
   hint: "芳香族が2Hずつ2本に分かれるのはpara-二置換の証拠。OHの隣（o位）は供与基で高磁場側へ寄ります（第5章）。9 ppm台はOHとNHです。",
-  struct:
-    part("oh", halo(140, 30, 24) + ln(140, 62, 140, 42) + tx(140, 36, "OH")) +
-    ring(140, 112, 50, 270) +
-    part("ringoh", halo(97, 87, 18) + halo(183, 87, 18)) +
-    part("ringnh", halo(97, 137, 18) + halo(183, 137, 18)) +
-    part("nh", halo(140, 192, 24) + ln(140, 162, 140, 180) + tx(140, 200, "NH")) +
-    ln(158, 196, 206, 196) + dbl(214, 196, 214, 220) + tx(214, 236, "O") +
-    part("ac", halo(280, 192, 28) + ln(214, 196, 252, 196) + tx(282, 204, "CH₃")),
+  mol: { atoms: [["C",-4.231,-0.278],["C",-2.782,0.11],["O",-2.394,1.559],["N",-1.722,-0.95],["C",-0.273,-0.562],["C",0.788,-1.623],["C",2.237,-1.235],["C",2.625,0.214],["O",4.074,0.603],["C",1.564,1.275],["C",0.115,0.887]],
+    bonds: [[0,1,1],[1,2,2],[1,3,1],[3,4,1],[4,5,1.5],[5,6,1.5],[6,7,1.5],[7,8,1],[7,9,1.5],[9,10,1.5],[10,4,1.5]],
+    rings: [[4,5,6,7,9,10]], dblA: [4,6,9], labels: { 3: "NH", 8: "OH" },
+    sites: { oh: [8], ringoh: [6,9], ringnh: [5,10], nh: [3], ac: [0] } },
   parts: [
     { id: "oh", label: "フェノールのOH" },
     { id: "ringoh", label: "OHの隣（o位）の環の水素2個" },
@@ -7410,7 +8359,7 @@ var EX = [
     { d: 9.14, mult: "シングレット（s）", pat: "s", int: 1, part: "oh",
       why: "フェノールのOH。こちらも水素結合で9 ppm台。NHとの順番は条件で入れ替わることもあるので、位置だけで断定しないのが実務です。" },
     { d: 7.32, mult: "二重線（d, J≈8.7 Hz）", pat: "d", j: 8.7, int: 2, part: "ringnh",
-      why: "NH側のo位の水素2個。para-二置換なので等価な2個ずつに分かれ、相手の二重線の方へ屋根が傾きます。" },
+      why: "NH側のo位の水素2個。para-二置換なので等価な2個ずつに分かれ、相手の二重線の方へ屋根が傾きます。実測はAA′BB′型で、二重線様に見えます。" },
     { d: 6.68, mult: "二重線（d, J≈8.7 Hz）", pat: "d", j: 8.7, int: 2, part: "ringoh",
       why: "OHの隣（o位）の水素2個。OHは電子供与基でo位を高磁場側へ寄せるため（第5章）、7.32より右の6.68 ppmに出ます。" },
     { d: 1.98, mult: "シングレット（s）", pat: "s", int: 3, part: "ac",
@@ -7419,18 +8368,13 @@ var EX = [
 },
 {
   name: "アスピリン", formula: "C₉H₈O₄", level: "応用", solvent: "CDCl₃",
-  ppm: [12.5, 0],
+  ppm: [12, 0],
   intro: "芳香族の水素4個が全部違う環境で、1Hずつ4本に分かれます。置換基2つの押し引きで順番を決めてみましょう。",
   hint: "カルボン酸（COOH）は電子吸引基でo/pを低磁場へ、アセトキシ基（–OCOCH₃）は供与基でo/pを高磁場へ（第5章）。端の水素はdd、真ん中の2つはtdっぽくなります（第6章）。",
-  struct:
-    part("cooh", halo(52, 46, 26) + ln(124, 77, 96, 40) + ln(92, 36, 70, 44) + tx(50, 54, "OH")) +
-    dbl(92, 36, 72, 22) + tx(62, 18, "O") +
-    ring(150, 122, 52, 0) +
-    part("h6", halo(98, 122, 18)) + part("h3", halo(202, 122, 18)) +
-    part("h4", halo(176, 167, 18)) + part("h5", halo(124, 167, 18)) +
-    ln(176, 77, 204, 50) + tx(218, 48, "O") + ln(232, 48, 252, 62) +
-    dbl(258, 68, 258, 44) + tx(258, 34, "O") +
-    part("ac", halo(304, 94, 28) + ln(258, 68, 284, 86) + tx(306, 102, "CH₃")),
+  mol: { atoms: [["C",3.812,-1.287],["C",2.699,-0.282],["O",3.012,1.185],["O",1.272,-0.744],["C",0.158,0.261],["C",0.472,1.728],["C",-0.642,2.733],["C",-2.069,2.271],["C",-2.383,0.804],["C",-1.269,-0.201],["C",-1.583,-1.668],["O",-0.469,-2.673],["O",-3.01,-2.129]],
+    bonds: [[0,1,1],[1,2,2],[1,3,1],[3,4,1],[4,5,1.5],[5,6,1.5],[6,7,1.5],[7,8,1.5],[8,9,1.5],[9,10,1],[10,11,2],[10,12,1],[9,4,1.5]],
+    rings: [[4,5,6,7,8,9]], dblA: [4,6,8], labels: { 12: "OH" },
+    sites: { cooh: [12], h6: [8], h4: [6], h5: [7], h3: [5], ac: [0] } },
   parts: [
     { id: "cooh", label: "カルボン酸のOH" },
     { id: "h6", label: "COOHの隣の環の水素" },
@@ -7444,7 +8388,7 @@ var EX = [
       why: "カルボン酸のOHは水素結合が強く、10–12 ppmの幅の広いピークになります。位置は条件で大きく動きます。" },
     { d: 8.13, mult: "dd（J≈7.9, 1.8 Hz）", pat: "dd", j: 7.9, j2: 1.8, int: 1, part: "h6",
       why: "COOHの隣の水素。吸引基のo位で一番低磁場の8.13 ppm。相手は隣1個（大きい割れ）と1つ飛ばし1個（小さい割れ）でddです。" },
-    { d: 7.63, mult: "tdっぽい形（J≈7.6, 1.7 Hz）", pat: "td", j: 7.6, j2: 1.7, int: 1, part: "h4",
+    { d: 7.63, mult: "dddっぽい形（J≈8.1, 7.5, 1.7 Hz）", pat: "td", j: 7.6, j2: 1.7, int: 1, part: "h4",
       why: "COOHの向かい（p位）の水素。吸引基の効く先なので低磁場側に残ります。隣が2個いるので三重線がさらに小さく割れたtdっぽい形です。" },
     { d: 7.36, mult: "tdっぽい形（J≈7.6, 1.2 Hz）", pat: "td", j: 7.6, j2: 1.2, int: 1, part: "h5",
       why: "アセトキシ基の向かい（p位）の水素。供与基の効く先で高磁場側へ寄ります。隣2個でtdっぽい形です。" },
@@ -7456,20 +8400,13 @@ var EX = [
 },
 {
   name: "カフェイン", formula: "C₈H₁₀N₄O₂", level: "応用", solvent: "CDCl₃",
-  ppm: [8.5, 0],
+  ppm: [8, 0],
   intro: "割れるピークが1本もありません。N–CH₃が3つ全部シングレットで、位置だけが違います。なぜ割れないのでしょう。",
-  hint: "CH₃の隣にあるのは窒素で、その先にも水素はいません。環のCHも隣は窒素2つ。位置の違いは、まわりのカルボニルの数と近さで考えます。",
-  struct:
-    '<polygon class="ex-bond" points="198,82 146,54 94,82 94,158 146,186 198,158"/>' +
-    '<polygon class="ex-bond" points="198,82 252,64 284,110 246,158 198,158"/>' +
-    ln(191, 90, 191, 150, "ex-bond-thin") + ln(276, 104, 242, 148, "ex-bond-thin") +
-    dbl(146, 54, 146, 36) + tx(146, 28, "O") +
-    dbl(94, 158, 70, 158) + tx(52, 166, "O") +
-    tx(94, 90, "N") + tx(146, 194, "N") + tx(252, 72, "N") + tx(246, 166, "N") +
-    part("n1me", halo(46, 52, 27) + ln(84, 76, 64, 62) + tx(44, 60, "CH₃", "ex-atom-sm")) +
-    part("n3me", halo(146, 220, 27) + ln(146, 196, 146, 208) + tx(146, 226, "CH₃", "ex-atom-sm")) +
-    part("n7me", halo(274, 24, 27) + ln(258, 56, 266, 38) + tx(276, 32, "CH₃", "ex-atom-sm")) +
-    part("h8", halo(284, 110, 20) + ln(284, 110, 300, 110) + tx(312, 118, "H")),
+  hint: "CH₃の隣にあるのは窒素で、その先にも水素はいません。環のCHも隣は窒素2つ。N–CH₃同士の対応は位置の直感と逆になる所があるので、まず五員環のものから決めてみましょう。",
+  mol: { atoms: [["C",3.379,-1.343],["N",2.441,-0.173],["C",2.836,1.274],["N",1.583,2.097],["C",0.412,1.159],["C",0.943,-0.244],["C",-0.007,-1.405],["O",0.523,-2.808],["N",-1.488,-1.163],["C",-2.438,-2.324],["C",-2.018,0.24],["O",-3.498,0.483],["N",-1.068,1.401],["C",-1.599,2.804]],
+    bonds: [[0,1,1],[1,2,1.5],[2,3,1.5],[3,4,1.5],[4,5,1.5],[5,6,1.5],[6,7,2],[6,8,1.5],[8,9,1],[8,10,1.5],[10,11,2],[10,12,1.5],[12,13,1],[5,1,1.5],[12,4,1.5]],
+    rings: [[4,5,6,8,10,12],[1,2,3,4,5]], dblA: [2,4],
+    sites: { h8: [2], n7me: [0], n1me: [9], n3me: [13] } },
   parts: [
     { id: "h8", label: "五員環のCH" },
     { id: "n7me", label: "五員環のN–CH₃" },
@@ -7481,29 +8418,21 @@ var EX = [
       why: "五員環のCH。環電流と窒素2つにはさまれて7.51 ppm。隣に水素がいないのでシングレットです。" },
     { d: 3.99, mult: "シングレット（s）", pat: "s", int: 3, part: "n7me",
       why: "五員環のN–CH₃で一番低磁場の3.99 ppm。隣は窒素で水素がいないため割れません。" },
-    { d: 3.59, mult: "シングレット（s）", pat: "s", int: 3, part: "n1me",
-      why: "2つのカルボニルにはさまれたN–CH₃。電子を引かれる環境で3.59 ppmです。" },
-    { d: 3.41, mult: "シングレット（s）", pat: "s", int: 3, part: "n3me",
-      why: "残る六員環のN–CH₃で3.41 ppm。3つのN–CH₃の厳密な対応は、実務では2D NMR（HMBC）で確認します。ここでは代表的な帰属です。" }
+    { d: 3.59, mult: "シングレット（s）", pat: "s", int: 3, part: "n3me",
+      why: "六員環のカルボニル（C2）と環の境目（C4）の間にあるN3のCH₃で3.59 ppm。文献の帰属ではこちらが真ん中です。" },
+    { d: 3.41, mult: "シングレット（s）", pat: "s", int: 3, part: "n1me",
+      why: "2つのカルボニルにはさまれたN1のCH₃で、意外にも一番高磁場側の3.41 ppm。位置の直感だけでは決めにくい対応で、実務では2D NMR（HMBC）で確認します。ここでは文献の代表的な帰属です。" }
   ]
 },
 {
   name: "イブプロフェン", formula: "C₁₃H₁₈O₂", level: "総合", solvent: "CDCl₃",
   ppm: [12.5, 0],
   intro: "総合問題です。para-二置換の二重線2つ、CHのカルテット、イソブチル基の二重線。Jが同じペアを探すと一気に解けます。",
-  hint: "カルテット（1H）と二重線（3H）はJが同じペア。面積6Hの二重線は等価なCH₃が2つ。環の二重線2つは屋根が向き合っています。",
-  struct:
-    part("isome", halo(26, 80, 24) + halo(26, 168, 24) + ln(44, 120, 34, 96) + ln(44, 136, 34, 156) +
-      tx(26, 88, "CH₃", "ex-atom-sm") + tx(26, 176, "CH₃", "ex-atom-sm")) +
-    part("isoch", halo(52, 124, 24) + ln(66, 118, 104, 108) + tx(52, 132, "CH")) +
-    part("benzyl", halo(86, 90, 24) + ln(122, 118, 98, 100) + tx(84, 98, "CH₂")) +
-    ring(170, 118, 48, 0) +
-    part("ringiso", halo(146, 76, 17) + halo(146, 160, 17)) +
-    part("ringacid", halo(194, 76, 17) + halo(194, 160, 17)) +
-    part("ch", halo(262, 90, 24) + ln(218, 118, 248, 102) + tx(264, 98, "CH")) +
-    part("acme", halo(262, 42, 24) + ln(262, 82, 262, 58) + tx(262, 50, "CH₃", "ex-atom-sm")) +
-    part("cooh", halo(300, 112, 27) + ln(274, 102, 290, 116) + dbl(292, 118, 292, 92) + tx(292, 84, "O") +
-      ln(292, 118, 314, 132) + tx(322, 144, "OH", "ex-atom-sm")),
+  hint: "カルテットと二重線の1つはJが同じペアです。高磁場側の二重線は等価なCH₃が2つ重なったもの。環の二重線2つは屋根が向き合っています。",
+  mol: { atoms: [["C",-5.532,0.355],["C",-4.035,0.446],["C",-3.366,1.789],["C",-3.207,-0.804],["C",-1.71,-0.712],["C",-0.881,-1.963],["C",0.616,-1.871],["C",1.285,-0.528],["C",2.782,-0.437],["C",3.61,-1.687],["C",3.451,0.906],["O",2.623,2.157],["O",4.948,0.998],["C",0.457,0.722],["C",-1.041,0.63]],
+    bonds: [[0,1,1],[1,2,1],[1,3,1],[3,4,1],[4,5,1.5],[5,6,1.5],[6,7,1.5],[7,8,1],[8,9,1],[8,10,1],[10,11,2],[10,12,1],[7,13,1.5],[13,14,1.5],[14,4,1.5]],
+    rings: [[4,5,6,7,13,14]], dblA: [4,6,13], labels: { 12: "OH" },
+    sites: { cooh: [12], ringacid: [6,13], ringiso: [5,14], ch: [8], benzyl: [3], isoch: [1], acme: [9], isome: [0,2] } },
   parts: [
     { id: "cooh", label: "カルボン酸のOH" },
     { id: "ringacid", label: "プロピオン酸側の隣の環の水素2個" },
@@ -7517,16 +8446,16 @@ var EX = [
   peaks: [
     { d: 11.8, dLabel: "約11.8", mult: "幅の広いシングレット（br s）", pat: "br", int: 1, part: "cooh",
       why: "カルボン酸のOH。アスピリンと同じく10–12 ppmの幅の広いピークで、位置は条件で動きます。" },
-    { d: 7.22, mult: "二重線（d, J≈8.1 Hz）", pat: "d", j: 8.1, int: 2, part: "ringacid",
+    { d: 7.22, mult: "二重線（d, J≈8.1 Hz）", pat: "d", j: 8.1, roof: -1, int: 2, part: "ringacid",
       why: "プロピオン酸側の隣（o位）の水素2個。para-二置換で2Hずつに分かれ、屋根は相手の方へ傾きます。" },
-    { d: 7.11, mult: "二重線（d, J≈8.1 Hz）", pat: "d", j: 8.1, int: 2, part: "ringiso",
+    { d: 7.11, mult: "二重線（d, J≈8.1 Hz）", pat: "d", j: 8.1, roof: 1, int: 2, part: "ringiso",
       why: "イソブチル側の隣（o位）の水素2個。アルキル基は供与基なので、こちらが高磁場側です。" },
     { d: 3.71, mult: "カルテット（q, J≈7.2 Hz）", pat: "q", j: 7.2, int: 1, part: "ch",
       why: "カルボン酸と環にはさまれたCH。隣のCH₃で4本に割れ、面積1Hです。" },
     { d: 2.45, mult: "二重線（d, J≈7.2 Hz）", pat: "d", j: 7.2, int: 2, part: "benzyl",
       why: "環の隣のCH₂で2.45 ppm。隣はCH1個だけなので二重線です。" },
     { d: 1.85, mult: "マルチプレット（m）", pat: "m", int: 1, part: "isoch",
-      lines: [[-0.09, 0.7], [-0.06, 1.4], [-0.03, 2], [0, 2.3], [0.03, 2], [0.06, 1.4], [0.09, 0.7]],
+      lines: [[-0.045, 0.6], [-0.03, 1.2], [-0.015, 1.9], [0, 2.3], [0.015, 1.9], [0.03, 1.2], [0.045, 0.6]],
       why: "イソブチル基のCH。相手はCH₃の水素6個とCH₂の2個で、複雑に割れたマルチプレットになります。" },
     { d: 1.51, mult: "二重線（d, J≈7.2 Hz）", pat: "d", j: 7.2, int: 3, part: "acme",
       why: "CHの隣のCH₃。隣1個で二重線、カルテットとJが同じペアです。" },
@@ -7536,18 +8465,13 @@ var EX = [
 },
 {
   name: "メントール", formula: "C₁₀H₂₀O", level: "発展（実務）", solvent: "CDCl₃",
-  ppm: [4.2, 0],
+  ppm: [4, 0],
   intro: "最後は脂肪族だけの化合物です（立体はメントール：OH・イソプロピル基・環のCH₃が全トランスで、太いくさびが手前、破線が奥）。ピークが重なりまくります。全部は帰属できない——それを言えることも実務の力です。",
-  hint: "酸素の隣のCHだけは3.4 ppmに離れて出ます。残りは0.8–2.2 ppmに全部重なります。面積で大まかに切り分けてみましょう。",
-  struct:
-    part("cho", halo(185, 71, 20) + wedge(185, 71, 198, 48) + tx(214, 44, "OH")) +
-    ringPlain(158, 118, 54, 0) +
-    part("env", halo(185, 165, 17) + halo(131, 165, 17) + halo(104, 118, 17) + halo(131, 71, 17) +
-      halo(254, 90, 23) + hashBond(212, 118, 240, 102) + tx(256, 98, "CH")) +
-    part("me", halo(54, 148, 26) + halo(300, 60, 26) + halo(300, 120, 26) +
-      wedge(104, 118, 78, 136) + tx(52, 156, "CH₃", "ex-atom-sm") +
-      ln(266, 86, 286, 70) + tx(302, 68, "CH₃", "ex-atom-sm") +
-      ln(266, 98, 286, 112) + tx(302, 128, "CH₃", "ex-atom-sm")),
+  hint: "酸素の隣のCHだけは3.4 ppmに離れて出ます。残りは0.8–2.2 ppmに全部重なります。山の形で大まかに切り分けてみましょう。",
+  mol: { atoms: [["C",3.825,0.022],["C",2.328,0.106],["C",1.652,1.445],["C",0.154,1.529],["C",-0.668,0.274],["C",0.009,-1.065],["C",1.506,-1.149],["O",-0.813,-2.32],["C",-2.165,0.358],["C",-2.841,1.697],["C",-2.987,-0.897]],
+    bonds: [[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1],[5,7,1],[4,8,1],[8,9,1],[8,10,1],[6,1,1]],
+    labels: { 7: "OH" }, stereo: [[5,7,"wedge"],[4,8,"hash"],[1,0,"wedge"]],
+    sites: { cho: [5], env: [1,2,3,4,6,8], me: [0,9,10] } },
   parts: [
     { id: "cho", label: "OHがついた炭素のCH" },
     { id: "env", label: "環のCH・CH₂とイソプロピル基のCH（重なり）" },
@@ -7555,13 +8479,13 @@ var EX = [
   ],
   peaks: [
     { d: 3.40, mult: "マルチプレット（m）", pat: "m", int: 1, part: "cho",
-      lines: [[-0.09, 0.8], [-0.055, 1.6], [-0.02, 2.2], [0.015, 2.2], [0.05, 1.6], [0.085, 0.8]],
+      lines: [[-0.0319, 0.5], [-0.0206, 0.5], [-0.0056, 1], [0.0056, 1], [0.0206, 0.5], [0.0319, 0.5]],
       why: "OHがついた炭素のCH。酸素の隣で3.40 ppmに離れて出ます。相手が多く、複雑に割れたマルチプレットです。" },
     { d: 1.65, dLabel: "2.2–1.0", mult: "重なったマルチプレット（m）", pat: "env", int: 10, intLabel: "約10H", part: "env",
       range: [2.2, 1.0],
       why: "環のCH・CH₂とイソプロピル基のCHが全部重なった山です。OHもこの辺りに条件で動いて重なります。1本ずつの帰属は1Dだけでは無理で、2D NMRの出番です。" },
     { d: 0.88, dLabel: "0.92–0.81", mult: "二重線3本の重なり（d×3）", pat: "m", int: 9, part: "me",
-      lines: [[-0.055, 1.5], [-0.03, 1.5], [-0.015, 1.7], [0.01, 1.7], [0.045, 1.4], [0.07, 1.4]],
+      lines: [[-0.0435, 1.4], [-0.0265, 1.4], [-0.0035, 1.6], [0.0135, 1.6], [0.0265, 1.5], [0.0435, 1.5]],
       why: "3つのCH₃がそれぞれ二重線になって重なり、面積は合わせて9Hです。どれがどれかは、この山だけでは決められません。" }
   ]
 }
@@ -7569,8 +8493,10 @@ var EX = [
 
 /* ----- state ----- */
 var cur = 0;
+/* placed = tentative assignment (peak index -> part id), freely
+   re-placed; correctness exists only after submitted */
 var states = EX.map(function () {
-  return { sel: 0, solved: {}, wrong: {}, revealed: false, feedback: null };
+  return { sel: 0, placed: {}, submitted: false, feedback: null, showInt: false };
 });
 function st() { return states[cur]; }
 function comp() { return EX[cur]; }
@@ -7580,22 +8506,52 @@ function partLabel(id) {
   return p ? p.label : id;
 }
 function allSolved(s, c) {
-  return c.peaks.every(function (_, i) { return s.solved[i]; });
+  return s.submitted && c.peaks.every(function (p, i) { return s.placed[i] === p.part; });
+}
+function placedCount(s, c) {
+  return c.peaks.filter(function (_, i) { return !!s.placed[i]; }).length;
+}
+function correctCount(s, c) {
+  return c.peaks.filter(function (p, i) { return s.placed[i] === p.part; }).length;
 }
 
 /* ----- spectrum drawing ----- */
+/* All exercise spectra are drawn as they would look at 400 MHz:
+   a splitting of J Hz spans J/400 ppm, so close multiplets
+   overlap the way they do on a real 400 MHz spectrum. */
 function peakLines(p) {
-  var s = (p.j || 7) * 0.015, i, out = [];
+  var s = (p.j || 7) / 400, i, out = [];
   if (p.pat === "s" || p.pat === "br") return [[0, 1]];
-  if (p.pat === "d") return [[-s / 2, 1], [s / 2, 1]];
+  if (p.pat === "d") {
+    /* roof: +1 = the downfield line is the inner, taller one */
+    if (p.roof) return [[-s / 2, p.roof > 0 ? 1 : 1.44], [s / 2, p.roof > 0 ? 1.44 : 1]];
+    return [[-s / 2, 1], [s / 2, 1]];
+  }
   if (p.pat === "t") return [[-s, 1], [0, 2], [s, 1]];
   if (p.pat === "q") return [[-1.5 * s, 1], [-0.5 * s, 3], [0.5 * s, 3], [1.5 * s, 1]];
+  if (p.pat === "tolAr") {
+    /* toluene aromatic 5H at 400 MHz: m (7.25, td-like, 2H),
+       o (7.18, dd-like, 2H) and p (7.11, tt-like, 1H) overlap
+       into one multiplet -- never a singlet. Offsets in Hz. */
+    var groups = [
+      { c: 0.07, int: 2, sticks: [[-8.25, .5], [-6.75, .5], [-0.75, 1], [0.75, 1], [6.75, .5], [8.25, .5]] },
+      { c: 0, int: 2, sticks: [[-4.5, 1], [-3, 1], [3, 1], [4.5, 1]] },
+      { c: -0.07, int: 1, sticks: [[-9, .25], [-7.5, .5], [-6, .25], [-1.5, .5], [0, 1], [1.5, .5], [6, .25], [7.5, .5], [9, .25]] }
+    ];
+    groups.forEach(function (g) {
+      var sum = g.sticks.reduce(function (a, l) { return a + l[1]; }, 0);
+      g.sticks.forEach(function (l) {
+        out.push([g.c + l[0] / 400, g.int * l[1] / sum]);
+      });
+    });
+    return out;
+  }
   if (p.pat === "dd") {
-    var a = p.j * 0.015, b = (p.j2 || 2) * 0.015;
+    var a = p.j / 400, b = (p.j2 || 2) / 400;
     return [[-(a + b) / 2, 1], [-(a - b) / 2, 1], [(a - b) / 2, 1], [(a + b) / 2, 1]];
   }
   if (p.pat === "td") {
-    var a2 = p.j * 0.015, b2 = (p.j2 || 1.5) * 0.015, hs = [1, 2, 1];
+    var a2 = p.j / 400, b2 = (p.j2 || 1.5) / 400, hs = [1, 2, 1];
     for (i = -1; i <= 1; i++) {
       out.push([i * a2 - b2 / 2, hs[i + 1]]);
       out.push([i * a2 + b2 / 2, hs[i + 1]]);
@@ -7634,7 +8590,7 @@ function drawSpec(c, s) {
   if (sp) {
     var sLines = peakLines(sp);
     var sHalf = Math.max(24, (Math.max.apply(null, sLines.map(function (l) { return Math.abs(l[0]); })) ) * (x1 - x0) / (pMax - pMin) + 16);
-    out.push('<rect x="' + n1(X(sp.d) - sHalf) + '" y="24" width="' + n1(sHalf * 2) + '" height="' + (base - 24) + '" fill="#dbeafe" opacity="0.55" rx="6"/>');
+    out.push('<rect x="' + n1(X(sp.d) - sHalf) + '" y="24" width="' + n1(sHalf * 2) + '" height="' + (base - 24) + '" fill="#dbeafe" opacity="0.75" rx="6" stroke="#93c5fd" stroke-width="1.6" stroke-dasharray="6 4"/>');
   }
   /* axis + ticks */
   out.push('<line x1="' + x0 + '" y1="' + base + '" x2="' + x1 + '" y2="' + base + '" stroke="#94a7bd" stroke-width="1.6"/>');
@@ -7648,16 +8604,17 @@ function drawSpec(c, s) {
   out.push('<text x="' + x1 + '" y="20" text-anchor="end" font-size="12.5" fill="#64748b">化学シフト（ppm）→ 高磁場</text>');
   /* peaks */
   var letterXs = [];
+  var hitAreas = [];
   c.peaks.forEach(function (p, i) {
     var lines = peakLines(p);
     var cx = X(p.d);
     var spreadPx = Math.max.apply(null, lines.map(function (l) { return Math.abs(l[0]); })) * (x1 - x0) / (pMax - pMin);
-    var w = p.pat === "br" ? 15 : (p.pat === "env" ? 9 : (p.pat === "m" ? 4.6 : 3.4));
+    var w = p.pat === "br" ? 11 : (p.pat === "env" ? 9 : ((p.pat === "m" || p.pat === "tolAr") ? 1.1 : 0.9));
     var hMax = heights[i];
     var lineMax = Math.max.apply(null, lines.map(function (l) { return l[1]; }));
     var xa = Math.max(x0, cx - spreadPx - w * 4), xb = Math.min(x1, cx + spreadPx + w * 4);
     var samples = [], yPeak = 0;
-    for (var px = xa; px <= xb; px += 2.5) {
+    for (var px = xa; px <= xb; px += 0.7) {
       var yv = 0;
       lines.forEach(function (l) {
         var lx = X(p.d + l[0]);
@@ -7670,30 +8627,94 @@ function drawSpec(c, s) {
     var dAttr = samples.map(function (sm, k) {
       return (k === 0 ? "M" : "L") + n1(sm[0]) + "," + n1(base - hMax * sm[1] / yPeak) + " ";
     }).join("");
-    var known = s.solved[i] || s.revealed;
+    var known = s.submitted;
     var col = known ? COLORS[i % COLORS.length] : (i === s.sel ? "#1d4ed8" : "#33506e");
     out.push('<path d="' + dAttr + "L" + n1(xb) + "," + base + " L" + n1(xa) + "," + base + ' Z" fill="' + col + '" opacity="0.10"/>');
     out.push('<path d="' + dAttr + '" fill="none" stroke="' + col + '" stroke-width="' + (i === s.sel ? 2.8 : 2.2) + '" stroke-linejoin="round"/>');
-    /* letter */
-    var ly = base - hMax - 12;
+    /* letter badge: every peak carries its A / B / C ... label in
+       its own colour; selected and placed ones are filled (placed
+       says nothing about correctness), the rest are outlines */
+    var ly = Math.min(base - hMax - 23, base - 66); // badge clears the peak top
     var lxOff = 0;
     letterXs.forEach(function (prev) {
-      if (Math.abs(prev[0] - cx) < 40 && Math.abs(prev[1] - ly) < 24) { ly -= 24; lxOff = cx > prev[0] ? 14 : -14; }
+      if (Math.abs(prev[0] - cx) < 42 && Math.abs(prev[1] - ly) < 26) { ly -= 26; lxOff = cx > prev[0] ? 15 : -15; }
     });
+    ly = Math.max(21, ly);
     letterXs.push([cx, ly]);
-    out.push('<circle cx="' + n1(cx + lxOff) + '" cy="' + n1(ly) + '" r="11" fill="' + col + '"/>');
-    out.push('<text x="' + n1(cx + lxOff) + '" y="' + n1(ly + 4.5) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">' + peakLetter(i) + "</text>");
-    /* integral (nudge sideways when a neighbour label is close) */
-    var intOff = 0;
-    c.peaks.forEach(function (q, k) {
-      if (k < i && Math.abs(X(q.d) - cx) < 48) intOff = cx > X(q.d) ? 17 : -17;
+    var badgeCol = COLORS[i % COLORS.length];
+    var isSel = i === s.sel;
+    if (isSel) {
+      out.push('<circle cx="' + n1(cx + lxOff) + '" cy="' + n1(ly) + '" r="19" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>');
+    }
+    if (isSel || known || s.placed[i]) {
+      out.push('<circle cx="' + n1(cx + lxOff) + '" cy="' + n1(ly) + '" r="' + (isSel ? 14.5 : 11.5) + '" fill="' + badgeCol + '" stroke="#fff" stroke-width="2.2"/>');
+      out.push('<text x="' + n1(cx + lxOff) + '" y="' + n1(ly + (isSel ? 5.5 : 4.5)) + '" text-anchor="middle" font-size="' + (isSel ? 15 : 12.5) + '" font-weight="700" fill="#fff">' + peakLetter(i) + "</text>");
+    } else {
+      out.push('<circle cx="' + n1(cx + lxOff) + '" cy="' + n1(ly) + '" r="11.5" fill="#fff" stroke="' + badgeCol + '" stroke-width="2.6"/>');
+      out.push('<text x="' + n1(cx + lxOff) + '" y="' + n1(ly + 4.5) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="' + badgeCol + '">' + peakLetter(i) + "</text>");
+    }
+    /* integral values are a hint: hidden until the reader opens
+       them (or submits), so position and splitting come first */
+    if (s.showInt || s.submitted) {
+      out.push('<text class="ex-int-lab" data-cx="' + n1(cx) + '" x="' + n1(cx) + '" y="' + (base + 22) + '" text-anchor="middle" font-size="13" font-weight="700" fill="' + col + '">' +
+        (p.intLabel || (p.int + "H")) + "</text>");
+    }
+    /* tap / drag target: tap selects, drag carries the letter
+       badge onto a structure part. Collected here and emitted
+       after every peak, clipped so neighbouring targets never
+       overlap -- close peaks (ibuprofen B/C, caffeine C/D, ...)
+       used to be covered by the next peak's target and could
+       not be selected at all. */
+    hitAreas.push({
+      i: i, cx: cx, half: Math.max(26, spreadPx + 16),
+      bx: cx + lxOff, by: ly,
+      aria: "ピーク" + peakLetter(i) +
+        " δ " + (p.dLabel || p.d.toFixed(2)) + " ppm" +
+        ((s.showInt || s.submitted) ? "、面積 " + (p.intLabel || p.int + "H") : "") +
+        (s.submitted ? (s.placed[i] === p.part ? "、正解" : "、不正解") : (s.placed[i] ? "、配置済み" : ""))
     });
-    out.push('<text x="' + n1(cx + intOff) + '" y="' + (base + 22) + '" text-anchor="middle" font-size="13" font-weight="700" fill="' + col + '">' +
-      (p.intLabel || (p.int + "H")) + "</text>");
-    /* click target */
-    var half = Math.max(26, spreadPx + 16);
-    out.push('<rect class="ex-hit" data-peak="' + i + '" x="' + n1(cx - half) + '" y="24" width="' + n1(half * 2) +
-      '" height="' + (base - 24) + '" fill="transparent" style="cursor:pointer"><title>ピーク' + peakLetter(i) + "</title></rect>");
+  });
+  /* each target ends at the midpoint to its neighbour, so the
+     peak centre always belongs to that peak; the letter badge
+     gets its own round target on top, since badges are shifted
+     sideways when peaks crowd together */
+  var byX = hitAreas.slice().sort(function (a, b) { return a.cx - b.cx; });
+  byX.forEach(function (h, k) {
+    var left = h.cx - h.half, right = h.cx + h.half;
+    if (k > 0) left = Math.max(left, (byX[k - 1].cx + h.cx) / 2);
+    if (k < byX.length - 1) right = Math.min(right, (h.cx + byX[k + 1].cx) / 2);
+    out.push('<rect class="ex-hit" data-peak="' + h.i + '" tabindex="0" role="button" aria-label="' + h.aria +
+      '" x="' + n1(left) + '" y="24" width="' + n1(Math.max(2, right - left)) +
+      '" height="' + (base - 24) + '" fill="transparent"><title>ピーク' + peakLetter(h.i) + "</title></rect>");
+  });
+  hitAreas.forEach(function (h) {
+    out.push('<circle class="ex-hit" data-peak="' + h.i + '" aria-hidden="true" cx="' + n1(h.bx) +
+      '" cy="' + n1(h.by) + '" r="18" fill="transparent"/>');
+  });
+  /* integral labels never overlap: spread them to a minimum gap */
+  var intLabs = [];
+  out = out.map(function (frag) {
+    var m = frag.match(/class="ex-int-lab" data-cx="([\d.]+)"/);
+    if (m) { intLabs.push({ frag: frag, x: parseFloat(m[1]) }); return null; }
+    return frag;
+  }).filter(Boolean);
+  intLabs.sort(function (a, b) { return a.x - b.x; });
+  intLabs.forEach(function (l) { l.ox = l.x; });
+  for (var ii = 1; ii < intLabs.length; ii++) {
+    if (intLabs[ii].x - intLabs[ii - 1].x < 38) intLabs[ii].x = intLabs[ii - 1].x + 38;
+  }
+  /* re-centre the spread labels on the peaks they belong to */
+  if (intLabs.length > 1) {
+    var meanO = 0, meanS = 0;
+    intLabs.forEach(function (l) { meanO += l.ox / intLabs.length; meanS += l.x / intLabs.length; });
+    intLabs.forEach(function (l) { l.x += meanO - meanS; });
+  }
+  for (var ij = intLabs.length - 1; ij >= 0; ij--) {
+    intLabs[ij].x = Math.min(intLabs[ij].x, x1 - 20 - (intLabs.length - 1 - ij) * 38);
+    if (ij > 0 && intLabs[ij].x - intLabs[ij - 1].x < 38) intLabs[ij - 1].x = intLabs[ij].x - 38;
+  }
+  intLabs.forEach(function (l) {
+    out.push(l.frag.replace(/ x="[\d.]+"/, ' x="' + n1(Math.max(x0 + 16, l.x)) + '"'));
   });
   return '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + c.name + 'の模式スペクトル">' + out.join("") + "</svg>";
 }
@@ -7716,62 +8737,215 @@ function renderSelect() {
     });
   });
 }
+function badgeSpan(i, extraCls) {
+  return '<span class="ex-letter-badge' + (extraCls ? " " + extraCls : "") +
+    '" style="background:' + COLORS[i % COLORS.length] + '">' + peakLetter(i) + "</span>";
+}
+/* Pin placed letters on the structure. Correctness (filled vs
+   outline, red letter-\u00d7) is drawn only after submitting.
+   Assignment names never appear here: only A / B / C ... labels. */
+function pinLabels(c, s) {
+  var svg = document.querySelector("#exStruct svg");
+  if (!svg) return;
+  var NS = "http://www.w3.org/2000/svg";
+  function halosOf(pid) {
+    var g = svg.querySelector('.ex-part[data-part="' + pid + '"]');
+    return g ? Array.prototype.slice.call(g.querySelectorAll(".ex-halo")) : [];
+  }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function addBadge(x, y, i, filled) {
+    var col = COLORS[i % COLORS.length];
+    var circ = document.createElementNS(NS, "circle");
+    circ.setAttribute("cx", n1(clamp(x, 13, 327)));
+    circ.setAttribute("cy", n1(clamp(y, 13, 227)));
+    circ.setAttribute("r", "11.5");
+    circ.setAttribute("fill", filled ? col : "#fff");
+    circ.setAttribute("stroke", filled ? "#fff" : col);
+    circ.setAttribute("stroke-width", "2.4");
+    circ.setAttribute("pointer-events", "none");
+    svg.appendChild(circ);
+    var t = document.createElementNS(NS, "text");
+    t.setAttribute("x", n1(clamp(x, 13, 327)));
+    t.setAttribute("y", n1(clamp(y, 13, 227) + 4.5));
+    t.setAttribute("text-anchor", "middle");
+    t.setAttribute("font-size", "12.5");
+    t.setAttribute("font-weight", "700");
+    t.setAttribute("fill", filled ? "#fff" : col);
+    t.setAttribute("pointer-events", "none");
+    t.textContent = peakLetter(i);
+    svg.appendChild(t);
+  }
+  function addWrongMark(x, y, i, slot) {
+    var cx = clamp(x + slot * 30, 16, 324), cy = clamp(y, 12, 228);
+    var rect = document.createElementNS(NS, "rect");
+    rect.setAttribute("x", n1(cx - 15));
+    rect.setAttribute("y", n1(cy - 10.5));
+    rect.setAttribute("width", "30");
+    rect.setAttribute("height", "21");
+    rect.setAttribute("rx", "10.5");
+    rect.setAttribute("fill", "#dc2626");
+    rect.setAttribute("stroke", "#fff");
+    rect.setAttribute("stroke-width", "2.2");
+    rect.setAttribute("pointer-events", "none");
+    svg.appendChild(rect);
+    var t = document.createElementNS(NS, "text");
+    t.setAttribute("x", n1(cx));
+    t.setAttribute("y", n1(cy + 4.5));
+    t.setAttribute("text-anchor", "middle");
+    t.setAttribute("font-size", "11.5");
+    t.setAttribute("font-weight", "700");
+    t.setAttribute("fill", "#fff");
+    t.setAttribute("pointer-events", "none");
+    t.textContent = peakLetter(i) + "×";
+    svg.appendChild(t);
+  }
+  /* Before submitting, placed letters simply sit on the part they
+     were put on -- no correctness, no crosses. After submitting,
+     correct letters stay filled on their part, a wrong placement
+     gets a red letter-\u00d7 on the part it was put on, and the
+     correct part carries the letter as an outline. */
+  var slots = {};
+  function slotFor(pid, hi) {
+    var key = pid + ":" + hi;
+    var v = slots[key] || 0;
+    slots[key] = v + 1;
+    return v;
+  }
+  c.peaks.forEach(function (p, i) {
+    var put = s.placed[i];
+    if (!s.submitted) {
+      if (!put) return;
+      halosOf(put).forEach(function (h, hi) {
+        var cx = parseFloat(h.getAttribute("cx")), cy = parseFloat(h.getAttribute("cy"));
+        var r = parseFloat(h.getAttribute("r"));
+        var y = cy - r - 3;
+        if (y < 14) y = cy + r + 3;
+        addBadge(cx + slotFor(put, hi) * 26, y, i, true);
+      });
+      return;
+    }
+    if (put === p.part) {
+      halosOf(p.part).forEach(function (h, hi) {
+        var cx = parseFloat(h.getAttribute("cx")), cy = parseFloat(h.getAttribute("cy"));
+        var r = parseFloat(h.getAttribute("r"));
+        var y = cy - r - 3;
+        if (y < 14) y = cy + r + 3;
+        addBadge(cx + slotFor(p.part, hi) * 26, y, i, true);
+      });
+    } else {
+      if (put) halosOf(put).forEach(function (h, hi) {
+        var cx = parseFloat(h.getAttribute("cx")), cy = parseFloat(h.getAttribute("cy"));
+        var r = parseFloat(h.getAttribute("r"));
+        var y = cy + r + 4;
+        if (y > 226) y = cy - r - 4;
+        addWrongMark(cx, y, i, slotFor(put + ":w", hi));
+      });
+      halosOf(p.part).forEach(function (h, hi) {
+        var cx = parseFloat(h.getAttribute("cx")), cy = parseFloat(h.getAttribute("cy"));
+        var r = parseFloat(h.getAttribute("r"));
+        var y = cy - r - 3;
+        if (y < 14) y = cy + r + 3;
+        addBadge(cx + slotFor(p.part, hi) * 26, y, i, false);
+      });
+    }
+  });
+}
 function render() {
   var c = comp(), s = st();
   renderSelect();
   $("exName").textContent = (cur + 1) + "．" + c.name;
   $("exFormula").textContent = c.formula;
-  $("exCond").innerHTML = "溶媒：" + c.solvent + "<br>代表値で描いた模式スペクトル（400 MHz想定）";
+  $("exCond").innerHTML = "溶媒：" + c.solvent + "<br>磁場条件：400 MHz（代表値の模式スペクトル）";
   $("exIntro").textContent = c.intro;
   $("exHint").textContent = c.hint;
   $("exHintBox").open = false;
-  $("exSpecNote").textContent = "ピーク下の数字は積分値（面積）です。割れ幅は見やすいよう広げ、高さは圧縮して表示しています。ピーク（A・B…）をタップするか、下のボタンで選んでください。";
-  /* structure with highlight for the selected peak when known */
+  var intBtn = $("exIntBtn");
+  intBtn.textContent = s.submitted ? "積分値を表示中（答え合わせ）" : (s.showInt ? "積分値を隠す" : "ヒント：積分値を見る");
+  intBtn.setAttribute("aria-expanded", (s.showInt || s.submitted) ? "true" : "false");
+  intBtn.disabled = s.submitted;
+  /* structure: candidate parts are unlabelled halos; the selected
+     peak's letter is shown on this side as a draggable badge, and
+     placed letters stay pinned where they were put */
   var selPeak = c.peaks[s.sel];
-  var known = selPeak && (s.solved[s.sel] || s.revealed);
+  var known = s.submitted;
   var hlColor = COLORS[s.sel % COLORS.length];
-  $("exStruct").innerHTML = '<svg viewBox="0 0 340 240" role="img" aria-label="' + c.name + 'の構造式" style="--hl:' + hlColor + '">' + c.struct + "</svg>";
-  document.querySelectorAll("#exStruct .ex-part").forEach(function (g) {
+  $("exStruct").innerHTML = '<svg viewBox="0 0 340 240" role="img" aria-label="' + c.name + 'の構造式" style="--hl:' + hlColor + '">' + drawMol(c) + "</svg>";
+  document.querySelectorAll("#exStruct .ex-part").forEach(function (g, gi) {
     var pid = g.getAttribute("data-part");
     if (known && pid === selPeak.part) g.classList.add("hl");
     else if (!known) g.classList.add("candidate");
-    if (s.wrong[s.sel] && s.wrong[s.sel][pid]) g.classList.add("wrongpart");
-    g.addEventListener("click", function () { guess(pid); });
+    if (known && s.placed[s.sel] === pid && pid !== selPeak.part) g.classList.add("wrongpart");
+    /* generic name only: the assignment stays hidden until submit */
+    g.setAttribute("tabindex", "0");
+    g.setAttribute("role", "button");
+    g.setAttribute("aria-label", "構造の部位" + (gi + 1));
+    g.addEventListener("click", function (e) {
+      var near = nearestPart(e.clientX, e.clientY, 64);
+      guess(near ? near.getAttribute("data-part") : pid);
+    });
+    g.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); guess(pid); }
+    });
   });
+  pinLabels(c, s);
+  /* selected letter on the structure side */
+  var status = $("exStructStatus");
+  if (selPeak) {
+    var drag = !s.submitted;
+    /* no peak explanation text: just the draggable letter badge
+       (position / integral are read off the spectrum itself).
+       After submitting, the correctness line stays. */
+    var line = badgeSpan(s.sel, drag ? "draggable" : "");
+    if (s.submitted) {
+      line += "<span>ピーク" + peakLetter(s.sel) +
+        '<br><span class="ex-status-sub">' +
+        (s.placed[s.sel] === selPeak.part ? "正解：" : "不正解 ― 正しくは：") +
+        partLabel(selPeak.part) + "</span></span>";
+    }
+    status.innerHTML = line;
+    if (drag) {
+      var handle = status.querySelector(".ex-letter-badge");
+      handle.setAttribute("title", "ピーク" + peakLetter(s.sel) + "をドラッグ");
+      attachDrag(handle, s.sel);
+    }
+  } else {
+    status.innerHTML = "";
+  }
   /* spectrum */
   $("exSpec").innerHTML = drawSpec(c, s);
   document.querySelectorAll("#exSpec .ex-hit").forEach(function (r) {
-    r.addEventListener("click", function () { selectPeak(parseInt(r.getAttribute("data-peak"), 10)); });
-  });
-  /* peak chips */
-  $("exPeaks").innerHTML = c.peaks.map(function (p, i) {
-    var cls = "ex-peak-chip" + (i === s.sel ? " on" : "") + (s.solved[i] ? " solved" : "");
-    return '<button class="' + cls + '" data-peak="' + i + '" aria-pressed="' + (i === s.sel) + '">' +
-      (s.solved[i] ? "✓ " : "") + "ピーク" + peakLetter(i) +
-      '<span class="ex-chip-sub">δ ' + (p.dLabel || p.d.toFixed(2)) + "・" + (p.intLabel || p.int + "H") + "</span></button>";
-  }).join("");
-  document.querySelectorAll(".ex-peak-chip").forEach(function (b) {
-    b.addEventListener("click", function () { selectPeak(parseInt(b.getAttribute("data-peak"), 10)); });
+    var i = parseInt(r.getAttribute("data-peak"), 10);
+    attachDrag(r, i);
+    r.addEventListener("click", function () {
+      if (Date.now() - lastDragEnd < 350) return;
+      selectPeak(i);
+    });
+    r.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectPeak(i); }
+    });
   });
   renderPanel();
-  /* progress + tools */
-  var nSolved = c.peaks.filter(function (_, i) { return s.solved[i]; }).length;
-  $("exProgress").textContent = s.revealed
-    ? "答えを表示中（自分で帰属できたのは " + nSolved + " / " + c.peaks.length + "）"
-    : "帰属できたピーク：" + nSolved + " / " + c.peaks.length +
-      (nSolved === c.peaks.length ? "　全問帰属できました！" : "");
-  $("exProgressFill").style.width = Math.round(nSolved / c.peaks.length * 100) + "%";
-  $("exRevealBtn").textContent = s.revealed ? "答えを隠す" : "答えを見る";
-  $("exRevealBtn").setAttribute("aria-expanded", s.revealed ? "true" : "false");
+  /* tools: one flow -- place everything (re-place freely by
+     dragging), submit with \u3053\u308c\u3067\u6c7a\u5b9a only, then the answers exist */
+  var nPlaced = placedCount(s, c);
+  $("exSubmitBtn").disabled = s.submitted || nPlaced < c.peaks.length;
+  $("exSubmitBtn").textContent = s.submitted ? "答え合わせ済み"
+    : (nPlaced < c.peaks.length ? "これで決定（あと" + (c.peaks.length - nPlaced) + "ピーク）" : "これで決定");
   $("exNextBtn").textContent = cur < EX.length - 1 ? "次の化合物へ（" + EX[cur + 1].name + "）" : "基礎編へ";
-  /* answers */
-  $("exAnswers").hidden = !s.revealed;
-  if (s.revealed) {
+  /* answers: correspondence and rationale, only after submitting;
+     wrong placements are marked on the structure itself */
+  $("exAnswers").hidden = !s.submitted;
+  if (s.submitted) {
     $("exAnsList").innerHTML = c.peaks.map(function (p, i) {
+      var ok = s.placed[i] === p.part;
       return '<button class="ex-ans-row" data-peak="' + i + '">' +
         '<span class="ex-ans-lab" style="color:' + COLORS[i % COLORS.length] + '">ピーク' + peakLetter(i) +
         "　δ " + (p.dLabel || p.d.toFixed(2)) + "・" + p.mult + "・" + (p.intLabel || p.int + "H") +
-        " → " + partLabel(p.part) + "</span><br>" +
+        " → " + partLabel(p.part) +
+        (ok ? '　<span style="color:#157347">○ 正解</span>'
+            : '　<span style="color:#b91c1c">× 不正解（' +
+              (s.placed[i] ? partLabel(s.placed[i]) + "に配置" : "未配置") + "）</span>") +
+        "</span><br>" +
         '<span class="ex-ans-why">' + p.why + "</span></button>";
     }).join("");
     document.querySelectorAll(".ex-ans-row").forEach(function (b) {
@@ -7780,65 +8954,152 @@ function render() {
   }
 }
 function renderPanel() {
-  var c = comp(), s = st(), i = s.sel, p = c.peaks[i];
-  if (!p) { $("exPanel").innerHTML = ""; return; }
-  var known = s.solved[i] || s.revealed;
-  var html = '<p class="ex-panel-q"><b>ピーク' + peakLetter(i) + "</b>　δ " + (p.dLabel || p.d.toFixed(2)) +
-    " ppm・面積 " + (p.intLabel || p.int + "H") + "・" + p.mult + "<br>" +
-    (known ? "帰属：<b>" + partLabel(p.part) + "</b>" : "構造のどこでしょう？　位置→面積→割れ方の順に確かめて選んでください。") + "</p>";
-  html += '<div class="ex-choices">' + c.parts.map(function (pt) {
-    var cls = "ex-choice";
-    if (known && pt.id === p.part) cls += " right";
-    else if (s.wrong[i] && s.wrong[i][pt.id]) cls += " wrong";
-    return '<button class="' + cls + '" data-part="' + pt.id + '">' + pt.label + "</button>";
-  }).join("") + "</div>";
-  if (s.feedback) {
-    html += '<p class="ex-feedback ' + s.feedback.type + '">' + s.feedback.msg + "</p>";
-  }
-  if (known) html += '<p class="ex-why">' + p.why + "</p>";
-  $("exPanel").innerHTML = html;
-  document.querySelectorAll("#exPanel .ex-choice").forEach(function (b) {
-    b.addEventListener("click", function () { guess(b.getAttribute("data-part")); });
-  });
+  var s = st();
+  /* no per-peak explanation display: the selected letter, its
+     position and integral sit on the structure side, and the
+     rationale lives in the answer list after submitting.
+     Only the flow / score feedback remains here. */
+  $("exPanel").innerHTML = s.feedback
+    ? '<p class="ex-feedback ' + s.feedback.type + '">' + s.feedback.msg + "</p>"
+    : "";
 }
 function selectPeak(i) {
   st().sel = i;
   st().feedback = null;
   render();
 }
-function guess(partId) {
-  var c = comp(), s = st(), i = s.sel, p = c.peaks[i];
-  if (s.solved[i] || s.revealed) return;
-  if (partId === p.part) {
-    s.solved[i] = true;
-    var rest = c.peaks.filter(function (_, k) { return !s.solved[k]; }).length;
-    s.feedback = { type: "good", msg: rest === 0
-      ? "正解です。全問帰属できました。次の化合物へ進みましょう。"
-      : "正解です。残り" + rest + "ピークです。" };
-    render();
+/* placing is tentative: no judging, no crosses, re-place freely.
+   Judging happens once, at submission. */
+function guess(partId, peakIdx) {
+  var c = comp(), s = st();
+  var i = (typeof peakIdx === "number") ? peakIdx : s.sel;
+  if (!c.peaks[i] || s.submitted) { s.sel = i; render(); return; }
+  /* one label per part: a label already on this part goes back
+     to unplaced instead of stacking on the same site */
+  var evicted = -1;
+  c.peaks.forEach(function (_, k) {
+    if (k !== i && s.placed[k] === partId) { evicted = k; delete s.placed[k]; }
+  });
+  s.placed[i] = partId;
+  var rest = c.peaks.filter(function (_, k) { return !s.placed[k]; });
+  if (rest.length === 0) {
+    s.sel = i;
+    s.feedback = { type: "", msg: "全部置けました。見直したら「これで決定」を押して提出してください。置き直しはまだ自由です。" };
   } else {
-    if (!s.wrong[i]) s.wrong[i] = {};
-    s.wrong[i][partId] = true;
-    var nWrong = Object.keys(s.wrong[i]).length;
-    var other = c.peaks.filter(function (q) { return q.part === partId; })[0];
-    var whyNot = "位置・面積・割れ方のどれが合わないか、1つずつ確かめてみましょう。";
-    if (other && other.int !== p.int) whyNot = "面積が合いません。このピークは" + (p.intLabel || p.int + "H") + "です。候補部位の水素の数と比べてみましょう。";
-    else if (other && other.pat !== p.pat) whyNot = "割れ方が合いません。このピークは" + p.mult + "です。候補部位の隣に水素が何個いるか数えてみましょう。";
-    else if (other) whyNot = "位置が合いません。候補部位のまわりの環境（酸素・カルボニル・環の近さ）と、ピークのppmを比べてみましょう。";
-    s.feedback = { type: "bad", msg: "ちがうみたいです。" + whyNot +
-      (nWrong >= 2 ? "　下のヒントを開くか、答えを見ても大丈夫です。" : "") };
-    render();
+    var next = c.peaks.findIndex(function (_, k) { return !s.placed[k]; });
+    s.sel = next;
+    s.feedback = { type: "", msg: "ピーク" + peakLetter(i) + "を置きました。" +
+      (evicted >= 0 ? "そこにあったピーク" + peakLetter(evicted) + "は戻りました。" : "") +
+      "残り" + rest.length + "ピークです（置き直し自由、正誤は提出後）。" };
   }
+  render();
 }
-$("exRevealBtn").addEventListener("click", function () {
-  st().revealed = !st().revealed;
-  st().feedback = null;
+function submitExercise(gaveUp) {
+  var c = comp(), s = st();
+  if (s.submitted) return;
+  if (!gaveUp && placedCount(s, c) < c.peaks.length) return;
+  s.submitted = true;
+  var nOk = correctCount(s, c);
+  s.feedback = { type: nOk === c.peaks.length ? "good" : "bad",
+    msg: "提出しました。" + c.peaks.length + "ピーク中 " + nOk + "ピーク正解です。" +
+      (nOk === c.peaks.length ? "全部、構造式の部位に留まりました。"
+        : "間違えたピークは構造式の赤い×、正しい部位は輪郭のラベルで示しています。下の根拠と合わせて確かめてください。") };
+  render();
+}
+
+/* ----- drag a peak letter onto a structure part -----
+   Tap still selects / places; a drag carries the letter badge
+   (visible the whole way), highlights the part underneath, and
+   places the letter on the part it is dropped on (no judging). */
+var lastDragEnd = 0;
+/* nearest assignment site by atom centre: hit circles of
+   neighbouring ring carbons overlap, so the closest centre
+   wins rather than whichever circle happens to be on top */
+function nearestPart(x, y, maxD) {
+  var best = null, bestD = maxD;
+  document.querySelectorAll("#exStruct .ex-part").forEach(function (part) {
+    part.querySelectorAll(".ex-halo").forEach(function (h) {
+      var r = h.getBoundingClientRect();
+      var d = Math.hypot(r.left + r.width / 2 - x, r.top + r.height / 2 - y);
+      if (d < bestD) { bestD = d; best = part; }
+    });
+  });
+  return best;
+}
+function dropPartAt(x, y) { return nearestPart(x, y, 64); }
+function attachDrag(el, peakIdx) {
+  el.addEventListener("pointerdown", function (e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    if (e.pointerType === "mouse") e.preventDefault();
+    var s = st();
+    var startX = e.clientX, startY = e.clientY;
+    var moved = false, ghost = null, dropG = null;
+    var canDrag = !s.submitted;
+    function clearHover() {
+      document.querySelectorAll("#exStruct .ex-part.drop-hover").forEach(function (g) {
+        g.classList.remove("drop-hover");
+      });
+      $("exStructBox").classList.remove("drop-ready");
+    }
+    function onMove(ev) {
+      if (!canDrag) return;
+      if (!moved && Math.hypot(ev.clientX - startX, ev.clientY - startY) < 7) return;
+      if (!moved) {
+        moved = true;
+        ghost = document.createElement("div");
+        ghost.className = "ex-drag-ghost";
+        ghost.textContent = peakLetter(peakIdx);
+        ghost.style.background = COLORS[peakIdx % COLORS.length];
+        document.body.appendChild(ghost);
+        $("exStructBox").classList.add("drop-ready");
+      }
+      ghost.style.transform = "translate(" + ev.clientX + "px," + ev.clientY + "px) translate(-50%,-50%)";
+      var g = dropPartAt(ev.clientX, ev.clientY);
+      if (g !== dropG) {
+        clearHover();
+        $("exStructBox").classList.add("drop-ready");
+        dropG = g;
+        if (dropG) dropG.classList.add("drop-hover");
+      }
+      ev.preventDefault();
+    }
+    function onUp(ev) {
+      document.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerup", onUp);
+      document.removeEventListener("pointercancel", onUp);
+      clearHover();
+      if (moved) {
+        lastDragEnd = Date.now();
+        var g = dropPartAt(ev.clientX, ev.clientY);
+        if (ghost) {
+          if (g) {
+            ghost.remove();
+          } else {
+            /* dropped on nothing: the letter flies back */
+            ghost.style.transition = "transform .18s ease, opacity .18s ease";
+            ghost.style.opacity = "0";
+            ghost.style.transform = "translate(" + startX + "px," + startY + "px) translate(-50%,-50%)";
+            setTimeout(function () { ghost.remove(); }, 200);
+          }
+        }
+        if (g) guess(g.getAttribute("data-part"), peakIdx);
+        else if (st().sel !== peakIdx) selectPeak(peakIdx);
+      } else if (ev.type === "pointerup") {
+        /* plain tap on the spectrum selects the peak; the status
+           badge is already the selected peak, so it needs nothing */
+        if (el.classList && el.classList.contains("ex-hit")) selectPeak(peakIdx);
+      }
+    }
+    document.addEventListener("pointermove", onMove);
+    document.addEventListener("pointerup", onUp);
+    document.addEventListener("pointercancel", onUp);
+  });
+}
+$("exIntBtn").addEventListener("click", function () {
+  st().showInt = !st().showInt;
   render();
 });
-$("exResetBtn").addEventListener("click", function () {
-  states[cur] = { sel: 0, solved: {}, wrong: {}, revealed: false, feedback: null };
-  render();
-});
+$("exSubmitBtn").addEventListener("click", function () { submitExercise(false); });
 $("exNextBtn").addEventListener("click", function () {
   if (cur < EX.length - 1) {
     cur++;
