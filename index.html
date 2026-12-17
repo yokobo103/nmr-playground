@@ -8,7 +8,7 @@
     <title>NMRって何を見てる？ ― 化学シフトからカップリングまで、ピークの読み方</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
@@ -113,29 +113,79 @@
       .ro-step .ro-d{ font-size:12.5px; color:var(--sub); line-height:1.6; }
       .ro-arrow{ align-self:center; color:#8fa9c9; font-weight:700; }
       @media (max-width:760px){ .ro-arrow{ display:none; } }
-      /* derivative X selector */
-      .deriv-row{ display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-top:10px; }
+      /* chapter 1 : CH2 is the only protagonist. X sits on two
+         shelves -- electron-pulling vs field-changing -- so the
+         same CH2 peak can be moved for two different reasons. */
+      .deriv-shelf{ margin-top:12px; }
+      .deriv-shelf-head{ display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 10px; margin:0; }
+      .deriv-shelf-lab{
+        display:inline-block; color:#fff; font-weight:700; font-size:12px;
+        border-radius:999px; padding:2px 11px; white-space:nowrap;
+      }
+      .deriv-shelf-lab.elec{ background:#1d4ed8; }
+      .deriv-shelf-lab.mag{ background:#334155; }
+      .deriv-shelf-lab .lab-dot{ display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:4px; vertical-align:1px; }
+      /* colour legend for chapter 1: colour = meaning, selection = frame */
+      .deriv-legend{ display:flex; flex-wrap:wrap; gap:5px 14px; margin:10px 0 0; font-size:11.5px; color:var(--sub); line-height:1.5; }
+      .deriv-legend .lg{ display:inline-flex; align-items:center; gap:5px; white-space:nowrap; }
+      .deriv-legend .lg-dot{ width:11px; height:11px; border-radius:50%; flex:none; }
+      .deriv-legend .lg-grad{ width:24px; height:11px; border-radius:6px; flex:none; background:linear-gradient(90deg,#1d4ed8,#60a5fa); }
+      .deriv-legend .lg-sel{ display:inline-block; border:2.5px solid #1e293b; border-radius:5px; padding:0 4px; font-size:10px; font-weight:700; color:#1e293b; background:#fff; line-height:1.5; }
+      .deriv-shelf-note{ font-size:12px; color:var(--sub); line-height:1.55; }
+      .deriv-row{ display:grid; gap:8px; margin-top:13px; }
+      .deriv-row-elec{ grid-template-columns:repeat(6,1fr); }
+      .deriv-row-mag{ grid-template-columns:repeat(3,1fr); }
       .deriv-btn{
-        appearance:none; border:2px solid var(--line); background:#f8fafc; border-radius:12px;
+        appearance:none; position:relative; border:2px solid var(--line); background:#f8fafc; border-radius:12px;
         padding:9px 11px; font:inherit; text-align:left; cursor:pointer; min-height:64px; min-width:0;
       }
+      .deriv-btn:focus-visible{ outline:3px solid #1e293b; outline-offset:2px; }
       .deriv-btn .dname{ display:block; font-size:14px; font-weight:700; line-height:1.35; }
       .deriv-btn .dtrait{ display:block; font-size:11.5px; color:var(--sub); line-height:1.5; margin-top:3px; }
-      .deriv-btn.on{ background:#fff; border-color:#ea580c; box-shadow:0 3px 10px rgba(234,88,12,.16); }
-      .deriv-btn.on .dname{ color:#c2410c; }
-      /* phenyl is not the next step in the pull series: a full-width
-         strip below it, in the ring-current purple */
-      .deriv-btn.phenyl{
-        grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:baseline;
-        gap:2px 14px; border-color:#c4b5fd; background:#f5f3ff; min-height:0;
+      /* selection is shown by frame + check only, never by colour:
+         colour is reserved for meaning (orange = CH2, blue density =
+         electron cloud, purple/green = induced field direction) */
+      .deriv-btn.on{
+        background:#fff; border-color:#1e293b;
+        box-shadow:inset 0 0 0 1.5px #1e293b, 0 3px 10px rgba(30,41,59,.18);
       }
-      .deriv-btn.phenyl .dtrait{ margin-top:0; }
-      .deriv-btn.phenyl.on{ border-color:#7c3aed; box-shadow:0 3px 10px rgba(124,58,237,.18); }
-      .deriv-btn.phenyl.on .dname{ color:#6d28d9; }
+      .deriv-btn.on .dname{ color:#1e293b; }
+      .deriv-btn.on::after{
+        content:"\2713 選択中"; position:absolute; top:-10px; right:8px;
+        background:#1e293b; color:#fff; font-size:10.5px; font-weight:700;
+        border-radius:999px; padding:1px 8px; line-height:1.6; white-space:nowrap;
+      }
       .deriv-ring-link{ border-color:#c4b5fd; background:#f5f3ff; color:#6d28d9; }
       #derivCard > #derivName{ margin-top:auto; padding-top:10px; }
-      @media (max-width:920px){ .deriv-row{ grid-template-columns:repeat(3,1fr); } }
-      @media (max-width:560px){ .deriv-row{ grid-template-columns:1fr 1fr; } }
+      .deriv-field{
+        margin-top:12px; border:1px solid #ddd6fe; background:#fbfaff;
+        border-radius:12px; padding:10px 12px 9px;
+      }
+      .deriv-field.neg{ border-color:#a7f3d0; background:#f7fdf9; }
+      .deriv-field-title{ font-size:13px; font-weight:700; margin:0 0 2px; }
+      .deriv-field svg{ display:block; width:100%; height:auto; max-height:215px; }
+      .deriv-field-cap{ font-size:11.5px; color:var(--sub); line-height:1.6; margin:5px 0 0; }
+      /* negative current effect (acetylene): hatched segment that
+         is subtracted, not added */
+      .contrib-bar .seg-curr.neg{
+        background:repeating-linear-gradient(45deg,#059669 0 5px,#6ee7b7 5px 10px);
+      }
+      /* chapter 1 has a single peak, so the group chips go away */
+      body[data-room="ch1"] .gchips{ display:none; }
+      /* no neighbour group glows in chapter 1: CH2 only */
+      body[data-room="ch1"] #cloudNote + .note{ display:none; }
+      @media (max-width:920px){
+        .deriv-row-elec{ grid-template-columns:repeat(3,1fr); }
+        .deriv-row-mag{ grid-template-columns:repeat(3,1fr); }
+      }
+      @media (max-width:560px){
+        .deriv-row-elec, .deriv-row-mag{ grid-template-columns:repeat(3,1fr); gap:6px; }
+        .deriv-btn{ padding:7px 8px; }
+        .deriv-btn .dname{ font-size:12.5px; }
+        .deriv-btn .dtrait{ font-size:10px; line-height:1.45; }
+        .deriv-shelf-note{ font-size:11.5px; }
+        .deriv-btn .dsub, .deriv-btn .dsub-br{ display:none; }
+      }
       /* integral card */
       .int-row{
         width:100%; display:flex; align-items:center; gap:10px;
@@ -789,7 +839,7 @@
       .crow .cdot2{ width:10px; height:10px; border-radius:3px; flex:none; }
       .crow b{ margin-left:auto; font-size:13px; }
       .crow.total{ border-top:1px solid var(--line); padding-top:6px; font-weight:700; }
-      .cdot2.base{ background:#94a3b8; } .cdot2.elec{ background:#0ea5e9; } .cdot2.curr{ background:#7c3aed; }
+      .cdot2.base{ background:#94a3b8; } .cdot2.elec{ background:#0ea5e9; } .cdot2.curr{ background:#7c3aed; } .cdot2.curr.neg{ background:#059669; }
       .cdelta{ font-size:10.5px; font-weight:700; border-radius:99px; padding:1px 8px; white-space:nowrap; }
       .cdelta.e{ background:#e0f2fe; color:#0369a1; }
       .cdelta.c{ background:#ede9fe; color:#6d28d9; }
@@ -800,6 +850,7 @@
         padding:6px 12px; font-size:12px; font-weight:700; line-height:1.4;
         max-width:58%; text-align:right;
       }
+      .mol-field.neg{ background:rgba(5,150,105,.93); }
       @media (max-width:920px){
         .mol-field{ top:50px; right:10px; font-size:11.5px; max-width:62%; }
         .mol-legend{ font-size:10.5px; padding:6px 8px; line-height:1.55; }
@@ -1522,7 +1573,7 @@
         #derivCard > .note:last-child{ margin-top:auto; padding-top:10px; }
         #shelfCard .shelf-row{ margin-top:auto; padding-top:10px; }
         /* narrower operation column: reflow its inner grids */
-        .deriv-row{ grid-template-columns:repeat(3,1fr); }
+        .deriv-row-elec{ grid-template-columns:repeat(3,1fr); }
         .shelf-row{ grid-template-columns:repeat(2,1fr); }
         .cmp-grid{ grid-template-columns:repeat(3,1fr); }
         .cmp-cell h3{ min-height:0; }
@@ -1744,7 +1795,8 @@
         body[data-room="ch1"] .mol-wrap, body[data-room="ch2"] .mol-wrap{
           height:clamp(240px,29vh,330px);
         }
-        body[data-room="ch1"] .deriv-row{ grid-template-columns:repeat(5,1fr); }
+        body[data-room="ch1"] .deriv-row-elec{ grid-template-columns:repeat(3,1fr); }
+        body[data-room="ch1"] .deriv-row-mag{ grid-template-columns:repeat(3,1fr); }
         body[data-room="ch1"] .mol-card, body[data-room="ch2"] .mol-card{ scroll-margin-top:10px; }
       }
       /* thin resident spectrum: chart wide on the left, chips + note
@@ -2200,14 +2252,391 @@
       .combo, .int-row{ min-width:0; }
       .gchip > span, .combo > span{ min-width:0; }
     </style>
+  
+    <style>
+      /* ---------- principle mode (原理編) ---------- */
+      #basicMode .pr-wrap{ max-width:1460px; margin:0 auto; }
+      #basicMode .pr-lead{
+        margin:14px 14px 0; font-size:14.5px; line-height:1.7; color:var(--ink);
+      }
+      #basicMode .pr-lead b{ color:var(--accent-deep); }
+      #basicMode .pr-steps{
+        display:flex; flex-wrap:wrap; gap:6px; margin:10px 14px 0;
+      }
+      #basicMode .pr-step{
+        appearance:none; border:1px solid var(--panel-line,#c7d5e6); background:rgba(255,255,255,.88);
+        border-radius:999px; padding:6px 12px; font:inherit; font-size:12.5px; font-weight:700;
+        color:var(--sub); cursor:pointer; min-height:36px;
+      }
+      #basicMode .pr-step .n{
+        display:inline-flex; align-items:center; justify-content:center;
+        width:19px; height:19px; margin-right:6px; border-radius:50%;
+        border:1.5px solid var(--accent); color:var(--accent-deep); font-size:11px; vertical-align:-4px;
+      }
+      #basicMode .pr-step.on{ background:var(--accent); border-color:var(--accent); color:#fff; }
+      #basicMode .pr-step.on .n{ background:#fff; border-color:#fff; color:var(--accent-deep); }
+      #basicMode .pr-qcard{ margin:10px 14px 0; }
+      #basicMode .pr-qnum{
+        margin:0 0 2px; font-family:"IBM Plex Mono",ui-monospace,monospace;
+        font-size:11px; letter-spacing:.08em; color:var(--accent-deep); font-weight:700;
+      }
+      #basicMode .pr-qtitle{ font-size:17px; letter-spacing:0; color:var(--ink); margin:0 0 7px; line-height:1.45; }
+      #basicMode .pr-qbody{ margin:0; font-size:13.5px; line-height:1.75; }
+      #basicMode .pr-try{
+        margin:9px 0 0; font-size:13px; line-height:1.65; font-weight:700; color:var(--accent-deep);
+        background:var(--accent-soft); border-radius:9px; padding:7px 10px;
+      }
+      #basicMode .pr-insight p{ margin:0; font-size:13.5px; line-height:1.75; }
+      #basicMode .pr-note{ margin-top:8px !important; font-size:12px !important; color:var(--sub); line-height:1.65 !important; }
+      #basicMode .bar .mmag{ background:#7c3aed; }
+      #basicMode .pop-row{
+        display:grid; grid-template-columns:150px 1fr 64px; align-items:center; gap:9px;
+        font-size:12.5px; margin-bottom:7px;
+      }
+      #basicMode .pop-row .val{ text-align:right; }
+      #basicMode .bar .pop-up{ background:#1d4ed8; }
+      #basicMode .bar .pop-down{ background:#cbd5e1; }
+      #basicMode .pr-transport{
+        display:flex; gap:9px; align-items:flex-end; flex-wrap:wrap;
+        border-top:1px dashed var(--line); margin-top:13px; padding-top:11px;
+      }
+      #basicMode .pr-speed{ flex:1; min-width:130px; }
+      #basicMode .pr-speed .slider-head{ margin-bottom:0; }
+      #basicMode .pr-speed input[type="range"]{ height:26px; }
+      #basicMode .pr-nav{ display:flex; gap:9px; }
+      #basicMode .pr-nav .btn{ flex:1; }
+      #basicMode .pr-nav .btn:disabled{ opacity:.45; cursor:default; }
+      #basicMode .phase-chip{
+        display:inline-block; border-radius:999px; padding:3px 11px; font-size:12px; font-weight:700;
+        background:#e8eef5; color:var(--sub); margin-bottom:9px;
+      }
+      #basicMode .phase-chip.tx{ background:#fee2e2; color:#b91c1c; }
+      #basicMode .phase-chip.rx{ background:#dcfce7; color:#15803d; }
+      @media (max-width:640px){
+        #basicMode .pr-lead{ margin:10px 10px 0; font-size:13.5px; }
+        #basicMode .pr-qcard{ margin:8px 10px 0; }
+        #basicMode .pr-steps{ margin:8px 10px 0; gap:5px; }
+        #basicMode .pr-step{ font-size:11.5px; padding:5px 9px; min-height:34px; }
+        #basicMode .pop-row{ grid-template-columns:118px 1fr 54px; font-size:11.5px; }
+      }
+
+      /* ============================================================
+         DESIGN PASS : experiment notebook x instrument panel.
+         Graph-paper ground with a faint FID decay and spectrum
+         line drifting behind the cards, a magnet-bore motif at
+         the title, the contents as a route with station badges,
+         and each chapter head as an instrument panel strip
+         (method label / ppm scale) tinted in
+         its own chapter colour. Cards stay white and readable;
+         colour inside the diagrams keeps its meaning, and
+         selection is still shown by frame, never by colour.
+         ============================================================ */
+      :root{
+        --accent:#2563eb; --accent-deep:#1d4ed8; --accent-soft:#e3edfd; --bg-tint:#e9eff7;
+        --panel-line:#c7d5e6;
+      }
+      body[data-room="ch1"]{ --accent:#2563eb; --accent-deep:#1d4ed8; --accent-soft:#e3edfd; --bg-tint:#e9eff7; }
+      body[data-room="ch2"]{ --accent:#059669; --accent-deep:#047857; --accent-soft:#dcf2e7; --bg-tint:#e9f2ec; }
+      body[data-room="ch3"]{ --accent:#ea580c; --accent-deep:#c2410c; --accent-soft:#fdeadd; --bg-tint:#f4ede6; }
+      body[data-room="ch4"]{ --accent:#7c3aed; --accent-deep:#6d28d9; --accent-soft:#efe8fd; --bg-tint:#eeeaf6; }
+      body[data-room="ch5"]{ --accent:#db2777; --accent-deep:#be185d; --accent-soft:#fce7f1; --bg-tint:#f5ebef; }
+      body[data-room="ch6"]{ --accent:#4f46e5; --accent-deep:#4338ca; --accent-soft:#e6e7fb; --bg-tint:#eaebf5; }
+      body[data-room="app"]{ --accent:#0284c7; --accent-deep:#0369a1; --accent-soft:#e0f0fa; --bg-tint:#e9f0f5; }
+      body[data-room="adv"]{ --accent:#0d9488; --accent-deep:#0f766e; --accent-soft:#ddf3f0; --bg-tint:#e8f2f0; }
+      body[data-room="ex"]{ --accent:#d97706; --accent-deep:#b45309; --accent-soft:#fdf0dd; --bg-tint:#f4efe6; }
+      body[data-room="basic"]{ --accent:#1e40af; --accent-deep:#1e3a8a; --accent-soft:#e2e9fa; --bg-tint:#e9edf6; }
+
+      body{
+        background-color:var(--bg-tint);
+        background-image:
+          radial-gradient(980px 460px at 50% -90px, rgba(255,255,255,.8), rgba(255,255,255,0) 70%),
+          url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%271200%27%20height%3D%27720%27%20viewBox%3D%270%200%201200%20720%27%3E%3Cpath%20d%3D%27M0%2C180.0%20L10%2C223.0%20L20%2C257.3%20L30%2C278.5%20L40%2C284.5%20L50%2C275.2%20L60%2C252.9%20L70%2C221.5%20L80%2C186.0%20L90%2C151.7%20L100%2C123.6%20L110%2C105.1%20L120%2C98.4%20L130%2C103.7%20L140%2C119.6%20L150%2C143.2%20L160%2C170.6%20L170%2C197.8%20L180%2C220.8%20L190%2C236.7%20L200%2C243.5%20L210%2C240.9%20L220%2C229.7%20L230%2C212.1%20L240%2C191.0%20L250%2C169.5%20L260%2C150.8%20L270%2C137.4%20L280%2C130.8%20L290%2C131.6%20L300%2C139.3%20L310%2C152.3%20L320%2C168.6%20L330%2C185.5%20L340%2C200.6%20L350%2C211.9%20L360%2C218.0%20L370%2C218.3%20L380%2C213.1%20L390%2C203.5%20L400%2C191.2%20L410%2C177.9%20L420%2C165.7%20L430%2C156.3%20L440%2C150.8%20L450%2C149.8%20L460%2C153.2%20L470%2C160.2%20L480%2C169.6%20L490%2C179.9%20L500%2C189.6%20L510%2C197.4%20L520%2C202.3%20L530%2C203.7%20L540%2C201.6%20L550%2C196.6%20L560%2C189.5%20L570%2C181.4%20L580%2C173.7%20L590%2C167.3%20L600%2C163.1%20L610%2C161.5%20L620%2C162.7%20L630%2C166.3%20L640%2C171.6%20L650%2C177.8%20L660%2C184.0%20L670%2C189.2%20L680%2C192.8%20L690%2C194.4%20L700%2C193.8%20L710%2C191.3%20L720%2C187.3%20L730%2C182.5%20L740%2C177.7%20L750%2C173.4%20L760%2C170.4%20L770%2C168.9%20L780%2C169.0%20L790%2C170.8%20L800%2C173.7%20L810%2C177.4%20L820%2C181.2%20L830%2C184.6%20L840%2C187.2%20L850%2C188.6%20L860%2C188.7%20L870%2C187.5%20L880%2C185.4%20L890%2C182.6%20L900%2C179.6%20L910%2C176.8%20L920%2C174.7%20L930%2C173.4%20L940%2C173.2%20L950%2C173.9%20L960%2C175.5%20L970%2C177.6%20L980%2C180.0%20L990%2C182.2%20L1000%2C183.9%20L1010%2C185.0%20L1020%2C185.4%20L1030%2C184.9%20L1040%2C183.8%20L1050%2C182.2%20L1060%2C180.3%20L1070%2C178.6%20L1080%2C177.1%20L1090%2C176.2%20L1100%2C175.8%20L1110%2C176.1%20L1120%2C176.9%20L1130%2C178.1%20L1140%2C179.5%20L1150%2C180.9%20L1160%2C182.1%20L1170%2C182.9%20L1180%2C183.3%20L1190%2C183.1%20L1200%2C182.6%27%20fill%3D%27none%27%20stroke%3D%27rgba%2837%2C99%2C235%2C0.13%29%27%20stroke-width%3D%272.5%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cline%20x1%3D%270%27%20y1%3D%27180%27%20x2%3D%271200%27%20y2%3D%27180%27%20stroke%3D%27rgba%28100%2C130%2C170%2C0.10%29%27%20stroke-width%3D%271%27%20stroke-dasharray%3D%273%207%27%2F%3E%3C%2Fsvg%3E"),
+          url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%271200%27%20height%3D%27720%27%20viewBox%3D%270%200%201200%20720%27%3E%3Cpath%20d%3D%27M0%2C660.0%20L6%2C660.0%20L12%2C660.0%20L18%2C660.0%20L24%2C660.0%20L30%2C660.0%20L36%2C660.0%20L42%2C660.0%20L48%2C660.0%20L54%2C660.0%20L60%2C660.0%20L66%2C660.0%20L72%2C660.0%20L78%2C660.0%20L84%2C660.0%20L90%2C660.0%20L96%2C660.0%20L102%2C660.0%20L108%2C660.0%20L114%2C660.0%20L120%2C660.0%20L126%2C660.0%20L132%2C660.0%20L138%2C660.0%20L144%2C660.0%20L150%2C660.0%20L156%2C659.6%20L162%2C654.5%20L168%2C625.5%20L174%2C556.1%20L180%2C510.0%20L186%2C556.1%20L192%2C625.5%20L198%2C654.5%20L204%2C659.6%20L210%2C659.6%20L216%2C653.8%20L222%2C620.9%20L228%2C570.1%20L234%2C582.9%20L240%2C623.5%20L246%2C599.7%20L252%2C564.9%20L258%2C602.4%20L264%2C647.1%20L270%2C658.9%20L276%2C660.0%20L282%2C660.0%20L288%2C660.0%20L294%2C660.0%20L300%2C660.0%20L306%2C660.0%20L312%2C660.0%20L318%2C660.0%20L324%2C660.0%20L330%2C660.0%20L336%2C660.0%20L342%2C660.0%20L348%2C660.0%20L354%2C660.0%20L360%2C660.0%20L366%2C660.0%20L372%2C660.0%20L378%2C660.0%20L384%2C660.0%20L390%2C660.0%20L396%2C660.0%20L402%2C660.0%20L408%2C660.0%20L414%2C660.0%20L420%2C660.0%20L426%2C660.0%20L432%2C660.0%20L438%2C660.0%20L444%2C659.4%20L450%2C654.7%20L456%2C634.0%20L462%2C587.1%20L468%2C541.8%20L474%2C540.6%20L480%2C549.9%20L486%2C515.2%20L492%2C484.5%20L498%2C515.2%20L504%2C549.9%20L510%2C540.6%20L516%2C541.8%20L522%2C587.1%20L528%2C634.0%20L534%2C654.7%20L540%2C659.4%20L546%2C660.0%20L552%2C660.0%20L558%2C660.0%20L564%2C660.0%20L570%2C660.0%20L576%2C660.0%20L582%2C660.0%20L588%2C660.0%20L594%2C660.0%20L600%2C660.0%20L606%2C660.0%20L612%2C660.0%20L618%2C660.0%20L624%2C660.0%20L630%2C660.0%20L636%2C660.0%20L642%2C660.0%20L648%2C660.0%20L654%2C660.0%20L660%2C660.0%20L666%2C660.0%20L672%2C660.0%20L678%2C660.0%20L684%2C660.0%20L690%2C660.0%20L696%2C660.0%20L702%2C660.0%20L708%2C660.0%20L714%2C660.0%20L720%2C660.0%20L726%2C660.0%20L732%2C660.0%20L738%2C659.8%20L744%2C654.3%20L750%2C610.1%20L756%2C499.9%20L762%2C470.8%20L768%2C577.8%20L774%2C646.9%20L780%2C659.2%20L786%2C660.0%20L792%2C660.0%20L798%2C660.0%20L804%2C660.0%20L810%2C660.0%20L816%2C660.0%20L822%2C660.0%20L828%2C660.0%20L834%2C660.0%20L840%2C660.0%20L846%2C660.0%20L852%2C660.0%20L858%2C660.0%20L864%2C660.0%20L870%2C660.0%20L876%2C660.0%20L882%2C660.0%20L888%2C660.0%20L894%2C660.0%20L900%2C660.0%20L906%2C660.0%20L912%2C660.0%20L918%2C660.0%20L924%2C660.0%20L930%2C660.0%20L936%2C660.0%20L942%2C659.9%20L948%2C659.5%20L954%2C657.3%20L960%2C649.2%20L966%2C629.9%20L972%2C601.4%20L978%2C578.9%20L984%2C575.3%20L990%2C581.5%20L996%2C579.7%20L1002%2C574.5%20L1008%2C584.6%20L1014%2C611.2%20L1020%2C637.7%20L1026%2C652.9%20L1032%2C658.4%20L1038%2C659.8%20L1044%2C660.0%20L1050%2C660.0%20L1056%2C660.0%20L1062%2C660.0%20L1068%2C660.0%20L1074%2C660.0%20L1080%2C660.0%20L1086%2C660.0%20L1092%2C660.0%20L1098%2C660.0%20L1104%2C660.0%20L1110%2C660.0%20L1116%2C660.0%20L1122%2C660.0%20L1128%2C660.0%20L1134%2C660.0%20L1140%2C660.0%20L1146%2C660.0%20L1152%2C660.0%20L1158%2C660.0%20L1164%2C660.0%20L1170%2C660.0%20L1176%2C660.0%20L1182%2C660.0%20L1188%2C660.0%20L1194%2C660.0%20L1200%2C660.0%27%20fill%3D%27none%27%20stroke%3D%27rgba%2813%2C148%2C136%2C0.12%29%27%20stroke-width%3D%272.5%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cline%20x1%3D%270%27%20y1%3D%27660%27%20x2%3D%271200%27%20y2%3D%27660%27%20stroke%3D%27rgba%28100%2C130%2C170%2C0.12%29%27%20stroke-width%3D%271%27%2F%3E%3C%2Fsvg%3E"),
+          linear-gradient(rgba(100,130,170,.10) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(100,130,170,.10) 1px, transparent 1px),
+          linear-gradient(rgba(100,130,170,.065) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(100,130,170,.065) 1px, transparent 1px);
+        background-size:auto, 1200px 720px, 1200px 720px, 130px 130px, 130px 130px, 26px 26px, 26px 26px;
+        background-position:50% 0, 50% 90px, 50% 90px, 50% 0, 50% 0, 50% 0, 50% 0;
+        background-repeat:no-repeat, repeat, repeat, repeat, repeat, repeat, repeat;
+      }
+      ::selection{ background:var(--accent-soft); }
+
+      /* ppm scale + B0 rails in the far margins (wide screens only) */
+      .ppm-rail, .b0-rail{ display:none; }
+      @media (min-width:1460px){
+        .ppm-rail{
+          display:flex; flex-direction:column; justify-content:space-between;
+          position:fixed; left:16px; top:50%; transform:translateY(-50%);
+          height:62vh; z-index:1; pointer-events:none;
+          font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:10px; color:#8aa3bf;
+        }
+        .ppm-rail span{ display:flex; align-items:center; gap:6px; }
+        .ppm-rail span::after{ content:""; width:12px; border-top:1px solid #b3c5da; }
+        .ppm-rail .pr-lab{ font-weight:600; letter-spacing:.08em; }
+        .ppm-rail .pr-lab::after{ display:none; }
+        .b0-rail{
+          display:flex; flex-direction:column; align-items:center; gap:8px;
+          position:fixed; right:18px; top:50%; transform:translateY(-50%);
+          height:62vh; z-index:1; pointer-events:none;
+          font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:11px; font-weight:600; color:#8aa3bf;
+        }
+        .b0-rail .b0-line{ flex:1; width:1px; background:linear-gradient(180deg, transparent, #b3c5da 18%, #b3c5da 82%, transparent); }
+      }
+
+      /* ---------- entrance panel ---------- */
+      .doc-head{
+        width:min(1252px, calc(100% - 28px));
+        margin:14px auto 0; padding:18px 22px 16px;
+        background:linear-gradient(180deg, rgba(255,255,255,.97), rgba(255,255,255,.93));
+        border:1px solid var(--panel-line); border-radius:18px;
+        box-shadow:inset 0 4px 0 var(--accent), 0 12px 32px rgba(30,58,95,.09);
+      }
+      .doc-face{ position:relative; padding-right:158px; min-height:148px; }
+      .doc-title{ font-weight:900; letter-spacing:.005em; }
+      .doc-sub{ color:var(--accent-deep); }
+      .route-lead b{
+        background:linear-gradient(transparent 60%, var(--accent-soft) 60%);
+        padding:0 2px;
+      }
+      .bore{
+        position:absolute; right:0; top:50%; transform:translateY(-50%);
+        width:142px; height:142px; color:var(--accent); pointer-events:none;
+      }
+      .fid-strip{ margin-top:12px; border-top:1px dashed var(--panel-line); padding-top:7px; }
+      .fid-strip svg{ display:block; width:100%; height:34px; }
+      .fid-strip .fid-path{ stroke:var(--accent); }
+      .fid-labs{
+        display:flex; justify-content:space-between; gap:10px; margin-top:1px;
+        font-family:"IBM Plex Mono",ui-monospace,monospace;
+        font-size:10px; letter-spacing:.04em; color:#7d93ad; white-space:nowrap;
+      }
+      .fid-labs .fid-arrow{ color:var(--accent-deep); font-weight:600; }
+
+      /* contents as a route: station badges on a dashed line */
+      .toc-wrap{ border-left:1px dashed var(--panel-line); padding-left:24px; }
+      .toc-head{ margin:2px 0 4px; }
+      .toc-head .toc-lab{ color:var(--ink); font-size:13px; }
+      .toc-head .toc-lab::before{
+        content:""; display:inline-block; width:9px; height:9px; border-radius:2.5px;
+        background:var(--accent); margin-right:8px;
+      }
+      .room-guide{ gap:0 26px; }
+      .room-btn{
+        --rc:#2563eb;
+        padding:7px 8px; border-bottom:1px dashed #cbd8e8; border-radius:8px 8px 0 0;
+        align-items:center;
+      }
+      .room-btn[data-room="ch1"]{ --rc:#2563eb; }
+      .room-btn[data-room="ch2"]{ --rc:#059669; }
+      .room-btn[data-room="ch3"]{ --rc:#ea580c; }
+      .room-btn[data-room="ch4"]{ --rc:#7c3aed; }
+      .room-btn[data-room="ch5"]{ --rc:#db2777; }
+      .room-btn[data-room="ch6"]{ --rc:#4f46e5; }
+      .room-btn[data-room="app"]{ --rc:#0284c7; }
+      .room-btn[data-room="adv"]{ --rc:#0d9488; }
+      .room-btn[data-room="ex"]{ --rc:#d97706; }
+      .room-btn[data-room="basic"]{ --rc:#1e40af; }
+      .room-btn .rname{ display:flex; align-items:center; min-width:0; }
+      .room-btn .rnum{
+        display:inline-flex; align-items:center; justify-content:center; flex:none;
+        width:22px; height:22px; margin-right:9px; border-radius:50%;
+        border:1.5px solid var(--rc); background:#fff; color:var(--rc);
+        font-size:11px; font-weight:600; line-height:1;
+      }
+      .room-btn:hover{ background:#f4f8fd; }
+      .room-btn:hover .rname{ color:var(--rc); }
+      .room-btn.on{ background:var(--accent-soft); box-shadow:inset 3px 0 0 var(--accent); }
+      .room-btn.on .rname{ color:var(--accent-deep); }
+      .room-btn.on .rnum{ background:var(--rc); color:#fff; border-color:var(--rc); }
+      .room-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
+
+      /* ---------- chapter head: instrument panel band ---------- */
+      .room-head{
+        width:min(1252px, calc(100% - 28px));
+        margin:12px auto 0; padding:11px 22px 14px;
+        border:1px solid var(--panel-line); border-radius:18px;
+        background:#fff;
+        background:linear-gradient(180deg, #ffffff, color-mix(in srgb, var(--accent-soft) 52%, #ffffff));
+        box-shadow:inset 0 4px 0 var(--accent), 0 10px 28px rgba(30,58,95,.08);
+      }
+      .panel-strip{
+        grid-column:1 / -1;
+        display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+        border-bottom:1px dashed var(--panel-line);
+        padding-bottom:8px; margin-bottom:5px;
+        font-family:"IBM Plex Mono",ui-monospace,monospace;
+        font-size:11px; letter-spacing:.06em; color:#64748b; white-space:nowrap;
+      }
+      .ps-method{ margin-right:auto; color:var(--accent-deep); font-weight:600; }
+      body[data-room="ch1"] .ps-method::before{ content:"METHOD · CH1 化学シフト"; }
+      body[data-room="ch2"] .ps-method::before{ content:"METHOD · CH2 積分"; }
+      body[data-room="ch3"] .ps-method::before{ content:"METHOD · CH3 カップリング"; }
+      body[data-room="ch4"] .ps-method::before{ content:"METHOD · CH4 環電流"; }
+      body[data-room="ch5"] .ps-method::before{ content:"METHOD · CH5 置換基と位置"; }
+      body[data-room="ch6"] .ps-method::before{ content:"METHOD · CH6 割れ方の本数"; }
+      body[data-room="app"] .ps-method::before{ content:"METHOD · 応用編 ブロック実験室"; }
+      body[data-room="adv"] .ps-method::before{ content:"METHOD · アドバンス編 OHとNH"; }
+      body[data-room="ex"] .ps-method::before{ content:"METHOD · 演習編 帰属"; }
+      body[data-room="basic"] .ps-method::before{ content:"METHOD · 原理編 ピークになるまで"; }
+      .ps-ppm{ display:inline-flex; align-items:center; gap:6px; color:#8aa3bf; }
+      .ps-ppm i{
+        display:block; width:96px; height:8px;
+        background:repeating-linear-gradient(90deg, #94a9c4 0 1px, transparent 1px 9.6px);
+        border-bottom:1px solid #94a9c4;
+      }
+      .room-title{ font-weight:900; }
+      .room-takeaway .tk-lab{
+        display:inline-block; background:var(--accent); color:#fff;
+        border-radius:999px; padding:2px 11px; margin-right:9px;
+        font-size:11px; vertical-align:2px;
+      }
+      .room-takeaway b{ color:var(--accent-deep); }
+      .room-feature{ border-left:2px dashed var(--panel-line); padding-left:13px; }
+      .modeseg{ background:var(--accent-soft); }
+      .modeseg button.on{ color:var(--accent-deep); }
+
+      /* ---------- cards on the notebook ground ---------- */
+      #mainMode .card, .ex-card, .cf-card, #basicMode .card{
+        border-color:var(--panel-line);
+        box-shadow:0 7px 20px rgba(30,58,95,.07), 0 1px 3px rgba(30,58,95,.05);
+      }
+      #mainMode .spec-card{
+        box-shadow:inset 0 3px 0 var(--accent), 0 8px 22px rgba(30,58,95,.10);
+      }
+      .spec-title::before, .mol-title::before, .block-title::before,
+      .roof-title::before, .ring-title::before, .cr-title::before,
+      .ex-head h2::before, #basicMode .card h2::before{
+        content:""; display:inline-block; width:9px; height:9px; border-radius:2.5px;
+        background:var(--accent); margin-right:8px;
+      }
+      .why-btn{ color:var(--accent-deep); }
+      .why-btn:hover{ border-color:var(--accent); }
+      .why-btn[aria-expanded="true"]{ background:var(--accent-soft); border-color:var(--accent); }
+      .term:hover{ color:var(--accent-deep); }
+      #popover{ border-color:var(--panel-line); }
+      #popover .pt{ color:var(--accent-deep); }
+      .ex-sel-btn:hover{ border-color:var(--accent); }
+      .ex-sel-btn.on{ border-color:var(--accent); background:var(--accent-soft); }
+      .ex-sel-btn.on .ex-sel-name{ color:var(--accent-deep); }
+      .ex-read .ex-step{ color:var(--accent-deep); border-color:var(--panel-line); }
+
+      /* chapter footer / summary / bottom route */
+      .cf-card{ box-shadow:inset 0 3px 0 var(--accent), 0 7px 20px rgba(30,58,95,.07); }
+      .cf-lab{
+        display:inline-block; background:var(--accent-soft); color:var(--accent-deep);
+        border-radius:999px; padding:1px 10px; margin-right:9px;
+      }
+      .cf-next{ background:var(--accent); }
+      .cf-next:hover{ background:var(--accent-deep); }
+      .summary-inner{ background:var(--accent-soft); border-color:var(--panel-line); }
+      .ro-step .ro-n{ color:var(--accent-deep); }
+      .room-nav .rn-lab{
+        font-family:"IBM Plex Mono",ui-monospace,monospace; letter-spacing:.06em;
+        background:#1e293b; color:#fff; border-radius:999px; padding:3px 11px;
+      }
+      .room-nav .room-btn{
+        background:rgba(255,255,255,.88); border:1px solid var(--panel-line);
+        border-radius:999px; box-shadow:none;
+      }
+      .room-nav .room-btn:hover{ border-color:var(--rc); background:#fff; }
+      .room-nav .room-btn.on{
+        background:var(--accent); border-color:var(--accent); box-shadow:none;
+      }
+      .room-nav .room-btn.on .rname{ color:#fff; }
+      footer{
+        width:min(1252px, calc(100% - 28px)); max-width:none;
+        margin:16px auto 0; padding:11px 2px 18px;
+        border-top:1px dashed var(--panel-line);
+        display:flex; justify-content:space-between; align-items:baseline; gap:14px;
+        font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:11px; letter-spacing:.04em;
+      }
+      footer .foot-spec{ color:#8aa3bf; white-space:nowrap; }
+      footer a{ color:var(--sub); }
+
+      /* ---------- tablet / phone ---------- */
+      @media (max-width:920px){
+        .doc-head, .room-head{ width:calc(100% - 20px); }
+        .doc-head{ margin-top:10px; padding:15px 16px 13px; }
+        .room-head{ padding:10px 16px 12px; }
+        .toc-wrap{ border-left:0; padding-left:0; border-top:1px dashed var(--panel-line); padding-top:9px; }
+        footer{ width:calc(100% - 20px); }
+        .ex-wrap{ padding:0 10px; }
+      }
+      @media (max-width:640px){
+        body{ background-size:auto, 900px 540px, 900px 540px, 130px 130px, 130px 130px, 26px 26px, 26px 26px; }
+        .doc-head{ padding:13px 14px 11px; border-radius:15px; }
+        .doc-face{ padding-right:72px; min-height:0; }
+        .bore{ width:64px; height:64px; top:2px; transform:none; }
+        .doc-title{ font-size:23px; }
+        .fid-strip{ margin-top:9px; padding-top:6px; }
+        .fid-strip svg{ height:26px; }
+        .fid-labs{ font-size:9px; }
+        .room-guide{ gap:0 14px; }
+        .room-btn{ padding:6px 5px; }
+        .room-btn .rnum{ width:18px; height:18px; margin-right:6px; font-size:10px; }
+        .room-head{ padding:9px 14px 11px; border-radius:15px; margin-top:10px; }
+        .panel-strip{ gap:10px; font-size:10px; padding-bottom:7px; }
+        .ps-ppm{ display:none; }
+        body[data-room="ch1"] .ps-method::before{ content:"CH1 化学シフト"; }
+        body[data-room="ch2"] .ps-method::before{ content:"CH2 積分"; }
+        body[data-room="ch3"] .ps-method::before{ content:"CH3 カップリング"; }
+        body[data-room="ch4"] .ps-method::before{ content:"CH4 環電流"; }
+        body[data-room="ch5"] .ps-method::before{ content:"CH5 置換基"; }
+        body[data-room="ch6"] .ps-method::before{ content:"CH6 本数"; }
+        body[data-room="app"] .ps-method::before{ content:"応用編"; }
+        body[data-room="adv"] .ps-method::before{ content:"アドバンス編"; }
+        body[data-room="ex"] .ps-method::before{ content:"演習編"; }
+        body[data-room="basic"] .ps-method::before{ content:"原理編"; }
+        .room-feature{ border-left:0; padding-left:0; }
+        .doc-sub{ font-size:11.5px; letter-spacing:-.2px; }
+        .route-lead, .room-takeaway{ text-wrap:pretty; }
+        .room-title{ font-size:19px; letter-spacing:-.01em; text-wrap:balance; }
+        .room-btn .rname{ font-size:11.5px; letter-spacing:-.45px; }
+        footer{ padding:10px 2px 14px; }
+      }
+      @media (max-width:400px){
+        .doc-face{ padding-right:72px; }
+        .bore{ width:64px; height:64px; }
+        .doc-title{ font-size:21px; }
+        .fid-labs .fid-arrow{ display:none; }
+      }
+    </style>
   </head>
   <body data-room="ch1">
+    <div class="ppm-rail" aria-hidden="true"><span class="pr-lab">ppm</span><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span><span>0</span></div>
+    <div class="b0-rail" aria-hidden="true"><span>B&#8320; &#8593;</span><span class="b0-line"></span><span>&#8593;</span></div>
     <!-- ======== entrance : title, subtitle, and a thin table of contents ======== -->
     <header class="doc-head">
       <div class="doc-face">
         <h1 class="doc-title">NMRって何を見てる？</h1>
         <p class="doc-sub">化学シフトからカップリングまで、ピークの読み方</p>
         <p class="route-lead">スペクトル1枚から分子を読むための順路です。<b>なぜ移動する？ 面積は何を表す？ なぜ分かれる？</b> の3つの問いを、エタノールとその仲間を追いながら順にたどり、最後は演習編で実際の化合物のピークを帰属します。</p>
+        <svg class="bore" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+          <circle cx="76" cy="80" r="72" fill="none" stroke="#b9cbe2" stroke-width="1.6"/>
+          <circle cx="76" cy="80" r="59" fill="none" stroke="#8fb0d8" stroke-width="5" opacity="0.55"/>
+          <circle cx="76" cy="80" r="46" fill="#f4f8fd" stroke="currentColor" stroke-width="2" opacity="0.9"/>
+          <circle cx="76" cy="80" r="33" fill="none" stroke="#c7d5e6" stroke-width="1.6" stroke-dasharray="4 5"/>
+          <rect x="67" y="18" width="18" height="12" rx="3" fill="#334155"/>
+          <rect x="68.5" y="28" width="15" height="104" rx="7.5" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+          <path d="M70.5,64 L81.5,64 L81.5,124.5 Q81.5,130 76,130 Q70.5,130 70.5,124.5 Z" fill="currentColor" opacity="0.32"/>
+          <line x1="70.5" y1="64" x2="81.5" y2="64" stroke="currentColor" stroke-width="1.6" opacity="0.7"/>
+          <path d="M52,58 Q44,80 52,102" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+          <path d="M100,58 Q108,80 100,102" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+          <line x1="140" y1="122" x2="140" y2="46" stroke="#94a9c4" stroke-width="2"/>
+          <path d="M134.5,52 L140,41 L145.5,52 Z" fill="#94a9c4"/>
+          <text x="140" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b">B&#8320;</text>
+        </svg>
+        <div class="fid-strip" aria-hidden="true">
+          <svg viewBox="0 0 560 48" preserveAspectRatio="none" focusable="false">
+            <line x1="0" y1="24" x2="252" y2="24" stroke="#c7d5e6" stroke-width="1" stroke-dasharray="3 5"/>
+            <path class="fid-path" d="M0,24.0 L6,33.5 L12,39.6 L18,40.8 L24,37.3 L30,30.3 L36,22.0 L42,15.0 L48,11.0 L54,11.0 L60,14.6 L66,20.6 L72,27.0 L78,32.2 L84,34.6 L90,33.9 L96,30.4 L102,25.5 L108,20.5 L114,16.8 L120,15.5 L126,16.6 L132,19.8 L138,23.8 L144,27.6 L150,30.1 L156,30.7 L162,29.4 L168,26.6 L174,23.3 L180,20.5 L186,18.9 L192,18.8 L198,20.2 L204,22.5 L210,25.1 L216,27.2 L222,28.2 L228,28.0 L234,26.6 L240,24.7 L246,22.7 L252,21.2 L258,20.6 L264,21.0 L270,22.3 L276,23.9 L282,25.4 L288,26.4 L294,26.7 L300,26.2 L306,25.1 L312,23.8 L318,22.6 L324,22.0 L330,21.9 L336,22.5 L342,23.4 L348,24.4 L354,25.2 L360,25.7 L366,25.6 L372,25.1 L378,24.3 L384,23.5 L390,22.9 L396,22.7 L402,22.8 L408,23.3 L414,23.9 L420,24.5 L426,25.0 L432,25.1 L438,24.9 L444,24.5 L450,23.9 L456,23.5 L462,23.2 L468,23.2 L474,23.4 L480,23.7 L486,24.1 L492,24.5 L498,24.7 L504,24.6 L510,24.4 L516,24.1 L522,23.8 L528,23.6 L534,23.5 L540,23.5 L546,23.7 L552,24.0 L558,24.2" transform="scale(0.45,1)" fill="none" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+            <line x1="268" y1="24" x2="306" y2="24" stroke="#94a9c4" stroke-width="1.8"/>
+            <path d="M300,18.5 L310,24 L300,29.5 Z" fill="#94a9c4"/>
+            <path d="M322,40 L352,40 Q358,40 360,13 Q362,40 368,40 L388,40 Q393,40 395,21 Q397,40 402,40 L424,40 Q429,40 431,26 Q433,40 438,40 L470,40 Q475,40 477,17 Q479,40 484,40 L548,40" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linejoin="round" opacity="0.75"/>
+          </svg>
+          <div class="fid-labs"><span>FID（生信号）</span><span class="fid-arrow">フーリエ変換 &#8594;</span><span>スペクトル（ピーク）</span></div>
+        </div>
       </div>
       <div class="toc-wrap">
         <p class="toc-head"><span class="toc-lab">目次</span><span>章は自由に跳べます</span></p>
@@ -2249,8 +2678,8 @@
         <span class="rq">アセトンからメントールまで9化合物</span>
       </button>
       <button class="room-btn" data-room="basic">
-        <span class="rname"><span class="rnum">基</span>基礎編 ― 磁化の動き</span>
-        <span class="rq">倒れて回る磁化とFID</span>
+        <span class="rname"><span class="rnum">原</span>原理編 ― ピークになるまで</span>
+        <span class="rq">核からピークまで、7つの疑問</span>
       </button>
         </nav>
       </div>
@@ -2258,6 +2687,10 @@
 
     <!-- ======== room header : chapter title + takeaway, feature beside ======== -->
     <div class="room-head">
+      <div class="panel-strip" aria-hidden="true">
+        <span class="ps-method"></span>
+        <span class="ps-ppm"><span>10</span><i></i><span>0 ppm</span></span>
+      </div>
       <div class="room-head-main">
         <h2 class="room-title" id="roomTitle">第1章　なぜ移動する？</h2>
         <p class="room-takeaway"><span class="tk-lab">持ち帰る一文</span><span id="roomTakeaway"></span></p>
@@ -2349,7 +2782,7 @@
           <span class="spec-title" id="specTitle">¹H NMRスペクトル ― エタノール</span>
           <span class="spec-hint">ピークのまとまりをタップすると、分子の対応する水素が光ります</span>
         </div>
-        <p class="pos-only-note" id="posOnlyNote"><span class="pon-lab">位置だけ見る章です</span>各基は高さのそろった<b>単一ピーク（1本）</b>で示しています。実際の<b>割れ方（多重度）と面積（積分）は描いていません</b>。</p>
+        <p class="pos-only-note" id="posOnlyNote"><span class="pon-lab">主役は真ん中のCH₂だけ</span>スペクトルに出すのは橙の<b>CH₂ピーク1本だけ</b>です。他の水素のピークは出しません。実際の<b>割れ方（多重度）と面積（積分）は描かず</b>、横の位置だけを見ます。</p>
         <canvas id="specMain"></canvas>
         <canvas id="insetStrip" aria-label="芳香族領域の拡大図"></canvas>
         <div class="gchips" id="gchips" role="group" aria-label="水素の基を選ぶ"></div>
@@ -2362,9 +2795,9 @@
           <span class="ring-title"><button class="term" data-term="ringcurrent">環電流</button>が作る磁場 ― 向きで見る</span>
           <span class="spec-hint">ベンゼン環を横から見た断面です</span>
         </div>
-        <p class="ring-lead">環の外側では、環電流の作る誘起磁場が外部磁場 B₀ と<b>同じ向きに重なって</b>、水素が感じる磁場が強くなります。感じる磁場が強いほど共鳴周波数は高く、ppm は大きくなって、軸の左に出ます。</p>
+        <p class="ring-lead">図は、<b>B₀が環の面に垂直な向き</b>（環電流が最大になる向き）で描いています。環の外側では、環電流の作る誘起磁場が B₀ と<b>同じ向きに重なって</b>、水素が感じる磁場が強くなります。感じる磁場が強いほど共鳴周波数は高く、ppm は大きくなって、軸の左に出ます。</p>
         <figure class="ring-fig">
-            <svg viewBox="0 0 560 348" role="img" aria-label="環電流の誘起磁場の磁力線。環の外側では外部磁場と同じ向きに重なって強くなり、環の内側と上下では逆向きに弱くなる図">
+            <svg viewBox="0 0 560 348" role="img" aria-label="環電流の誘起磁場の磁力線。外部磁場B0がベンゼン環の面に垂直な向きで描かれており、この向きで環電流が最大になる。環の外側では誘起磁場が外部磁場と同じ向きに重なって強くなり、環の内側と上下では逆向きに弱くなる図">
               <defs>
                 <marker id="arrP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
                   <path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"></path>
@@ -2373,6 +2806,8 @@
                   <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"></path>
                 </marker>
               </defs>
+              <!-- ring plane, edge-on: B0 is perpendicular to it -->
+              <line x1="20" y1="174" x2="540" y2="174" stroke="#4338ca" stroke-width="1.6" stroke-dasharray="7 5" opacity="0.55"></line>
               <!-- zones -->
               <ellipse cx="280" cy="76" rx="112" ry="58" fill="#dbeafe" opacity="0.65"></ellipse>
               <ellipse cx="280" cy="272" rx="112" ry="58" fill="#dbeafe" opacity="0.65"></ellipse>
@@ -2385,6 +2820,11 @@
               </g>
               <text x="34" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#64748b">B₀</text>
               <text x="526" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#64748b">B₀</text>
+              <!-- right-angle marks: B0 perpendicular to the ring plane -->
+              <path d="M34,160 L48,160 L48,174" fill="none" stroke="#64748b" stroke-width="1.8"></path>
+              <path d="M526,160 L512,160 L512,174" fill="none" stroke="#64748b" stroke-width="1.8"></path>
+              <text x="280" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#475569">B₀は環の面に垂直（この向きで環電流が最大）</text>
+              <text x="64" y="194" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4338ca">環の面</text>
               <!-- induced field lines: down through the centre, up outside -->
               <g fill="none" stroke="#7c3aed" stroke-width="2.6" stroke-linecap="round">
                 <path d="M280,66 C296,118 296,230 280,282 C356,268 402,228 402,174 C402,120 356,80 280,66" opacity="0.95"></path>
@@ -2431,7 +2871,7 @@
                 <text x="280" y="300" text-anchor="middle" fill="#0369a1">環の下・内側も逆向きで弱い</text>
               </g>
             </svg>
-            <figcaption class="ring-cap">紫の線が環電流の作る<b>誘起磁場</b>です。環の中心を通る向きは B₀ と逆、外側を回る向きは B₀ と同じ。だから場所によって、感じる磁場が強くなったり弱くなったりします（●と×は π 電子の回転の向きで、手前向きと奥向き）。</figcaption>
+            <figcaption class="ring-cap">紫の線が環電流の作る<b>誘起磁場</b>です。環の中心を通る向きは B₀ と逆、外側を回る向きは B₀ と同じ。だから場所によって、感じる磁場が強くなったり弱くなったりします（●と×は π 電子の回る向きで、手前向きと奥向き）。実際は溶液中で分子が転がって向きが平均化されますが、水素と環の位置関係は分子の中で固定されているので、強める／弱めるの向きは平均しても残ります。</figcaption>
         </figure>
         <button class="why-btn annu-btn" id="annuBtn" aria-expanded="false" aria-controls="annuPanel">驚きの実例 ― ［18］アヌレンの3Dモデルを開く</button>
         <div class="annu-panel" id="annuPanel" hidden>
@@ -2520,23 +2960,26 @@
             <div class="c-why">誘起磁場が B₀ と逆向きで感じる磁場が弱い → 周波数が低い → 右。シクロファンの内側の水素などで見られ、極端な例では［18］アヌレンの内側の水素が約 −3 ppm、外側が約 9.3 ppm と 12 ppm 以上離れ、ポルフィリンの内側NHも約 −3 ppm 付近に出ます（代表値）。</div>
           </div>
           <div class="contrast cool">
-            <svg class="c-mini" width="72" height="92" viewBox="0 0 72 92" role="img" aria-label="アセチレンの軸方向では誘起磁場が外部磁場と逆向きになる図">
+            <svg class="c-mini" width="72" height="92" viewBox="0 0 72 92" role="img" aria-label="アセチレンのπ電子の筒の図。外部磁場B0が筒の軸と平行な向きで描かれており、軸方向では誘起磁場が外部磁場と逆向きになる">
               <line x1="10" y1="82" x2="10" y2="18" stroke="#94a3b8" stroke-width="2"></line>
               <path d="M5,24 L10,12 L15,24 z" fill="#94a3b8"></path>
               <text x="10" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">B₀</text>
-              <ellipse cx="42" cy="52" rx="20" ry="7" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="4 3"></ellipse>
-              <path d="M60,46 L64,54 L54,55 z" fill="#7c3aed"></path>
+              <rect x="28" y="40" width="28" height="34" fill="#7cc4ff" opacity="0.35"></rect>
+              <ellipse cx="42" cy="40" rx="14" ry="5" fill="#7cc4ff" opacity="0.5" stroke="#0284c7" stroke-width="1.8"></ellipse>
+              <ellipse cx="42" cy="74" rx="14" ry="5" fill="#7cc4ff" opacity="0.5" stroke="#0284c7" stroke-width="1.8"></ellipse>
+              <line x1="28" y1="40" x2="28" y2="74" stroke="#0284c7" stroke-width="1.8"></line>
+              <line x1="56" y1="40" x2="56" y2="74" stroke="#0284c7" stroke-width="1.8"></line>
               <line x1="42" y1="24" x2="42" y2="80" stroke="#334155" stroke-width="2.4"></line>
-              <line x1="37" y1="42" x2="37" y2="62" stroke="#334155" stroke-width="1.8"></line>
-              <line x1="47" y1="42" x2="47" y2="62" stroke="#334155" stroke-width="1.8"></line>
-              <circle cx="42" cy="16" r="10" fill="#fff" stroke="#0369a1" stroke-width="2.2"></circle>
-              <text x="42" y="21" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">H</text>
-              <line x1="58" y1="14" x2="58" y2="34" stroke="#7c3aed" stroke-width="2.4"></line>
-              <path d="M53,28 L58,40 L63,28 z" fill="#7c3aed"></path>
+              <line x1="37" y1="44" x2="37" y2="70" stroke="#334155" stroke-width="1.8"></line>
+              <line x1="47" y1="44" x2="47" y2="70" stroke="#334155" stroke-width="1.8"></line>
+              <circle cx="42" cy="16" r="10" fill="#ecfdf5" stroke="#059669" stroke-width="2.2"></circle>
+              <text x="42" y="21" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">H</text>
+              <line x1="62" y1="14" x2="62" y2="34" stroke="#059669" stroke-width="2.4"></line>
+              <path d="M57,28 L62,40 L67,28 z" fill="#059669"></path>
             </svg>
             <div class="c-where">アセチレンの末端の水素</div>
             <div class="c-ppm mono">約 2 ppm 付近</div>
-            <div class="c-why">三重結合の π 電子は結合の軸のまわりを回ります。軸の上にいる水素では誘起磁場が B₀ と逆向きになるため、感じる磁場が弱まって右へ寄ります（代表値。sp炭素の引っ張りだけならもっと左のはずです）。</div>
+            <div class="c-why">三重結合の π 電子は、結合の軸を取り巻く筒になっています。図は<b>B₀が筒の軸と平行な向き</b>（π電子が軸の周りを回る向き）で、ベンゼン環とは90°違います。軸の上にいる水素では誘起磁場（緑の矢印）が B₀ と逆向きになるため、感じる磁場が弱まって右へ寄ります。筒の側面では逆に、B₀ と同じ向きで強めるゾーンになります（代表値。sp炭素の引っ張りだけならもっと左のはずです）。</div>
           </div>
           </div>
         </div>
@@ -2666,14 +3109,179 @@
         </div>
       </section>
 
-      <!-- chapter 1 : ethanol derivatives CH3-CH2-X -->
+      <!-- chapter 1 : CH2 is the only protagonist, X on two shelves -->
       <section class="card block-card" id="derivCard" aria-label="官能基Xの差し替え">
         <div class="block-head">
-          <span class="block-title">骨格は CH₃–CH₂–X で固定 ― Xだけ替える</span>
+          <span class="block-title">主役は真ん中のCH₂だけ ― Xを替えて、ピークの左右を見る</span>
           <span class="block-formula mono" id="derivFormula">CH₃–CH₂–OH</span>
         </div>
-        <p class="note" style="margin:0">上の5つは<b>電子を引く強さ</b>の並びです。下のフェニル基は、引っ張りとは<b>別の理由（環電流）</b>で移動する例で、環の水素（紫）も出します。それ以外のX側の水素のピークは省略しています。</p>
-        <div class="deriv-row" role="group" aria-label="官能基Xを選ぶ" id="derivRow"></div>
+        <p class="note" style="margin:0">骨格は CH₃–<b>CH₂</b>–X で固定し、Xだけを替えます。理由は2つあります。<b>①電子を引っ張る</b>とCH₂の電子雲が薄くなって左へ。<b>②周りの磁場を変える</b>と、CH₂が感じる磁場が強まれば左、弱まれば右へ押し戻されます。同じCH₂が、理由違いで同じ向きにも逆向きにも動きます。</p>
+        <p class="deriv-legend" aria-label="第1章の色の意味">
+          <span class="lg"><span class="lg-dot" style="background:#ea580c"></span>橙＝主役のCH₂とそのピーク</span>
+          <span class="lg"><span class="lg-grad"></span>青の濃さ＝電子雲の密度（濃い＝厚い）</span>
+          <span class="lg"><span class="lg-dot" style="background:#7c3aed"></span>紫＝誘起磁場が強める</span>
+          <span class="lg"><span class="lg-dot" style="background:#059669"></span>緑＝誘起磁場が弱める</span>
+          <span class="lg"><span class="lg-sel">✓</span>黒枠＋✓＝選択中のX</span>
+        </p>
+        <div class="deriv-shelf">
+          <p class="deriv-shelf-head"><span class="deriv-shelf-lab elec">棚① 電子を引っ張る</span><span class="deriv-shelf-note">引くほど電子雲が薄く淡い青になり、CH₂ピークは左（低磁場）へ</span></p>
+          <div class="deriv-row deriv-row-elec" role="group" aria-label="電子を引っ張る官能基Xを選ぶ" id="derivRowElec"></div>
+        </div>
+        <div class="deriv-shelf">
+          <p class="deriv-shelf-head"><span class="deriv-shelf-lab mag"><i class="lab-dot" style="background:#a78bfa"></i><i class="lab-dot" style="background:#34d399"></i>棚② 磁場を変える</span><span class="deriv-shelf-note">π電子の作る誘起磁場（紫＝強める／緑＝弱める）で、CH₂が感じる磁場が変わる</span></p>
+          <div class="deriv-row deriv-row-mag" role="group" aria-label="磁場を変える官能基Xを選ぶ" id="derivRowMag"></div>
+        </div>
+        <div class="deriv-field" id="derivField" hidden>
+          <p class="deriv-field-title" id="derivFieldTitle"></p>
+          <svg id="derivFigPH" viewBox="0 0 560 202" role="img" aria-label="フェニル基の環電流の模式図。環を横から見た断面で、外部磁場B0が環の面に垂直な向きで描かれている。環の平面内・外側にあるCH₂では誘起磁場がB0と同じ向きに重なり、感じる磁場が強くなってピークは左へ寄る" style="display:none">
+            <defs>
+              <marker id="dArrP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"></path></marker>
+              <marker id="dArrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"></path></marker>
+            </defs>
+            <ellipse cx="128" cy="104" rx="64" ry="48" fill="#ede9fe" opacity="0.8"></ellipse>
+            <!-- ring plane, edge-on: B0 is perpendicular to it -->
+            <line x1="20" y1="104" x2="540" y2="104" stroke="#4338ca" stroke-width="1.6" stroke-dasharray="7 5" opacity="0.5"></line>
+            <g stroke="#94a3b8" stroke-width="2.2">
+              <line x1="34" y1="168" x2="34" y2="44" marker-end="url(#dArrG)"></line>
+              <line x1="526" y1="168" x2="526" y2="44" marker-end="url(#dArrG)"></line>
+            </g>
+            <text x="34" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#64748b">B₀</text>
+            <text x="526" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#64748b">B₀</text>
+            <path d="M34,90 L47,90 L47,104" fill="none" stroke="#64748b" stroke-width="1.7"></path>
+            <path d="M526,90 L513,90 L513,104" fill="none" stroke="#64748b" stroke-width="1.7"></path>
+            <g fill="none" stroke="#7c3aed" stroke-width="2.4" opacity="0.65">
+              <path d="M372,30 C438,46 496,70 496,104 C496,138 438,162 372,178 C306,162 248,138 248,104 C248,70 306,46 372,30"></path>
+              <path d="M372,52 C420,64 462,82 462,104 C462,126 420,144 372,156 C324,144 282,126 282,104 C282,82 324,64 372,52" opacity="0.6"></path>
+            </g>
+            <g stroke="#7c3aed" stroke-width="2.6" fill="none">
+              <line x1="496" y1="120" x2="496" y2="94" marker-end="url(#dArrP)"></line>
+              <line x1="248" y1="120" x2="248" y2="94" marker-end="url(#dArrP)"></line>
+              <line x1="372" y1="58" x2="372" y2="82" marker-end="url(#dArrP)"></line>
+            </g>
+            <ellipse cx="372" cy="68" rx="102" ry="15" fill="#7cc4ff" opacity="0.4"></ellipse>
+            <ellipse cx="372" cy="140" rx="102" ry="15" fill="#7cc4ff" opacity="0.4"></ellipse>
+            <ellipse cx="372" cy="104" rx="118" ry="20" fill="#ede9fe" stroke="#4338ca" stroke-width="3"></ellipse>
+            <text x="372" y="109" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4338ca">フェニル基（環を横から）</text>
+            <circle cx="268" cy="104" r="7.5" fill="#fff" stroke="#4338ca" stroke-width="1.8"></circle>
+            <circle cx="268" cy="104" r="2.4" fill="#4338ca"></circle>
+            <circle cx="476" cy="104" r="7.5" fill="#fff" stroke="#4338ca" stroke-width="1.8"></circle>
+            <path d="M472,100 L480,108 M480,100 L472,108" stroke="#4338ca" stroke-width="1.8" stroke-linecap="round"></path>
+            <text x="372" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">π電子雲</text>
+            <line x1="154" y1="104" x2="252" y2="104" stroke="#64748b" stroke-width="3"></line>
+            <circle cx="128" cy="104" r="25" fill="#fff7ed" stroke="#ea580c" stroke-width="3"></circle>
+            <text x="128" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#c2410c">CH₂</text>
+            <line x1="128" y1="74" x2="128" y2="40" stroke="#7c3aed" stroke-width="3.2" marker-end="url(#dArrP)"></line>
+            <text x="144" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6d28d9">誘起磁場（B₀と同じ向き）</text>
+            <text x="128" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">感じる磁場：強い → 左へ</text>
+            <text x="280" y="196" text-anchor="middle" font-size="11.5" fill="#64748b">B₀は環の面に垂直／中心は逆向き、外側は同じ向き（●×はπ電子の回る向き）</text>
+          </svg>
+          <svg id="derivFigCO" viewBox="0 0 560 202" role="img" aria-label="カルボニル基の磁気異方性の模式図。カルボニルの平面を横から見た断面で、外部磁場B0がその平面に垂直な向きで描かれている。平面内にあるCH₂では誘起磁場がB0と同じ向きに重なって感じる磁場が強くなり、平面の上下では逆向きで弱くなる" style="display:none">
+            <defs>
+              <marker id="dArrP2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"></path></marker>
+              <marker id="dArrG2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"></path></marker>
+            </defs>
+            <ellipse cx="205" cy="104" rx="155" ry="36" fill="#ede9fe" opacity="0.8"></ellipse>
+            <!-- carbonyl plane, edge-on: B0 is perpendicular to it -->
+            <line x1="20" y1="104" x2="540" y2="104" stroke="#4338ca" stroke-width="1.6" stroke-dasharray="7 5" opacity="0.45"></line>
+            <g stroke="#94a3b8" stroke-width="2.2">
+              <line x1="34" y1="168" x2="34" y2="44" marker-end="url(#dArrG2)"></line>
+              <line x1="526" y1="168" x2="526" y2="44" marker-end="url(#dArrG2)"></line>
+            </g>
+            <text x="34" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#64748b">B₀</text>
+            <text x="526" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#64748b">B₀</text>
+            <path d="M34,90 L47,90 L47,104" fill="none" stroke="#64748b" stroke-width="1.7"></path>
+            <path d="M526,90 L513,90 L513,104" fill="none" stroke="#64748b" stroke-width="1.7"></path>
+            <g fill="none" stroke="#7c3aed" stroke-width="2.4" opacity="0.6">
+              <path d="M368,34 C436,52 478,76 478,104 C478,132 436,156 368,174 C300,156 258,132 258,104 C258,76 300,52 368,34"></path>
+            </g>
+            <g stroke="#7c3aed" stroke-width="2.6" fill="none">
+              <line x1="478" y1="120" x2="478" y2="94" marker-end="url(#dArrP2)"></line>
+              <line x1="258" y1="120" x2="258" y2="94" marker-end="url(#dArrP2)"></line>
+            </g>
+            <ellipse cx="368" cy="64" rx="80" ry="17" fill="#7cc4ff" opacity="0.45"></ellipse>
+            <ellipse cx="368" cy="144" rx="80" ry="17" fill="#7cc4ff" opacity="0.45"></ellipse>
+            <text x="368" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369a1">π電子雲（平面の上下）</text>
+            <line x1="136" y1="104" x2="284" y2="104" stroke="#64748b" stroke-width="3"></line>
+            <line x1="318" y1="97" x2="408" y2="97" stroke="#334155" stroke-width="3"></line>
+            <line x1="318" y1="111" x2="408" y2="111" stroke="#334155" stroke-width="3"></line>
+            <circle cx="300" cy="104" r="19" fill="#3b4756"></circle>
+            <text x="300" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">C</text>
+            <circle cx="430" cy="104" r="21" fill="#e23b3b"></circle>
+            <text x="430" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">O</text>
+            <line x1="300" y1="123" x2="300" y2="146" stroke="#94a3b8" stroke-width="2.4" stroke-dasharray="4 3"></line>
+            <text x="300" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="#94a3b8">CH₃（平面の中・奥）</text>
+            <circle cx="110" cy="104" r="25" fill="#fff7ed" stroke="#ea580c" stroke-width="3"></circle>
+            <text x="110" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#c2410c">CH₂</text>
+            <line x1="110" y1="74" x2="110" y2="40" stroke="#7c3aed" stroke-width="3.2" marker-end="url(#dArrP2)"></line>
+            <text x="142" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6d28d9">誘起磁場（B₀と同じ向き）</text>
+            <text x="110" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">感じる磁場：強い → 左へ</text>
+            <text x="280" y="190" text-anchor="middle" font-size="11.5" fill="#64748b">B₀はカルボニルの平面に垂直／平面内は強めるゾーン、上下は弱めるゾーン</text>
+          </svg>
+          <svg id="derivFigCCH" viewBox="0 0 560 226" role="img" aria-label="アセチレン基の磁気異方性の模式図。外部磁場B0が三重結合の軸と平行な向きで描かれており、π電子は軸を取り巻く筒になって軸の周りを回る。軸の延長線上にあるCH₂と末端の水素では誘起磁場がB0と逆向きに重なって感じる磁場が弱くなり、ピークは右へ押し戻される。筒の側面では逆に誘起磁場がB0と同じ向きで強めるゾーンになる" style="display:none">
+            <defs>
+              <marker id="dArrE" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"></path></marker>
+              <marker id="dArrP3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"></path></marker>
+              <marker id="dArrG3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"></path></marker>
+            </defs>
+            <!-- shielding zone along the axis, deshielding zones at the side -->
+            <ellipse cx="278" cy="108" rx="212" ry="31" fill="#d1fae5" opacity="0.65"></ellipse>
+            <ellipse cx="350" cy="52" rx="98" ry="21" fill="#ede9fe" opacity="0.9"></ellipse>
+            <ellipse cx="350" cy="164" rx="98" ry="21" fill="#ede9fe" opacity="0.65"></ellipse>
+            <!-- B0 parallel to the triple-bond axis (90 degrees from the ring case) -->
+            <text x="64" y="15" font-size="12.5" font-weight="700" fill="#475569">B₀は筒の軸と平行</text>
+            <g stroke="#94a3b8" stroke-width="2.2">
+              <line x1="64" y1="26" x2="484" y2="26" marker-end="url(#dArrG3)"></line>
+              <line x1="250" y1="210" x2="484" y2="210" marker-end="url(#dArrG3)"></line>
+            </g>
+            <text x="496" y="31" font-size="14" font-weight="700" fill="#64748b">B₀</text>
+            <text x="496" y="215" font-size="14" font-weight="700" fill="#64748b">B₀</text>
+            <!-- induced field lines: leftward along the axis, rightward at the side -->
+            <g fill="none" stroke="#059669" stroke-width="2.2" opacity="0.45">
+              <path d="M350,108 C300,96 200,92 128,100 C84,105 76,72 128,58 C210,36 330,40 404,66 C440,79 424,104 350,108"></path>
+              <path d="M350,108 C300,120 200,124 128,116 C84,111 76,144 128,158 C210,180 330,176 404,150 C440,137 424,112 350,108"></path>
+            </g>
+            <!-- side of the cylinder: induced field along B0 (deshielding) -->
+            <line x1="324" y1="52" x2="372" y2="52" stroke="#7c3aed" stroke-width="3" marker-end="url(#dArrP3)"></line>
+            <line x1="324" y1="164" x2="372" y2="164" stroke="#7c3aed" stroke-width="3" marker-end="url(#dArrP3)"></line>
+            <text x="350" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#6d28d9">筒の側面（上下とも）：強める（B₀と同じ向き）</text>
+            <!-- axis extension -->
+            <line x1="64" y1="108" x2="500" y2="108" stroke="#059669" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.7"></line>
+            <line x1="136" y1="108" x2="286" y2="108" stroke="#64748b" stroke-width="3"></line>
+            <!-- pi-electron cylinder around the triple-bond axis -->
+            <rect x="286" y="74" width="128" height="68" fill="#7cc4ff" opacity="0.32"></rect>
+            <ellipse cx="286" cy="108" rx="14" ry="34" fill="#7cc4ff" opacity="0.45" stroke="#0284c7" stroke-width="2"></ellipse>
+            <ellipse cx="414" cy="108" rx="14" ry="34" fill="#7cc4ff" opacity="0.45" stroke="#0284c7" stroke-width="2"></ellipse>
+            <line x1="286" y1="74" x2="414" y2="74" stroke="#0284c7" stroke-width="2"></line>
+            <line x1="286" y1="142" x2="414" y2="142" stroke="#0284c7" stroke-width="2"></line>
+            <g stroke="#334155" stroke-width="3">
+              <line x1="316" y1="100" x2="378" y2="100"></line>
+              <line x1="316" y1="108" x2="378" y2="108"></line>
+              <line x1="316" y1="116" x2="378" y2="116"></line>
+            </g>
+            <circle cx="300" cy="108" r="17" fill="#3b4756"></circle>
+            <text x="300" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">C</text>
+            <circle cx="394" cy="108" r="17" fill="#3b4756"></circle>
+            <text x="394" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">C</text>
+            <!-- pi electrons circulate around the axis: out of page at the top, into page at the bottom -->
+            <circle cx="350" cy="74" r="7.5" fill="#fff" stroke="#0369a1" stroke-width="1.8"></circle>
+            <circle cx="350" cy="74" r="2.4" fill="#0369a1"></circle>
+            <circle cx="350" cy="142" r="7.5" fill="#fff" stroke="#0369a1" stroke-width="1.8"></circle>
+            <path d="M346,138 L354,146 M354,138 L346,146" stroke="#0369a1" stroke-width="1.8" stroke-linecap="round"></path>
+            <line x1="411" y1="108" x2="436" y2="108" stroke="#64748b" stroke-width="2.6"></line>
+            <circle cx="452" cy="108" r="16" fill="#ecfdf5" stroke="#059669" stroke-width="2.6"></circle>
+            <text x="452" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">H</text>
+            <text x="452" y="144" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">末端Hも軸上</text>
+            <text x="452" y="160" text-anchor="middle" font-size="11.5" fill="#047857">約2 ppm付近</text>
+            <text x="350" y="190" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0369a1">π電子の筒（軸を取り巻く。●×は軸の周りを回る向き）</text>
+            <circle cx="110" cy="108" r="25" fill="#fff7ed" stroke="#ea580c" stroke-width="3"></circle>
+            <text x="110" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#c2410c">CH₂</text>
+            <!-- induced field at CH2: against B0, i.e. pointing left -->
+            <line x1="142" y1="152" x2="96" y2="152" stroke="#059669" stroke-width="3.2" marker-end="url(#dArrE)"></line>
+            <text x="110" y="174" text-anchor="middle" font-size="12.5" font-weight="700" fill="#047857">誘起磁場（B₀と逆向き）</text>
+            <text x="110" y="194" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">感じる磁場：弱い → 右へ押し戻す</text>
+          </svg>
+          <p class="deriv-field-cap">紫／緑の矢印は、CH₂の場所で誘起磁場がB₀に重なる向きです。紫（同じ向き）なら感じる磁場が強くなって左へ、緑（逆向き）なら弱くなって右へ押し戻されます。図は電流の効果がいちばん大きくなる向きで描いています。フェニル・カルボニルは<b>B₀が平面に垂直</b>、三重結合は<b>B₀が筒の軸と平行</b>で、90°違います。実際は溶液中で分子が転がって向きが平均化されますが、CH₂とπ電子の位置関係は分子の中で固定されているので、強める／弱めるの向きは平均しても残ります。磁力線とゾーンは模式図で、内訳の数値も目安です。</p>
+        </div>
         <p class="note" id="derivName" style="margin-bottom:0"></p>
         <button class="why-btn deriv-ring-link" id="derivRingLink" hidden>環電流の仕組みは第4章「なぜ芳香族は7 ppm？」へ</button>
       </section>
@@ -2713,7 +3321,7 @@
                 </svg>
               </div>
               <canvas id="cmp135"></canvas>
-              <p class="cmp-trait">同じXが1,3,5位。残る水素3個は<b>全部同じ環境</b>で、互いは隣でなく<b>1つ飛ばし（meta）の関係だけ</b>。同じ環境同士では割れないので3Hが<b>1本</b>です。Xが互いに違うと、同じ環境でなくなり、1つ飛ばしの相手の割れ幅 J ≈ 2 Hzで細かく割れて見えます。</p>
+              <p class="cmp-trait">同じXが1,3,5位。残る水素3個は<b>全部同じ環境</b>で、互いは隣でなく<b>1つ飛ばし（meta）の関係だけ</b>。同じ環境同士では割れないので3Hが<b>1本</b>です。<b>注記：</b>置換基が全部違うと、3つの水素はそれぞれ違う環境になります。各水素は1つ飛ばし（meta）の相手2個から、割れ幅 J ≈ 2 Hz の影響を2つ受けて、細かく4本に割れる形（dd寄り）になりえます。2つの J が近ければ、真ん中の2本が重なって三重線っぽく見えることもあります。</p>
             </div>
             <div class="cmp-cell">
               <span class="cmp-step">③ 2種類に分かれる</span>
@@ -3149,7 +3757,7 @@
               <div class="contrib-bar"><i class="seg-base" id="segBase"></i><i class="seg-elec" id="segElec"></i><i class="seg-curr" id="segCurr"></i></div>
               <div class="crow"><span class="cdot2 base"></span>基準<b class="mono" id="cbBase">―</b></div>
               <div class="crow"><span class="cdot2 elec"></span>① 電子密度の効果（遮蔽）<span class="cdelta e" id="cdElec" hidden></span><b class="mono" id="cbElec">―</b></div>
-              <div class="crow"><span class="cdot2 curr"></span>② 電流効果（<button class="term" data-term="anisotropy">磁気異方性</button>）<span class="cdelta c" id="cdCurr" hidden></span><b class="mono" id="cbCurr">―</b></div>
+              <div class="crow"><span class="cdot2 curr" id="cdotCurr"></span>② 電流効果（<button class="term" data-term="anisotropy">磁気異方性</button>）<span class="cdelta c" id="cdCurr" hidden></span><b class="mono" id="cbCurr">―</b></div>
               <div class="crow total"><span>合計</span><b class="mono" id="cbTotal">―</b></div>
               <p class="note mono" id="moveLine" hidden></p>
               <p class="note">化学シフトは<button class="term" data-term="tms">基準（TMS）</button>の水素からのずれ ― このピークは基準から <b class="mono" id="refDist">+3.65 ppm</b> 離れています。</p>
@@ -3257,113 +3865,85 @@
       </div>
     </main>
 
-    <!-- ======== BASIC MODE : magnetization lab ======== -->
+    <!-- ======== PRINCIPLE MODE : from nucleus to peak, 7 questions ======== -->
     <div id="basicMode" hidden>
-      <div class="layout">
-        <section class="stage-wrap" id="stageWrap" aria-label="磁化ベクトルの3D表示">
-          <div class="overlay legend">
-            <div class="row"><span class="dot" style="background:#6b7280"></span>B₀ 静磁場（z軸）</div>
-            <div class="row"><span class="dot" style="background:#1d4ed8"></span>M 磁化（全体）</div>
-            <div class="row"><span class="dot" style="background:#8fc1f5"></span>核スピン（12個）</div>
-            <div class="row"><span class="dot" style="background:#f97316"></span>横磁化の軌跡</div>
-          </div>
-          <div class="overlay frame-chip" id="frameChip">実験室系</div>
-          <div class="overlay status-pill" id="statusPill">熱平衡：MはB₀と平行で静止しています。何も起きていません。</div>
-          <div class="overlay slow-note">※ 実際の歳差はMHzオーダーで目に見えません。ここでは動きが見える速さに落としたスロー表示です（数値も表示スケール）。</div>
-        </section>
-
-        <aside>
-          <p class="lead">スペクトルの1本のピークの裏側では、磁化ベクトルが「倒れる → 回る → 戻る → 信号になる」という動きをしています。ここではそれを手で触って確かめられます。</p>
-
-          <section class="card" aria-label="モニター">
-            <h2>モニター ― 見る</h2>
-            <div class="readouts">
-              <div class="ro">
-                <span class="name">Mz</span>
-                <div class="bar"><i class="mz" id="barMz"></i></div>
-                <span class="val mono" id="valMz">1.00</span>
-              </div>
-              <div class="ro">
-                <span class="name">Mxy</span>
-                <div class="bar"><i class="mxy" id="barMxy"></i></div>
-                <span class="val mono" id="valMxy">0.00</span>
-              </div>
-            </div>
-
-            <div class="graph-label"><button class="term" data-term="fid">FID</button><span class="hint">パルス後の生信号（横磁化の回転）</span></div>
-            <canvas class="graph" id="fidCanvas"></canvas>
-
-            <div style="margin-top:11px">
-              <button class="btn primary" id="btnSpectrum" style="width:100%">スペクトルに変換（フーリエ変換）</button>
-            </div>
-            <canvas class="graph tall" id="specCanvas" style="margin-top:11px"></canvas>
-            <div class="spec-nums" id="specNums" style="display:none">
-              <span><span class="k">ピーク位置</span><b class="mono" id="specPeak">―</b></span>
-              <span><span class="k">線幅（半値幅）</span><b class="mono" id="specWidth">―</b></span>
-            </div>
-            <p class="spec-msg" id="specMsg">パルスを当ててFIDが溜まったら、変換してみてください。</p>
+      <div class="pr-wrap">
+        <p class="pr-lead">貫く問い：<b>水素原子核の情報が、どうやってNMRスペクトルのピークになるのか？</b><br>疑問を1つずつ、触って確かめながら進みます。1画面で扱う現象は1つだけです。</p>
+        <nav class="pr-steps" id="prSteps" aria-label="原理編の段階"></nav>
+        <section class="card pr-qcard" aria-label="この段階の疑問">
+          <p class="pr-qnum" id="prQnum"></p>
+          <h2 class="pr-qtitle" id="prQtitle"></h2>
+          <p class="pr-qbody" id="prQbody"></p>
+          <p class="pr-try" id="prTry"></p>
+            </section>
+        <div class="layout">
+          <section class="stage-wrap" id="stageWrap" aria-label="核スピンと磁化の3D表示">
+            <div class="overlay legend" id="prLegend"></div>
+            <div class="overlay frame-chip" id="frameChip">実験室系（装置から見た視点）</div>
+            <div class="overlay status-pill" id="statusPill"></div>
+            <div class="overlay slow-note">※ 実際の歳差はMHzオーダーで目に見えません。ここでは動きが見える速さに落としたスロー表示です（数値も表示スケール）。矢印は古典ベクトルによる模式です。</div>
           </section>
 
-          <section class="card" aria-label="操作">
-            <h2>操作 ― いじる</h2>
+          <aside>
 
-            <div class="sect">
-              <p class="sect-title">RFパルス</p>
-              <div class="btn-row">
-                <button class="btn primary" id="btn90">90°パルス</button>
-                <button class="btn primary" id="btn180">180°パルス</button>
-              </div>
-              <div class="slider-row" style="margin-top:10px">
-                <div class="slider-head">
-                  <span class="lab"><button class="term" data-term="flip">フリップ角</button></span>
-                  <span class="val mono" id="flipVal">90°</span>
+            <section class="card" aria-label="操作">
+              <h2>操作 ― いじる</h2>
+              <div id="prControls"></div>
+              <div class="pr-transport">
+                <button class="btn" id="prPause" type="button">一時停止</button>
+                <div class="pr-speed">
+                  <div class="slider-head"><span class="lab">時間の進み方</span><span class="val mono" id="prSpeedVal">×1.0</span></div>
+                  <input type="range" id="prSpeed" min="0.2" max="2" step="0.1" value="1" aria-label="時間の進み方" />
                 </div>
-                <input type="range" id="flipSlider" min="0" max="180" step="1" value="90" />
+                <button class="btn" id="prReset" type="button">この段階を最初から</button>
+                <div class="pr-speed" style="flex-basis:100%">
+                  <div class="slider-head"><span class="lab">時間スライダー（記録を前後に動かす）</span><span class="val mono" id="prTimeVal">0.0 s</span></div>
+                  <input type="range" id="prTime" min="0" max="0" step="1" value="0" aria-label="時間スライダー" />
+                </div>
               </div>
-              <div class="flip-apply">
-                <button class="btn" id="btnFlip">その角度でパルス</button>
-              </div>
-            </div>
+            </section>
 
-            <div class="sect">
-              <p class="sect-title">視点</p>
-              <div class="segmented" role="group" aria-label="座標系の切替">
-                <button id="segLab" class="on">実験室系</button>
-                <button id="segRot">回転座標系</button>
+            <section class="card" aria-label="モニター">
+              <h2>モニター ― 見る</h2>
+              <div class="readouts" id="prReadouts">
+                <div class="ro" id="roMz"><span class="name">Mz</span><div class="bar"><i class="mz" id="barMz"></i></div><span class="val mono" id="valMz">0.00</span></div>
+                <div class="ro" id="roMxy"><span class="name">Mxy</span><div class="bar"><i class="mxy" id="barMxy"></i></div><span class="val mono" id="valMxy">0.00</span></div>
+                <div class="ro" id="roMmag"><span class="name">|M|</span><div class="bar"><i class="mmag" id="barMmag"></i></div><span class="val mono" id="valMmag">0.00</span></div>
               </div>
-              <p class="mini-note"><button class="term" data-term="precession">歳差運動</button>と同じ速さで回る視点が<button class="term" data-term="rotframe">回転座標系</button>です。切り替えると回転がすっと止まります。</p>
-              <div style="margin-top:10px">
-                <button class="btn" id="btnReset" style="width:100%">リセット（熱平衡に戻す）</button>
+              <div id="prPop" hidden>
+                <div class="pop-row"><span class="pop-lab">上向き（低エネルギー）</span><div class="bar"><i class="pop-up" id="popUpBar"></i></div><span class="val mono" id="popUpVal"></span></div>
+                <div class="pop-row"><span class="pop-lab">下向き（高エネルギー）</span><div class="bar"><i class="pop-down" id="popDownBar"></i></div><span class="val mono" id="popDownVal"></span></div>
               </div>
-            </div>
+              <div id="prCoilBox" hidden>
+                <div class="graph-label"><span id="prCoilLab">受信コイルの出力信号</span><span class="hint" id="prCoilHint">コイルを通る磁束の時間変化だけが見えます</span></div>
+                <canvas class="graph" id="fidCanvas"></canvas>
+              </div>
+              <div id="prCompBox" hidden>
+                <div class="graph-label"><span>成分の時間変化</span><span class="hint">青＝Mz（縦）／橙＝Mxy（横）</span></div>
+                <canvas class="graph" id="compCanvas"></canvas>
+              </div>
+              <div id="prSpecBox" hidden>
+                <div style="margin-top:11px">
+                  <button class="btn primary" id="btnSpectrum" type="button" style="width:100%">フーリエ変換してスペクトルにする</button>
+                </div>
+                <canvas class="graph tall" id="specCanvas" style="margin-top:11px"></canvas>
+                <p class="spec-msg" id="specMsg">パルスを当てると、コイル信号（FID）が溜まって変換できます。</p>
+              </div>
+              <p class="spec-msg" id="prReadout"></p>
+            </section>
 
-            <div class="sect">
-              <p class="sect-title">条件</p>
-              <div class="slider-row">
-                <div class="slider-head">
-                  <span class="lab"><button class="term" data-term="t1">T1（縦緩和）</button></span>
-                  <span class="val mono" id="t1Val">3.0 s</span>
-                </div>
-                <input type="range" id="t1Slider" min="0.5" max="6" step="0.1" value="3" />
-              </div>
-              <div class="slider-row">
-                <div class="slider-head">
-                  <span class="lab"><button class="term" data-term="t2">T2（横緩和）</button></span>
-                  <span class="val mono" id="t2Val">1.5 s</span>
-                </div>
-                <input type="range" id="t2Slider" min="0.2" max="4" step="0.1" value="1.5" />
-              </div>
-              <div class="slider-row">
-                <div class="slider-head">
-                  <span class="lab"><button class="term" data-term="b0">B₀の強さ</button></span>
-                  <span class="val mono" id="b0Val">×1.00</span>
-                </div>
-                <input type="range" id="b0Slider" min="0.4" max="2" step="0.05" value="1" />
-                <p class="mini-note" style="margin-top:2px"><button class="term" data-term="larmor">ラーモア周波数</button>（表示）：<span class="mono" id="larmorVal">1.00 Hz</span> ― B₀を強くすると回転も信号も速くなります。</p>
-              </div>
+            <section class="card pr-insight" aria-label="気づき">
+              <h2>気づき</h2>
+              <p id="prInsight"></p>
+              <p class="pr-note" id="prNote"></p>
+            </section>
+
+            <div class="pr-nav">
+              <button class="btn" id="prPrev" type="button">← 前の疑問</button>
+              <button class="btn primary" id="prNext" type="button">次の疑問 →</button>
             </div>
-          </section>
-        </aside>
+          </aside>
+        </div>
       </div>
     </div>
 
@@ -3406,10 +3986,10 @@
       <button class="room-btn" data-room="app"><span class="rname">応用編</span></button>
       <button class="room-btn" data-room="adv"><span class="rname">アドバンス編</span></button>
       <button class="room-btn" data-room="ex"><span class="rname">演習編</span></button>
-      <button class="room-btn" data-room="basic"><span class="rname">基礎編</span></button>
+      <button class="room-btn" data-room="basic"><span class="rname">原理編</span></button>
     </nav>
 
-    <footer>© 2026 <a href="https://yokobo-ai-lab.vercel.app" target="_blank" rel="noopener">よこぼのAIラボ</a></footer>
+    <footer><span class="foot-spec">¹H NMR · 400 MHz</span><span>© 2026 <a href="https://yokobo-ai-lab.vercel.app" target="_blank" rel="noopener">よこぼのAIラボ</a></span></footer>
 
     <div id="popover" role="dialog"><div class="pt" id="popTitle"></div><div class="pb" id="popBody"></div></div>
 
@@ -3475,7 +4055,7 @@ var MOLECULES = {
   toluene: {
     name: "トルエン", formula: "C₆H₅–CH₃", ppmMax: 9,
     order: ["t_o", "t_m", "t_p", "t_ch3"], chipOrder: ["t_ch3", "t_o", "t_m", "t_p"], def: "t_o",
-    cloudNote: "ベンゼン環の上下の水色の雲がπ電子雲、青い玉が環に沿って回るのが環電流です。紫の矢印は誘起磁場で、環の外側では B₀ を強め、環の内側・上下では打ち消します。環の水素は o位（紫）・m位（桃）・p位（橙）に色分けしています。",
+    cloudNote: "モデルはB₀が環の面に垂直な向き（環電流が最大になる向き）で描いています。ベンゼン環の上下の水色の雲がπ電子雲、青い玉が環に沿って回るのが環電流です。紫の矢印は誘起磁場で、環の外側では B₀ を強め、環の内側・上下では打ち消します。環の水素は o位（紫）・m位（桃）・p位（橙）に色分けしています。",
     foot: "芳香環の水素は o位・m位・p位の3種類（積分比 2 : 2 : 1）で、互いにカップリングして 7.1〜7.3 ppm 付近にマルチプレットとして現れます。並びは低磁場側から m位（約 7.25 ppm）・o位（約 7.18 ppm）・p位（約 7.11 ppm）の順です（代表値で、溶媒で少し動きます。理由は第5章の置換基の対比で）。全体図では潰れて見えるため、紫の枠の範囲を拡大図に常時表示しています（拡大図は Hz 換算どおりの間隔で、破線が屋根の傾きです）。ピーク下の数字は<button class=\"term\" data-term=\"integral\">積分値</button>（CH₃ : o : m : p ＝ 3 : 2 : 2 : 1）です。",
     legend: "<div class=\"row\"><span class=\"dot\" style=\"background:#3b4756\"></span>炭素 C</div>" +
             "<div class=\"row\"><span class=\"dot\" style=\"background:#e8edf3;border:1px solid #b6c2d2\"></span>水素 H</div>" +
@@ -3553,13 +4133,14 @@ var MOLECULES = {
     groups: {}
   },
   deriv: {
-    name: "エタノール誘導体", formula: "CH₃–CH₂–OH", ppmMax: 5,
-    order: ["ch2", "ch3"], chipOrder: ["ch2", "ch3"], def: "ch2",
-    cloudNote: "橙のCH₂の水素のまわりの雲が電子雲です。Xに引っ張られて薄く・橙色になるほど、遮蔽が弱まります。",
-    foot: "ピーク位置は代表値です（溶媒や濃度で少し動きます）。右端の灰色のピークが基準（TMS・0 ppm）です。",
-    legend: "<div class=\"row\"><span class=\"dot\" style=\"background:#3b4756\"></span>炭素 C</div>" +
-            "<div class=\"row\"><span class=\"dot\" style=\"background:#e8edf3;border:1px solid #b6c2d2\"></span>水素 H</div>" +
-            "<div class=\"row\"><span class=\"dot\" style=\"background:#7cc4ff\"></span>電子雲（CH₂の水素）</div>",
+    name: "CH₂主役の骨格", formula: "CH₃–CH₂–OH", ppmMax: 5,
+    order: ["ch2"], chipOrder: ["ch2"], def: "ch2",
+    cloudNote: "光っているのは真ん中のCH₂だけです。雲はCH₂の水素の電子雲で、薄く淡い青なほど電子が引かれています（棚①）。棚②では雲の厚さとピーク位置がずれるのが見どころです。",
+    foot: "橙のCH₂ピークだけを単一ピークで示しています（他の水素のピーク・割れ方・面積は省略）。位置は文献の代表値で、溶媒や濃度で少し動きます。右端の灰色のピークが基準（TMS・0 ppm）です。",
+    legend: "<div class=\"row\"><span class=\"dot\" style=\"background:#ea580c\"></span>主役のCH₂（光る）</div>" +
+            "<div class=\"row\"><span class=\"dot\" style=\"background:#3b4756\"></span>炭素 C</div>" +
+            "<div class=\"row\"><span class=\"dot\" style=\"background:#e8edf3;border:1px solid #b6c2d2\"></span>他の水素 H（ピークは省略）</div>" +
+            "<div class=\"row\"><span class=\"dot\" style=\"background:#2563eb\"></span>電子雲（青の濃さ＝密度）</div>",
     groups: {}
   }
 };
@@ -3576,6 +4157,7 @@ var whyOpen = false; // explanation + contribution breakdown stay hidden until a
 /* ---------- live environment state (per group) ---------- */
 var env = {};
 var advState = { conc: 40, dmso: false }; // advanced chapter: concentration / solvent
+var derivElecDisp = null; // chapter 1 cloud morph (declared in deriv section too)
 function envOf(g) {
   var key = curMol + ":" + g.id;
   if (!env[key]) env[key] = { shift: g.shift, count: g.neighborCount };
@@ -3605,8 +4187,13 @@ function levelLabel(v, kind) {
   return "弱い";
 }
 function cloudAt(g) {
-  if (curMol === "deriv" && g.id === "ph") return g.cloud;
-  if (curMol === "deriv") return labCloudFor(liveShift(g), g.id === "ch2" ? 0.16 : 0.05);
+  if (curMol === "deriv") {
+    /* the cloud shows electron density (base + elec) only: on the
+       magnetic shelf the peak can sit far from where the cloud
+       thickness alone would put it, and that gap is the lesson */
+    var es = (derivElecDisp !== null) ? derivElecDisp : g.elecShift;
+    return labCloudFor(es, 0.16);
+  }
   if (g.cloudStatic) return g.cloud;
   var p = pullP(g), pa = pullPA(g), c = g.cloud;
   return {
@@ -3885,7 +4472,6 @@ function drawSpectrum() {
   var posOnly = curRoom === "ch1" || curRoom === "ch4";
   var hideIntegral = posOnly || curRoom === "ch3";
   function focusFade(gid) {
-    if (curRoom === "ch1" && gid === "ch3") return 0.16;
     if (curRoom === "ch4" && gid === "t_ch3") return 0.14;
     return 1;
   }
@@ -4705,8 +5291,13 @@ function contribOf(g) {
 function fmtDelta(d) { return (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(2); }
 function updateFieldNote(curr) {
   var el = $("fieldNote");
-  if (curMol === "lab" && whyOpen && curr > 0.005) {
-    el.textContent = "CH₂の場所の磁場：B₀を強める " + fmtDelta(curr) + "（紫の矢印）";
+  var show = Math.abs(curr) > 0.005 &&
+    ((curMol === "lab" && whyOpen) || curMol === "deriv");
+  if (show) {
+    el.textContent = curr > 0
+      ? "CH₂の場所の磁場：B₀を強める " + fmtDelta(curr) + "（紫の矢印）"
+      : "CH₂の場所の磁場：B₀を弱める " + fmtDelta(curr) + "（緑の矢印）";
+    el.classList.toggle("neg", curr < 0);
     el.hidden = false;
   } else {
     el.hidden = true;
@@ -4744,14 +5335,18 @@ function renderDetail() {
     : g.desc;
   var ct = contribOf(g);
   if (dv) ct = { base: ct.base, elec: dv.elec, curr: dv.curr, note: ct.note };
-  var tot = Math.max(shiftDisp, 0.01);
+  /* a negative current effect (acetylene) is drawn as a hatched
+     segment that is subtracted from base + elec */
+  var tot = Math.max(ct.base + Math.max(0, ct.elec) + Math.abs(ct.curr), 0.01);
   $("cbBase").textContent = ct.base.toFixed(2);
   $("cbElec").textContent = (ct.elec >= 0 ? "+" : "−") + Math.abs(ct.elec).toFixed(2);
   $("cbCurr").textContent = (ct.curr >= 0 ? "+" : "−") + Math.abs(ct.curr).toFixed(2);
   $("cbTotal").textContent = fmtShift(g, shiftDisp) + " ppm";
   $("segBase").style.width = (ct.base / tot * 100) + "%";
   $("segElec").style.width = (Math.max(0, ct.elec) / tot * 100) + "%";
-  $("segCurr").style.width = (Math.max(0, ct.curr) / tot * 100) + "%";
+  $("segCurr").style.width = (Math.abs(ct.curr) / tot * 100) + "%";
+  $("segCurr").classList.toggle("neg", ct.curr < -0.005);
+  $("cdotCurr").classList.toggle("neg", ct.curr < -0.005);
   var cbNoteTxt = (curRoom === "adv" && g.id === "oh")
     ? "内訳は目安です。OHでは①の分に、水素結合で電子が引かれる分が含まれます。"
     : (ct.note || "");
@@ -4771,11 +5366,11 @@ function renderDetail() {
         : " ppm（電流効果の変化なし）");
   }
   $("refDist").textContent = "+" + shiftDisp.toFixed(2) + " ppm";
-  updateFieldNote(curMol === "lab"
-    ? (trans ? displayValues(performance.now()).curr : GROUPS.ch2.contrib.curr)
+  updateFieldNote((curMol === "lab" || curMol === "deriv")
+    ? (trans && curMol === "lab" ? displayValues(performance.now()).curr : GROUPS.ch2.contrib.curr)
     : 0);
   $("molSelLabel").textContent = "選択中：" + g.label + "（" + fmtShift(g, shiftDisp) + " ppm）";
-  $("molSelLabel").style.color = g.color;
+  $("molSelLabel").style.color = curMol === "deriv" ? "#1e293b" : g.color;
   updateChipMeta();
   if (curMol === "ethanol" || curMol === "toluene") syncEnvPanel(g);
   renderSplitting(g);
@@ -5086,7 +5681,7 @@ var ringSpeed = 1.2;
       var em = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 10),
         new THREE.MeshBasicMaterial({ color: 0x1d4ed8 }));
       tolRoot.add(em);
-      electrons.push({ mesh: em, side: side, ang0: j * (Math.PI * 2 / 5) + (side > 0 ? 0.4 : 0) });
+      electrons.push({ mesh: em, side: side, dir: -1, ang0: j * (Math.PI * 2 / 5) + (side > 0 ? 0.4 : 0) });
     }
   });
   // B0 arrow + induced-field arrows
@@ -5106,7 +5701,7 @@ var ringSpeed = 1.2;
   vis.ringSets = [{
     gid: "t_o", gids: ["t_o", "t_m", "t_p"], piMats: piMats,
     electrons: electrons.map(function (e) {
-      return { mesh: e.mesh, cx: 0, cy: e.side * 0.42, cz: 0, R: RING_R, plane: "y", ang0: e.ang0 };
+      return { mesh: e.mesh, cx: 0, cy: e.side * 0.42, cz: 0, R: RING_R, plane: "y", dir: e.dir, ang0: e.ang0 };
     })
   }];
   vis.ringSpeed = 1.2;
@@ -5125,7 +5720,7 @@ function refreshMolecule() {
     var role = gid === selGroup ? 2 : (nbIds.indexOf(gid) >= 0 ? 1 : 0);
     vis.groupMeshes[gid].forEach(function (m) {
       m.material.emissive = new THREE.Color(GROUPS[gid].color);
-      m.material.emissiveIntensity = role === 2 ? 0.38 : (role === 1 ? 0.15 : 0);
+      m.material.emissiveIntensity = role === 2 ? (curMol === "deriv" ? 0.18 : 0.38) : (role === 1 ? 0.15 : 0);
     });
   });
   var cp = cloudAt(g);
@@ -5140,10 +5735,17 @@ function refreshMolecule() {
       c.baseScale.set(cp.r, cp.r, cp.r);
     }
     c.mesh.material.opacity = cp.op;
-    if (curMol === "deriv" && selGroup !== "ph") {
-      // electron density made visible: thick blue cloud -> thin orange cloud
-      var dens = Math.max(0, Math.min(1, (liveShift(GROUPS.ch2) - 0.86) / (4.12 - 0.86)));
-      c.mesh.material.color.setRGB(0.49 + dens * 0.47, 0.77 - dens * 0.15, 1 - dens * 0.89);
+    if (curMol === "deriv") {
+      // electron density made visible as blue density only:
+      // thick deep-blue cloud -> thin pale-blue cloud. Orange is
+      // reserved for the CH2 protagonist, so the cloud never
+      // borrows it. Keyed to the electron-only shift, so the
+      // phenyl cloud stays deep blue while its peak sits left,
+      // and the acetylene cloud is pale while its peak is right.
+      var es2 = (derivElecDisp !== null) ? derivElecDisp : GROUPS.ch2.elecShift;
+      var dens = Math.max(0, Math.min(1, (es2 - 0.86) / (4.38 - 0.86)));
+      c.mesh.material.color.setRGB(0.02 + dens * 0.10, 0.24 + dens * 0.24, 0.88 + dens * 0.10);
+      c.mesh.material.opacity = 0.60 - dens * 0.18;
     } else {
       c.mesh.material.color.setHex(0x7cc4ff);
     }
@@ -5152,7 +5754,8 @@ function refreshMolecule() {
   if (vis.pullArrow) {
     /* the cloud-pull arrow belongs to the chemical-shift story only;
        in the area / splitting chapters it just reads as a stray arrow */
-    if (cp.pull >= 0.1 && (curRoom === "ch1" || curRoom === "adv")) {
+    if (cp.pull >= 0.1 && (curRoom === "adv" ||
+        (curRoom === "ch1" && Math.abs(GROUPS.ch2.contrib.curr) < 0.005))) {
       var h0 = vis.hMeshes[selGroup][0].position;
       var dir2 = new THREE.Vector3().subVectors(vis.oPos, h0).normalize();
       vis.pullArrow.position.copy(h0).addScaledVector(dir2, 0.34);
@@ -5171,7 +5774,7 @@ function refreshMolecule() {
         op = 0.16 + pAr * 0.30 + ((rs.gids || [rs.gid]).indexOf(selGroup) >= 0 ? 0.10 : 0);
         vis.ringSpeed = 0.5 + pAr * 1.8;
       } else if (curMol === "deriv") {
-        op = selGroup === "ph" ? 0.30 : 0.20;
+        op = 0.30;
         vis.ringSpeed = 1.3;
       } else {
         op = (rs.gids || [rs.gid]).indexOf(selGroup) >= 0 ? 0.42 : 0.26;
@@ -5187,7 +5790,7 @@ function refreshMolecule() {
       z.mat.opacity = hit ? Math.min(0.3, z.base * 2.2) : z.base;
     });
   }
-  if (vis.fieldArrows && curMol === "lab" && !trans) {
+  if (vis.fieldArrows && (curMol === "lab" || curMol === "deriv") && !trans) {
     setFieldArrows(vis, GROUPS.ch2.contrib.curr);
   }
   if (vis.ghostClouds) {
@@ -5196,11 +5799,24 @@ function refreshMolecule() {
 }
 function setFieldArrows(vis, curr) {
   if (!vis.fieldArrows) return;
-  var show = curr > 0.005;
-  var len = Math.min(1.45, 0.45 + curr * 0.55);
+  var show = Math.abs(curr) > 0.005;
+  var len = Math.min(1.45, 0.45 + Math.abs(curr) * 0.55);
+  /* B0 direction of the snapshot this molecule is drawn in:
+     perpendicular to the ring / carbonyl plane (z) for phenyl and
+     carbonyl, parallel to the triple-bond axis for acetylene.
+     The induced field at CH2 is along it (purple) or against it
+     (green); it is not always the z axis. */
+  var b0Dir = vis.b0Dir || V(0, 0, 1);
   vis.fieldArrows.forEach(function (ar) {
     ar.visible = show;
-    if (show) ar.setLength(len, 0.22, 0.13);
+    if (show) {
+      /* purple = induced field along B0 (peak pushed left);
+         green = against B0 (peak pushed back right). Blue is
+         reserved for electron density, so it is not reused here. */
+      ar.setDirection(b0Dir.clone().multiplyScalar(curr > 0 ? 1 : -1));
+      ar.setColor(curr > 0 ? 0x7c3aed : 0x059669);
+      ar.setLength(len, 0.22, 0.13);
+    }
   });
   if (vis.b0Ref) vis.b0Ref.forEach(function (o) { o.visible = show; });
 }
@@ -5425,8 +6041,14 @@ function molAnimate(now) {
     var rsp = vis.ringSpeed || 1.2;
     vis.ringSets.forEach(function (rs) {
       rs.electrons.forEach(function (el) {
-        var a = el.ang0 + t * rsp;
-        if (el.plane === "y") el.mesh.position.set(el.cx + Math.cos(a) * el.R, el.cy, el.cz + Math.sin(a) * el.R);
+        var a = el.ang0 + (el.dir || 1) * t * rsp;
+        if (el.basis) {
+          el.mesh.position.copy(el.center)
+            .addScaledVector(el.basis.u, Math.cos(a) * el.R)
+            .addScaledVector(el.basis.v, Math.sin(a) * el.R)
+            .addScaledVector(el.basis.w, el.side * 0.42);
+        }
+        else if (el.plane === "y") el.mesh.position.set(el.cx + Math.cos(a) * el.R, el.cy, el.cz + Math.sin(a) * el.R);
         else el.mesh.position.set(el.cx + Math.cos(a) * el.R, el.cy + Math.sin(a) * el.R, el.cz);
       });
     });
@@ -6225,29 +6847,59 @@ function buildLabVis() {
 
 
 /* ============================================================
-   CHAPTER 1 : ethanol derivatives CH3-CH2-X
-   Skeleton fixed, only X changes. CH2 shift = representative value.
+   CHAPTER 1 : CH2 is the only protagonist
+   Skeleton CH3-CH2-X fixed, only X changes, and only the central
+   CH2 peak is drawn (other hydrogens' peaks are omitted; in the
+   model only CH2 lights up). X sits on two shelves:
+     elec : electron-pulling -- cloud thins, peak moves left
+     mag  : field-changing -- induced field at CH2 strengthens
+            (phenyl / carbonyl, peak left) or weakens
+            (acetylene, peak pushed back right)
+   CH2 shift = 0.86 (ethane base) + elec + curr. Peak positions
+   are literature representative values; the elec/curr split is
+   a schematic estimate. The cloud thickness/colour follows the
+   electron-only shift (base + elec), so on the magnetic shelf
+   cloud and peak position visibly disagree -- that is the point.
    ============================================================ */
 var DERIV_X = [
-  { key: "H", formula: "CH₃–CH₃", name: "エタン", xLabel: "–H", trait: "引っ張り：なし（基準）",
-    ch2: 0.86, ch3: 0.86,
-    desc: "X = H、つまりエタンです。引っ張る相手がいないので、CH₂（実際はもう一方のCH₃と等価）の電子雲は厚く残り、遮蔽が強く、ピークは高磁場側の 0.86 ppm にあります。これが「引っ張られていない」基準の位置です。" },
-  { key: "NH2", formula: "CH₃–CH₂–NH₂", name: "エチルアミン", xLabel: "–NH₂", trait: "引っ張り：中くらい（窒素）",
-    ch2: 2.65, ch3: 1.10,
-    desc: "窒素は炭素より電子を引き寄せるため、CH₂の電子雲が窒素側へ引かれて薄くなります。遮蔽が弱まって実効磁場が強くなり、ピークは 2.65 ppm まで低磁場（左）へ移動します。雲が薄く、色も橙色寄りになったのを見てください。" },
-  { key: "Cl", formula: "CH₃–CH₂–Cl", name: "クロロエタン", xLabel: "–Cl", trait: "引っ張り：強い（塩素）",
-    ch2: 3.55, ch3: 1.48,
+  /* ---- shelf 1 : electron-pulling, weakest to strongest ---- */
+  { key: "H", shelf: "elec", formula: "CH₃–CH₃", name: "エタン", xLabel: "–H",
+    trait: "エタン<br />引っ張り：なし（基準）",
+    ch2: 0.86, elec: 0.00, curr: 0.00,
+    desc: "X = H、つまりエタンです。引っ張る相手がいないので、主役の炭素（実際はもう一方のCH₃と等価）の電子雲は厚く濃い青いまま残り、遮蔽が強く、ピークは高磁場側の 0.86 ppm にあります。これが「引っ張られていない」基準の位置です。棚①を右へ進むほど、雲が薄く淡い青になってピークが左へ動くのを見てください。" },
+  { key: "NH2", shelf: "elec", formula: "CH₃–CH₂–NH₂", name: "エチルアミン", xLabel: "–NH₂",
+    trait: "エチルアミン<br />引っ張り：中くらい（窒素）",
+    ch2: 2.65, elec: 1.79, curr: 0.00,
+    desc: "窒素は炭素より電子を引き寄せるため、CH₂の電子雲が窒素側へ引かれて薄くなります。遮蔽が弱まって感じる磁場が強くなり、ピークは 2.65 ppm まで低磁場（左）へ移動します。雲が薄く、色も淡くなったのを見てください。なお棚②のフェニル基も同じ 2.65 ppm ですが、理由はまったく違います。" },
+  { key: "Cl", shelf: "elec", formula: "CH₃–CH₂–Cl", name: "クロロエタン", xLabel: "–Cl",
+    trait: "クロロエタン<br />引っ張り：強い（塩素）",
+    ch2: 3.55, elec: 2.69, curr: 0.00,
     desc: "塩素の引っ張りは窒素より強く、CH₂の電子雲はさらに薄くなります。ピークは 3.55 ppm まで左へ移動します。骨格は同じなのに、隣の官能基だけで位置がここまで変わります。" },
-  { key: "OH", formula: "CH₃–CH₂–OH", name: "エタノール", xLabel: "–OH", trait: "引っ張り：強い（酸素）",
-    ch2: 3.65, ch3: 1.20,
+  { key: "OH", shelf: "elec", formula: "CH₃–CH₂–OH", name: "エタノール", xLabel: "–OH",
+    trait: "エタノール<br />引っ張り：強い（酸素）",
+    ch2: 3.65, elec: 2.79, curr: 0.00,
     desc: "酸素は塩素よりさらに電子を引き寄せます。エタノールのCH₂は 3.65 ppm。次の章から追うエタノールのピークは、こうして左へ寄った位置に出ています。" },
-  { key: "OAc", formula: "CH₃–CH₂–OCOCH₃", name: "酢酸エチル", xLabel: "–OCOCH₃", trait: "引っ張り：もっと強い（酸素＋カルボニル）",
-    ch2: 4.12, ch3: 1.26,
-    desc: "酸素の先にカルボニル基（C=O）がつくと、引っ張りはさらに強くなります。酢酸エチルのOCH₂は 4.12 ppm。電子を引く力が強い官能基ほど、CH₂ピークは低磁場（左）へ移動する、という並びが完成します。" },
-  { key: "PH", formula: "CH₃–CH₂–C₆H₅", name: "エチルベンゼン", xLabel: "–C₆H₅", trait: "エチルベンゼン<br />引っ張り：弱い／環電流：あり ― 環のHは約7.2 ppm",
-    ch2: 2.65, ch3: 1.24, ph: 7.20,
-    desc: "フェニル基の引っ張りは弱いのに、隣のCH₂は 2.65 ppm まで左にいます。環の平面内・外側では環電流の誘起磁場が B₀ と同じ向きに重なり、感じる磁場が強くなるためです。もっと劇的なのは環自身の水素（紫）で、約 7.20 ppm。電子を引く官能基の並びとは別の理由で移動しています。仕組みは第4章「なぜ芳香族は7 ppm？」で扱います。",
-    phDesc: "環の水素5個です。フェニル基が電子を強く引くわけではありません。π電子の環電流が作る誘起磁場が環の外側で B₀ と同じ向きに重なり、感じる磁場が強くなって共鳴周波数が上がるため、約 7.20 ppm と遠く左に出ます。実際は o/m/p位で位置が少し違いマルチプレットになりますが、この章では位置だけ見るため単一ピークにまとめています。環電流の向きの図は第4章にあります。" }
+  { key: "OAc", shelf: "elec", formula: "CH₃–CH₂–OCOCH₃", name: "酢酸エチル", xLabel: "–OCOCH₃",
+    trait: "酢酸エチル<br />引っ張り：もっと強い（酸素＋カルボニル）",
+    ch2: 4.12, elec: 3.26, curr: 0.00,
+    desc: "酸素の先にカルボニル基（C=O）がつくと、引っ張りはさらに強くなります。酢酸エチルのOCH₂は 4.12 ppm。ここでは酸素経由の引っ張りとして棚①に置いています（カルボニル自体の磁場の効果は棚②で見ます）。" },
+  { key: "F", shelf: "elec", formula: "CH₃–CH₂–F", name: "フルオロエタン", xLabel: "–F",
+    trait: "フルオロエタン<br />引っ張り：最強（フッ素）",
+    ch2: 4.38, elec: 3.52, curr: 0.00,
+    desc: "フッ素は電気陰性度が最も大きい元素で、CH₂の電子雲をいちばん強く引っ張ります。雲は最も薄く淡い青になり、ピークは 4.38 ppm と棚①でいちばん左に来ます。なお実際のスペクトルでは、フッ素（¹⁹F）とのカップリング（²J(H,F) ≈ 47 Hz）で大きく二重に割れた上にCH₃とも割れて複雑な形になります。ここでは位置だけ見るため、その中心を単一ピークで示しています。" },
+  /* ---- shelf 2 : field-changing (magnetic anisotropy) ---- */
+  { key: "PH", shelf: "mag", formula: "CH₃–CH₂–C₆H₅", name: "エチルベンゼン", xLabel: "–C₆H₅",
+    trait: "エチルベンゼン<br />環電流で磁場を強める → 左へ",
+    ch2: 2.65, elec: 0.69, curr: 1.10,
+    desc: "フェニル基の引っ張りは弱く、CH₂の電子雲は厚く濃い青いままです。それなのにピークは 2.65 ppm まで左にいます。B₀が環の面に垂直な向きでは環電流が最大になり、環の平面内・外側ではその誘起磁場が B₀ と同じ向きに重なって（紫の矢印）、CH₂が感じる磁場が強くなるためです。棚①のNH₂と同じ位置でも、雲の厚さがまるで違うのが証拠です。環自身の水素のピークはこの章では出しません（約7.2 ppmに出る理由は第4章で）。" },
+  { key: "CO", shelf: "mag", formula: "CH₃–CH₂–COCH₃", name: "ブタン-2-オン", xLabel: "–COCH₃",
+    trait: "ブタン-2-オン<br />C=Oの平面内で磁場を強める → 左へ",
+    ch2: 2.45, elec: 0.89, curr: 0.70,
+    desc: "カルボニル基（C=O）の隣のCH₂です。引っ張りは中くらいですが、B₀がカルボニルの平面に垂直な向きで、C=Oのπ電子が作る誘起磁場が平面内では B₀ と同じ向きに重なって（紫の矢印）、感じる磁場を強めます。その分だけピークは左の 2.45 ppm に来ます。平面の上下では逆に弱めるゾーンになるので、場所によって向きが変わるのが磁気異方性です。" },
+  { key: "CCH", shelf: "mag", formula: "CH₃–CH₂–C≡CH", name: "ブタ-1-イン", xLabel: "–C≡CH",
+    trait: "ブタ-1-イン<br />π電子の筒の軸上で磁場を弱める → 右へ",
+    ch2: 2.15, elec: 1.89, curr: -0.60,
+    desc: "三重結合の炭素（sp炭素）は電子を強く引っ張るので、CH₂の雲は薄く淡い青です。引っ張りだけならNH₂並みに左へ行くはずなのに、ピークは 2.15 ppm と右に押し戻されています。π電子は三重結合の軸を取り巻く筒になっていて、B₀がその軸と平行な向きではπ電子が軸の周りを回り、軸の延長線上では誘起磁場が B₀ と逆向きに重なって（緑の矢印）、CH₂が感じる磁場が弱まるためです。筒の側面では逆に強めるゾーンになります。末端の水素も軸上にいるので、同じ理由で約2 ppm付近に出ます。同じ棚②でも、フェニル・カルボニルとは逆向きに効きます。" }
 ];
 var derivX = "OH";
 var derivAnim = 0;
@@ -6257,63 +6909,38 @@ function derivDef() {
 }
 function buildDerivGroups() {
   var d = derivDef();
-  var isPh = d.key === "PH";
-  MOLECULES.deriv.order = isPh ? ["ph", "ch2", "ch3"] : ["ch2", "ch3"];
-  MOLECULES.deriv.chipOrder = MOLECULES.deriv.order;
-  MOLECULES.deriv.ppmMax = isPh ? 8 : 5;
-  PPM_MAX = MOLECULES.deriv.ppmMax;
+  MOLECULES.deriv.order = ["ch2"];
+  MOLECULES.deriv.chipOrder = ["ch2"];
+  MOLECULES.deriv.ppmMax = 5;
+  PPM_MAX = 5;
+  var elecShift = 0.86 + d.elec;
   var gs = {
     ch2: {
       id: "ch2", label: "CH₂（主役）", specLabel: "CH₂",
       sub: d.key === "H" ? "主役の炭素（X = H ではCH₃で、左と等価）"
-        : isPh ? "メチレン基（フェニル基の隣の炭素についた水素）"
-        : "メチレン基（Xの隣の炭素についた水素）",
+        : "真ん中のメチレン基（Xの隣の炭素についた水素）",
       shift: d.ch2, dec: 2, integral: 2, color: "#ea580c",
-      neighbor: "ch3", neighbors: ["ch3"], neighborCount: 0, countEditable: false,
-      mult: "シングレット", multShort: "シングレット",
-      shield: labShield(d.ch2), eff: labEff(d.ch2), shieldSlope: 0.16, effSlope: 0.15,
-      shiftRange: [0.86, 4.12], pullLabel: "Xの引っ張りの強さ",
-      cloudStatic: true, cloud: labCloudFor(d.ch2, 0.16),
-      contrib: isPh
-        ? { base: 0.86, elec: 0.69, curr: 1.10,
-            note: "基準 0.86 ppm に、環炭素の引っ張り（①）と環電流の誘起磁場（②）が重なって 2.65 ppm です。内訳は目安です。" }
-        : { base: 0.86, elec: d.ch2 - 0.86, curr: 0,
-            note: "基準は X = H（エタン）の 0.86 ppm。そこから左への移動分が、Xが電子を引く効果です。位置は代表値で、溶媒や濃度で少し動きます。" },
+      neighbor: null, neighbors: [], neighborCount: 0, countEditable: false,
+      mult: "単一ピーク表示", multShort: "単一ピーク",
+      shield: labShield(elecShift), eff: labEff(d.ch2),
+      shieldSlope: 0, effSlope: 0.15,
+      shiftRange: [0.86, 4.38],
+      pullLabel: d.shelf === "mag" ? "誘起磁場の強さ" : "Xの引っ張りの強さ",
+      cloudStatic: true, cloud: labCloudFor(elecShift, 0.16),
+      elecShift: elecShift,
+      contrib: { base: 0.86, elec: d.elec, curr: d.curr,
+        note: d.shelf === "mag"
+          ? (d.curr < 0
+            ? "基準 0.86 ppm に、引っ張り（①）が左へ、誘起磁場（②）が右へ押し戻して 2.15 ppm です。②の斜線の分が差し引かれています。内訳は目安で、位置は代表値です。"
+            : "基準 0.86 ppm に、引っ張り（①）と誘起磁場（②）が重なって " + d.ch2.toFixed(2) + " ppm です。雲の厚さは①だけを映すので、位置とのずれが②の分です。内訳は目安で、位置は代表値です。")
+          : "基準は X = H（エタン）の 0.86 ppm。そこから左への移動分が、Xが電子を引く効果（①）です。位置は代表値で、溶媒や濃度で少し動きます。" },
       currFrom: [], desc: d.desc
-    },
-    ch3: {
-      id: "ch3", label: "CH₃", specLabel: "CH₃", sub: "メチル基（Xから遠い炭素についた水素）",
-      shift: d.ch3, dec: 2, integral: 3, color: "#2563eb",
-      neighbor: "ch2", neighbors: ["ch2"], neighborCount: 0, countEditable: false,
-      mult: "シングレット", multShort: "シングレット",
-      shield: labShield(d.ch3), eff: labEff(d.ch3), shieldSlope: 0.16, effSlope: 0.15,
-      shiftRange: [0.86, 4.12], pullLabel: "Xの引っ張りの強さ",
-      cloudStatic: true, cloud: labCloudFor(d.ch3, 0.05),
-      contrib: { base: 0.86, elec: d.ch3 - 0.86, curr: 0,
-        note: "CH₃はXから1つ離れているため、引っ張りの影響はCH₂よりずっと小さくなります。" },
-      currFrom: [],
-      desc: "Xから遠いCH₃です。引っ張りの影響は弱く、位置はあまり動きません。大きく動くのは、官能基のすぐ隣のCH₂です。"
     }
   };
-  if (isPh) {
-    gs.ph = {
-      id: "ph", label: "環の水素（C₆H₅）", specLabel: "環のH",
-      sub: "フェニル基の水素 ×5（実際は o/m/p位）",
-      shift: d.ph, dec: 2, integral: 5, color: "#7c3aed",
-      neighbor: null, neighbors: [], neighborCount: 0, countEditable: false,
-      mult: "マルチプレット（ここでは1本に集約）", multShort: "マルチプレット",
-      shield: 0.12, eff: 0.93, shieldSlope: 0.10, effSlope: 0.08,
-      shiftRange: [5.7, 8.7], pullLabel: "環電流の強さ",
-      cloudStatic: true, cloud: { r: 0.30, op: 0.10, pull: 0.05, elong: 1.0 },
-      contrib: { base: 5.40, elec: 0.32, curr: 1.48,
-        note: "基準と電子密度だけでは約 5.72 ppm。残りの +1.48 ppm が環電流の誘起磁場の分です（内訳は目安で、o/m/pの小さな差はここではまとめています）。" },
-      currFrom: [], desc: d.phDesc
-    };
-  }
   MOLECULES.deriv.groups = gs;
   MOLECULES.deriv.formula = d.formula;
   GROUPS = gs;
-  GROUP_ORDER = MOLECULES.deriv.order;
+  GROUP_ORDER = ["ch2"];
   return gs;
 }
 function buildDerivVis() {
@@ -6329,22 +6956,65 @@ function buildDerivVis() {
   var d = derivDef();
   var Ca = POS.Ca, Cb = POS.Cb, Xp = POS.O;
   vis.oPos = Xp;
-  vis.groupMeshes = { ch3: [], ch2: [], x: [], ph: [] };
-  vis.hMeshes = { ch3: [], ch2: [], x: [], ph: [] };
+  /* only CH2 is a selectable / glowing group; everything else is
+     drawn muted so the protagonist stays unambiguous */
+  vis.groupMeshes = { ch2: [] };
+  vis.hMeshes = { ch2: [] };
+  function regAtom(vis2, pos, r, color, gid, isH) {
+    var m = atomMesh(pos, r, color, gid);
+    if (gid === "ch2") {
+      vis2.groupMeshes.ch2.push(m);
+      if (isH) vis2.hMeshes.ch2.push(m);
+    }
+    return m;
+  }
   bond(Ca, Cb);
   [POS.h1, POS.h2, POS.h3].forEach(function (hp) { bond(Ca, hp); });
   [POS.h4, POS.h5].forEach(function (hp) { bond(Cb, hp); });
-  regAtom(vis, Ca, 0.42, 0x3b4756, "ch3", false);
+  regAtom(vis, Ca, 0.42, 0x3b4756, "x", false);
   regAtom(vis, Cb, 0.42, 0x3b4756, "ch2", false);
-  [POS.h1, POS.h2, POS.h3].forEach(function (hp) { regAtom(vis, hp, 0.27, 0xe8edf3, "ch3", true); });
+  [POS.h1, POS.h2, POS.h3].forEach(function (hp) { regAtom(vis, hp, 0.27, 0xe8edf3, "x", true); });
   [POS.h4, POS.h5].forEach(function (hp) {
     regAtom(vis, hp, 0.27, 0xe8edf3, "ch2", true);
     addCloud(vis, "ch2", hp, new THREE.Vector3().subVectors(Xp, hp).normalize());
   });
-  addCloud(vis, "ch3", POS.h1, new THREE.Vector3().subVectors(Xp, POS.h1).normalize());
   function xAtom(pos, r, color) { return regAtom(vis, pos, r, color, "x", false); }
   function xH(pos, from) { bond(from, pos, 0.09); regAtom(vis, pos, 0.27, 0xe8edf3, "x", true); }
+  /* induced-field lines: an ellipse loop in the meridional plane,
+     with a tangent arrow on the CH2 side showing which way the
+     induced field points where the CH2 sits */
+  function fieldLoop(center, axisA, axisB, ra, rb, color, tangentSign) {
+    var pts = [];
+    for (var i = 0; i < 72; i++) {
+      var t = i / 72 * Math.PI * 2;
+      pts.push(center.clone()
+        .addScaledVector(axisA, Math.cos(t) * ra)
+        .addScaledVector(axisB, Math.sin(t) * rb));
+    }
+    var geo = new THREE.BufferGeometry().setFromPoints(pts);
+    var line = new THREE.LineLoop(geo, new THREE.LineBasicMaterial({
+      color: color, transparent: true, opacity: 0.55
+    }));
+    line.userData.noFit = true;
+    derivRoot.add(line);
+    var at = center.clone().addScaledVector(axisA, -ra);
+    var ar = new THREE.ArrowHelper(
+      axisB.clone().multiplyScalar(tangentSign), at, 0.55, color, 0.18, 0.11);
+    ar.userData.noFit = true;
+    derivRoot.add(ar);
+  }
+  function piCloud(pos, scale, quat) {
+    var mat = new THREE.MeshBasicMaterial({ color: 0x7cc4ff, transparent: true, opacity: 0.30, depthWrite: false });
+    var m = new THREE.Mesh(new THREE.SphereGeometry(1, 26, 20), mat);
+    m.userData.noFit = true;
+    m.position.copy(pos);
+    m.scale.copy(scale);
+    if (quat) m.quaternion.copy(quat);
+    derivRoot.add(m);
+    return mat;
+  }
   var xLab = null;
+  var b0Dir = V(0, 0, 1); // phenyl / carbonyl: B0 perpendicular to the plane
   if (d.key === "H") {
     var hp0 = V(1.02, 0.16, 0.02);
     bond(Cb, hp0, 0.09);
@@ -6355,19 +7025,24 @@ function buildDerivVis() {
     xAtom(Xp, 0.44, 0x2f6fd0);
     xH(V(1.86, 1.02, 0.30), Xp);
     xH(V(1.98, -0.05, -0.62), Xp);
-    xLab = makeTextSprite("–NH₂", "#2f6fd0", 1.5); xLab.position.copy(Xp).add(V(0.75, 0.95, 0));
+    xLab = makeTextSprite("–NH₂", "#475569", 1.5); xLab.position.copy(Xp).add(V(0.75, 0.95, 0));
   } else if (d.key === "Cl") {
     bond(Cb, Xp);
     xAtom(Xp, 0.54, 0x2fbf71);
-    xLab = makeTextSprite("–Cl", "#16a34a", 1.1); xLab.position.copy(Xp).add(V(0.8, 0.85, 0));
+    xLab = makeTextSprite("–Cl", "#475569", 1.1); xLab.position.copy(Xp).add(V(0.8, 0.85, 0));
+  } else if (d.key === "F") {
+    bond(Cb, Xp);
+    xAtom(Xp, 0.42, 0x84cc16);
+    xLab = makeTextSprite("–F", "#475569", 0.9); xLab.position.copy(Xp).add(V(0.8, 0.85, 0));
   } else if (d.key === "OH") {
     bond(Cb, Xp); bond(Xp, POS.Ho);
     xAtom(Xp, 0.46, 0xe23b3b);
     regAtom(vis, POS.Ho, 0.27, 0xe8edf3, "x", true);
-    xLab = makeTextSprite("–OH", "#0f9488", 1.3); xLab.position.copy(Xp).add(V(0.95, 0.8, 0));
+    xLab = makeTextSprite("–OH", "#475569", 1.3); xLab.position.copy(Xp).add(V(0.95, 0.8, 0));
   } else if (d.key === "PH") {
-    // phenyl ring: same compact ring + pi cloud as the block lab's
-    // phenyl, hung on the Cb-X axis so the CH2 sits in the ring plane
+    // phenyl ring hung on the Cb-X axis so the CH2 sits in the
+    // ring plane, in the deshielding zone. Ring hydrogens stay
+    // muted white: their peak is not shown in this chapter.
     bond(Cb, Xp);
     var u = new THREE.Vector3().subVectors(Xp, Cb).normalize();
     var v = new THREE.Vector3().crossVectors(V(0, 0, 1), u).normalize();
@@ -6387,33 +7062,43 @@ function buildDerivVis() {
              center.clone().add(ringC[(i + 1) % 6].clone().sub(center).multiplyScalar(0.84)), 0.05);
       }
     }
-    for (i = 0; i < 6; i++) regAtom(vis, ringC[i], 0.40, 0x3b4756, "ph", false);
+    for (i = 0; i < 6; i++) regAtom(vis, ringC[i], 0.40, 0x3b4756, "x", false);
     for (i = 1; i < 6; i++) {
       var hpPh = ringC[i].clone().addScaledVector(ringDir[i], 0.92);
       bond(ringC[i], hpPh, 0.08);
-      regAtom(vis, hpPh, 0.27, 0x7c3aed, "ph", true);
-      addCloud(vis, "ph", hpPh, ringDir[i]);
+      regAtom(vis, hpPh, 0.27, 0xe8edf3, "x", true);
     }
-    var piMats = [];
+    var piMats = [], els = [];
     [-1, 1].forEach(function (sd) {
-      var mat = new THREE.MeshBasicMaterial({ color: 0x7cc4ff, transparent: true, opacity: 0.26, depthWrite: false });
+      var mat = new THREE.MeshBasicMaterial({ color: 0x7cc4ff, transparent: true, opacity: 0.30, depthWrite: false });
       var torus = new THREE.Mesh(new THREE.TorusGeometry(RR, 0.30, 12, 44), mat);
       torus.quaternion.setFromUnitVectors(V(0, 0, 1), w);
       torus.scale.set(1, 1, 0.55);
       torus.position.copy(center).addScaledVector(w, sd * 0.42);
+      torus.userData.noFit = true;
       derivRoot.add(torus);
       piMats.push(mat);
+      for (var j = 0; j < 5; j++) {
+        var em = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 10),
+          new THREE.MeshBasicMaterial({ color: 0x1d4ed8 }));
+        em.userData.noFit = true;
+        derivRoot.add(em);
+        els.push({ mesh: em, center: center, basis: { u: u, v: v, w: w },
+                   side: sd, R: RR, ang0: j * (Math.PI * 2 / 5) + (sd > 0 ? 0.4 : 0) });
+      }
     });
-    vis.ringSets.push({ gid: "ph", gids: ["ph"], piMats: piMats, electrons: [] });
-    xLab = makeTextSprite("フェニル基", "#7c3aed", 1.9);
+    vis.ringSets.push({ gid: "ch2", gids: ["ch2"], piMats: piMats, electrons: els });
+    fieldLoop(center, u, w, RR * 1.6, RR * 1.35, 0x7c3aed, 1);
+    fieldLoop(center, u, w, RR * 1.28, RR * 1.08, 0x7c3aed, 1);
+    xLab = makeTextSprite("フェニル基", "#475569", 1.9);
     xLab.position.copy(center).add(V(0, 2.15, 0));
     xLab.renderOrder = 10;
-    addProxy(center.clone(), "ph", 1.1);
-  } else { // OCOCH3 : -O-C(=O)-CH3
+  } else if (d.key === "CO") {
+    // -C(=O)CH3 : carbonyl carbon on the X site, CH2 in the
+    // carbonyl plane (deshielding zone)
     bond(Cb, Xp);
-    xAtom(Xp, 0.46, 0xe23b3b);
-    var Cc = V(2.42, -0.28, 0.12), Oc = V(2.78, 0.78, -0.22), Cm = V(3.05, -1.02, 0.55);
-    bond(Xp, Cc);
+    var Cc = Xp.clone();
+    var Oc = V(1.95, 1.45, -0.20), Cm = V(2.62, -0.18, 0.38);
     regAtom(vis, Cc, 0.42, 0x3b4756, "x", false);
     var perp = V(0.10, 0.06, 0.14);
     bond(Cc.clone().add(perp), Oc.clone().add(perp), 0.07);
@@ -6421,64 +7106,201 @@ function buildDerivVis() {
     xAtom(Oc, 0.46, 0xe23b3b);
     bond(Cc, Cm);
     regAtom(vis, Cm, 0.42, 0x3b4756, "x", false);
-    [V(3.62, -0.62, 1.05), V(3.55, -1.55, 0.05), V(2.62, -1.62, 1.05)].forEach(function (hp) { xH(hp, Cm); });
-    xLab = makeTextSprite("–OCOCH₃", "#c2410c", 2.3); xLab.position.set(2.75, 1.55, 0);
+    [V(3.20, 0.28, 1.05), V(3.12, -0.92, 0.02), V(2.30, -0.72, 1.08)].forEach(function (hp) { xH(hp, Cm); });
+    var coDir = new THREE.Vector3().subVectors(Oc, Cc).normalize();
+    var coMid = Cc.clone().add(Oc).multiplyScalar(0.5);
+    var coQuat = new THREE.Quaternion().setFromUnitVectors(V(1, 0, 0), coDir);
+    var piMatsCO = [-1, 1].map(function (sd) {
+      return piCloud(coMid.clone().add(V(0, 0, sd * 0.48)), V(0.85, 0.55, 0.30), coQuat);
+    });
+    vis.ringSets.push({ gid: "ch2", gids: ["ch2"], piMats: piMatsCO, electrons: [] });
+    fieldLoop(coMid, coDir, V(0, 0, 1), 1.25, 0.95, 0x7c3aed, 1);
+    xLab = makeTextSprite("–COCH₃", "#475569", 2.1); xLab.position.set(2.45, 1.75, 0);
+  } else if (d.key === "CCH") {
+    // -C≡CH : CH2 on the triple-bond axis (shielding zone).
+    // B0 is drawn parallel to the axis here -- the orientation in
+    // which the pi electrons circulate around the axis. That is
+    // 90 degrees from the phenyl / carbonyl snapshot, where B0 is
+    // perpendicular to the plane.
+    bond(Cb, Xp);
+    var u2 = new THREE.Vector3().subVectors(Xp, Cb).normalize();
+    b0Dir = u2.clone();
+    var C2 = Xp.clone().addScaledVector(u2, 1.22);
+    var Ht = C2.clone().addScaledVector(u2, 1.02);
+    regAtom(vis, Xp, 0.40, 0x3b4756, "x", false);
+    regAtom(vis, C2, 0.40, 0x3b4756, "x", false);
+    var pA = new THREE.Vector3().crossVectors(V(0, 0, 1), u2).normalize().multiplyScalar(0.13);
+    var pB = new THREE.Vector3().crossVectors(u2, pA.clone().normalize()).normalize().multiplyScalar(0.13);
+    [pA, pB, pA.clone().add(pB).multiplyScalar(-1)].forEach(function (off) {
+      bond(Xp.clone().add(off), C2.clone().add(off), 0.055);
+    });
+    bond(C2, Ht, 0.08);
+    regAtom(vis, Ht, 0.27, 0xe8edf3, "x", true);
+    var triMid = Xp.clone().add(C2).multiplyScalar(0.5);
+    // pi electrons form a cylinder (tube) around the triple-bond
+    // axis: translucent tube + rim rings at both ends, so the
+    // CH2 and the terminal H both sit on the axis of the tube
+    var piMatCCH = new THREE.MeshBasicMaterial({ color: 0x7cc4ff, transparent: true, opacity: 0.30, depthWrite: false });
+    var tube = new THREE.Mesh(new THREE.CylinderGeometry(0.54, 0.54, 1.55, 32, 1, false), piMatCCH);
+    tube.quaternion.setFromUnitVectors(V(0, 1, 0), u2);
+    tube.position.copy(triMid);
+    tube.userData.noFit = true;
+    derivRoot.add(tube);
+    [-1, 1].forEach(function (sd) {
+      var rim = new THREE.Mesh(new THREE.TorusGeometry(0.54, 0.035, 10, 40),
+        new THREE.MeshBasicMaterial({ color: 0x0284c7, transparent: true, opacity: 0.55, depthWrite: false }));
+      rim.quaternion.setFromUnitVectors(V(0, 0, 1), u2);
+      rim.position.copy(triMid).addScaledVector(u2, sd * 0.775);
+      rim.userData.noFit = true;
+      derivRoot.add(rim);
+    });
+    vis.ringSets.push({ gid: "ch2", gids: ["ch2"], piMats: [piMatCCH], electrons: [] });
+    /* induced-field lines of a moment pointing against B0 (i.e.
+       along -u2): leftward through the axis, rightward past the
+       side of the tube. Scaled dipole field lines in two
+       meridional planes, so the line through the CH2 runs along
+       the axis instead of across it. */
+    var eZ = V(0, 0, 1).addScaledVector(u2, -u2.z).normalize();
+    var eY = V(0, 1, 0).addScaledVector(u2, -u2.y).normalize();
+    [eZ, eY].forEach(function (e) {
+      [1, -1].forEach(function (sgn) {
+        var pts = [];
+        for (var i2 = 0; i2 <= 72; i2++) {
+          var th2 = i2 / 72 * Math.PI;
+          var sn = Math.sin(th2), cs = Math.cos(th2);
+          pts.push(triMid.clone()
+            .addScaledVector(u2, 2.6 * sn * sn * cs)
+            .addScaledVector(e, sgn * 0.92 * sn * sn * sn));
+        }
+        var loop = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(pts),
+          new THREE.LineBasicMaterial({ color: 0x059669, transparent: true, opacity: 0.5 }));
+        loop.userData.noFit = true;
+        derivRoot.add(loop);
+      });
+    });
+    var axisArrow = new THREE.ArrowHelper(
+      u2.clone().multiplyScalar(-1), triMid.clone().addScaledVector(u2, -0.62),
+      0.5, 0x059669, 0.16, 0.1);
+    axisArrow.userData.noFit = true;
+    derivRoot.add(axisArrow);
+    xLab = makeTextSprite("–C≡CH", "#475569", 1.9);
+    xLab.position.copy(triMid).add(V(0.35, 1.25, 0));
+  } else { // OCOCH3 : -O-C(=O)-CH3
+    bond(Cb, Xp);
+    xAtom(Xp, 0.46, 0xe23b3b);
+    var Cc2 = V(2.42, -0.28, 0.12), Oc2 = V(2.78, 0.78, -0.22), Cm2 = V(3.05, -1.02, 0.55);
+    bond(Xp, Cc2);
+    regAtom(vis, Cc2, 0.42, 0x3b4756, "x", false);
+    var perp2 = V(0.10, 0.06, 0.14);
+    bond(Cc2.clone().add(perp2), Oc2.clone().add(perp2), 0.07);
+    bond(Cc2.clone().sub(perp2), Oc2.clone().sub(perp2), 0.07);
+    xAtom(Oc2, 0.46, 0xe23b3b);
+    bond(Cc2, Cm2);
+    regAtom(vis, Cm2, 0.42, 0x3b4756, "x", false);
+    [V(3.62, -0.62, 1.05), V(3.55, -1.55, 0.05), V(2.62, -1.62, 1.05)].forEach(function (hp) { xH(hp, Cm2); });
+    xLab = makeTextSprite("–OCOCH₃", "#475569", 2.3); xLab.position.set(2.75, 1.55, 0);
   }
   if (xLab) derivRoot.add(xLab);
   finishVis(vis, GROUPS);
   vis.pullArrow = new THREE.ArrowHelper(V(1, 0, 0), V(0, 0, 0), 0.55, 0x64748b, 0.16, 0.09);
   vis.pullArrow.visible = false;
   derivRoot.add(vis.pullArrow);
-  var lab1 = makeGroupLabel("CH", "3", "#2563eb"); lab1.position.copy(Ca).add(V(-0.45, 1.15, 0)); derivRoot.add(lab1);
+  /* induced field at the CH2 hydrogens + a B0 reference arrow.
+     Purple along B0 = peak pushed left; green against B0 = right.
+     B0 itself points along b0Dir: across the plane for phenyl /
+     carbonyl, along the triple-bond axis for acetylene. */
+  vis.b0Dir = b0Dir;
+  vis.fieldArrows = [POS.h4, POS.h5].map(function (hp) {
+    var off = d.key === "CCH" ? b0Dir.clone().multiplyScalar(0.38) : V(0, 0, 0.38);
+    var ar = new THREE.ArrowHelper(b0Dir.clone(), hp.clone().add(off), 0.8, 0x7c3aed, 0.22, 0.13);
+    ar.visible = false;
+    derivRoot.add(ar);
+    return ar;
+  });
+  var b0RefArrow = new THREE.ArrowHelper(b0Dir.clone(), V(-2.55, -1.30, 0), 0.75, 0x6b7280, 0.2, 0.11);
+  b0RefArrow.visible = false;
+  derivRoot.add(b0RefArrow);
+  var b0RefLab = makeTextSprite("B₀", "#6b7280", 0.7);
+  b0RefLab.position.copy(V(-2.55, -1.30, 0).addScaledVector(b0Dir, 1.08));
+  b0RefLab.visible = false;
+  derivRoot.add(b0RefLab);
+  vis.b0Ref = [b0RefArrow, b0RefLab];
+  var lab1 = makeGroupLabel("CH", "3", "#94a3b8"); lab1.position.copy(Ca).add(V(-0.45, 1.15, 0)); derivRoot.add(lab1);
   var lab2 = makeGroupLabel("CH", "2", "#ea580c"); lab2.position.copy(Cb).add(V(0.05, 1.3, 0)); derivRoot.add(lab2);
-  addProxy(Ca.clone().add(V(-0.3, 0, 0)), "ch3");
   addProxy(Cb.clone().add(V(0, 0.05, 0.25)), "ch2");
-  derivRoot.position.x = d.key === "OAc" ? -0.85 : (d.key === "PH" ? -1.1 : 0);
-  camZoom = 1; // distance is fitted to the molecule, OAc included
+  derivRoot.position.x = d.key === "OAc" ? -0.85
+    : (d.key === "PH" ? -1.1 : (d.key === "CCH" ? -0.75 : (d.key === "CO" ? -0.55 : 0)));
+  camZoom = 1; // distance is fitted to the molecule
   buildRoot = ethRoot;
 }
 function buildDerivButtons() {
-  var wrap = $("derivRow");
-  wrap.innerHTML = "";
-  DERIV_X.forEach(function (d) {
-    var b = document.createElement("button");
-    b.className = "deriv-btn" + (d.key === "PH" ? " phenyl" : "") + (d.key === derivX ? " on" : "");
-    b.setAttribute("data-x", d.key);
-    b.innerHTML = d.key === "PH"
-      ? "<span class='dname'>もう一つの理由：X = " + d.xLabel + "（フェニル基）</span><span class='dtrait'>" + d.trait + "</span>"
-      : "<span class='dname'>X = " + d.xLabel + "</span><span class='dtrait'>" + d.name + "<br />" + d.trait + "</span>";
-    b.addEventListener("click", function () { if (derivX !== d.key) setDerivX(d.key); });
-    wrap.appendChild(b);
-  });
   var cur = derivDef();
-  var isPh = cur.key === "PH";
+  ["elec", "mag"].forEach(function (shelf) {
+    var wrap = $(shelf === "elec" ? "derivRowElec" : "derivRowMag");
+    wrap.innerHTML = "";
+    DERIV_X.filter(function (d) { return d.shelf === shelf; }).forEach(function (d) {
+      var b = document.createElement("button");
+      b.className = "deriv-btn" +
+        (shelf === "mag" ? (d.curr < 0 ? " mag mag-neg" : " mag") : "") +
+        (d.key === derivX ? " on" : "");
+      b.setAttribute("data-x", d.key);
+      b.setAttribute("aria-pressed", d.key === derivX ? "true" : "false");
+      var traitParts = d.trait.split("<br />");
+      b.innerHTML = "<span class='dname'>X = " + d.xLabel + "</span>" +
+        "<span class='dtrait'><span class='dsub'>" + traitParts[0] + "</span>" +
+        "<br class='dsub-br' />" + traitParts.slice(1).join("<br />") + "</span>";
+      b.addEventListener("click", function () { if (derivX !== d.key) setDerivX(d.key); });
+      wrap.appendChild(b);
+    });
+  });
+  var isMag = cur.shelf === "mag";
   $("derivFormula").textContent = cur.formula;
-  $("derivName").textContent = isPh
-    ? cur.name + " ― 環の水素は約 7.20 ppm、CH₂は 2.65 ppm（代表値）です。"
-    : cur.name + " ― CH₂ピークは " + cur.ch2.toFixed(2) + " ppm（代表値）です。";
-  $("derivRingLink").hidden = !isPh;
-  $("specTitle").textContent = isPh
-    ? "¹H NMRスペクトル ― 位置だけ見る（環のHは7 ppm付近）"
-    : "¹H NMRスペクトル ― CH₂ピークの位置だけ見る";
+  $("derivName").textContent = cur.name + " ― 主役のCH₂ピークは " +
+    cur.ch2.toFixed(2) + " ppm（代表値）です。" +
+    (cur.key === "PH" ? "棚①のNH₂と同じ位置ですが、雲は厚いままです。"
+      : cur.key === "CCH" ? "雲は薄いのに、磁場が弱まる分だけ右に押し戻されています。"
+      : cur.key === "CO" ? "雲の薄さ以上に左へ寄っている分が、磁場の効果です。"
+      : cur.key === "F" ? "棚①でいちばん左です。実際の割れ方は「なぜ？」で。"
+      : "");
+  $("derivRingLink").hidden = cur.key !== "PH";
+  var field = $("derivField");
+  field.hidden = !isMag;
+  field.classList.toggle("neg", cur.curr < 0);
+  $("derivFigPH").style.display = cur.key === "PH" ? "block" : "none";
+  $("derivFigCO").style.display = cur.key === "CO" ? "block" : "none";
+  $("derivFigCCH").style.display = cur.key === "CCH" ? "block" : "none";
+  $("derivFieldTitle").textContent = cur.key === "PH"
+    ? "環電流の磁場 ― B₀が環の面に垂直な向き（CH₂は平面内・外側の強めるゾーン）"
+    : cur.key === "CO"
+    ? "カルボニルの磁場 ― B₀が平面に垂直な向き（CH₂は平面内の強めるゾーン）"
+    : cur.key === "CCH"
+    ? "三重結合の磁場 ― B₀が筒の軸と平行な向き（軸上は弱めるゾーン、側面は強めるゾーン）"
+    : "";
+  var molHint = document.querySelector(".mol-hint");
+  if (molHint) molHint.textContent = "ドラッグで回転 ／ 光っているのはCH₂だけ";
+  $("specTitle").textContent = "¹H NMRスペクトル ― CH₂ピークの位置だけ見る";
   var hint = document.querySelector(".spec-card .spec-hint");
-  if (hint) hint.textContent = isPh
-    ? "紫の環のHと橙のCH₂の位置を見てください"
-    : "橙のCH₂ピークの横の位置だけ見てください";
-  $("specFoot").innerHTML = isPh
-    ? "紫の環の水素（約 7.20 ppm）は環電流で左に出ます。実際は o/m/p位のマルチプレットですが、ここでは単一ピークにまとめています。右端の灰色のピークが基準（TMS・0 ppm）です。"
-    : MOLECULES.deriv.foot;
-  $("molLegend").innerHTML = MOLECULES.deriv.legend + (isPh
-    ? "<div class=\"row\"><span class=\"dot\" style=\"background:#7cc4ff\"></span>π電子雲（環の上下）</div>" +
-      "<div class=\"row\"><span class=\"dot\" style=\"background:#7c3aed\"></span>環の水素</div>"
+  if (hint) hint.textContent = "橙のCH₂ピークの横の位置だけ見てください（他の水素は省略）";
+  $("specFoot").innerHTML = MOLECULES.deriv.foot;
+  $("molLegend").innerHTML = MOLECULES.deriv.legend + (isMag
+    ? "<div class=\"row\"><span class=\"dot\" style=\"background:#7cc4ff\"></span>π電子雲</div>" +
+      (cur.curr < 0
+        ? "<div class=\"row\"><span class=\"dot\" style=\"background:#059669\"></span>誘起磁場（緑の矢印・B₀と逆向き）</div>"
+        : "<div class=\"row\"><span class=\"dot\" style=\"background:#7c3aed\"></span>誘起磁場（紫の矢印・B₀と同じ向き）</div>") +
+      "<div class=\"row\"><span class=\"dot\" style=\"background:#94a3b8\"></span>B₀（灰色の矢印）</div>"
     : "");
-  $("cloudNote").innerHTML = isPh
-    ? "環の上下の水色の雲がπ電子雲です。環の外側では環電流の誘起磁場が B₀ と同じ向きに重なります（向きの図は第4章）。"
+  $("cloudNote").innerHTML = isMag
+    ? (cur.curr < 0
+      ? "CH₂の雲は薄く淡い青（引っ張りは強い）のに、緑の矢印の誘起磁場がB₀を弱めるため、ピークは右へ押し戻されます。雲と位置のずれが磁場の効果です。"
+      : "CH₂の雲は厚く濃い青い（引っ張りは弱い）のに、紫の矢印の誘起磁場がB₀を強めるため、ピークは左へ寄ります。雲と位置のずれが磁場の効果です。")
     : MOLECULES.deriv.cloudNote;
   bindTerms();
 }
 $("derivRingLink").addEventListener("click", function () { setRoom("ch4"); });
 function setDerivX(key) {
   var from = GROUPS.ch2 ? liveShift(GROUPS.ch2) : null;
+  var fromElec = GROUPS.ch2 ? GROUPS.ch2.elecShift : null;
   if (from !== null) ghostPeak = { shift: from, ratios: [1], spacing: 0 };
   derivX = key;
   whyOpen = false;
@@ -6488,22 +7310,29 @@ function setDerivX(key) {
   buildDerivButtons();
   buildChips();
   $("molTitle").textContent = "分子 ― " + derivDef().formula;
-  selectGroup(key === "PH" ? "ph" : "ch2");
-  // slide the CH2 peak from the old position to the new one
-  var to = derivDef().ch2, token = ++derivAnim;
-  if (from === null || Math.abs(from - to) < 0.01) { resizeMain(); return; }
+  selectGroup("ch2");
+  // slide the CH2 peak (and morph the cloud) from old to new
+  var to = derivDef().ch2, toElec = GROUPS.ch2.elecShift, token = ++derivAnim;
+  if (from === null || Math.abs(from - to) < 0.01) {
+    derivElecDisp = null;
+    refreshMolecule();
+    resizeMain();
+    return;
+  }
   var t0 = performance.now();
   envOf(GROUPS.ch2).shift = from;
+  derivElecDisp = fromElec;
   (function step(now) {
-    if (token !== derivAnim || curMol !== "deriv") return;
+    if (token !== derivAnim || curMol !== "deriv") { derivElecDisp = null; return; }
     var k = Math.min(1, (now - t0) / 650);
     var e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
     envOf(GROUPS.ch2).shift = from + (to - from) * e;
+    derivElecDisp = fromElec + (toElec - fromElec) * e;
     renderDetail();
     refreshMolecule();
     drawSpectrum();
     if (k < 1) requestAnimationFrame(step);
-    else delete env["deriv:ch2"];
+    else { delete env["deriv:ch2"]; derivElecDisp = null; refreshMolecule(); }
   })(t0);
   resizeMain();
 }
@@ -7047,7 +7876,7 @@ function buildChips() {
   MOLECULES[curMol].chipOrder.forEach(function (gid) {
     var g = GROUPS[gid];
     var b = document.createElement("button");
-    b.className = "gchip" + (((curRoom === "ch1" && gid === "ch3") || (curRoom === "ch4" && gid === "t_ch3")) ? " faded" : "");
+    b.className = "gchip" + ((curRoom === "ch4" && gid === "t_ch3") ? " faded" : "");
     b.id = "chip-" + gid;
     b.setAttribute("data-group", gid);
     b.innerHTML = "<span class='cdot' style='background:" + g.color + "'></span><span><span class='glab'>" + g.label + "</span><br /><span class='gmeta'></span></span>";
@@ -7082,6 +7911,10 @@ function setMolecule(mid) {
     if (hint) hint.textContent = SPEC_HINT_DEFAULT;
   }
   curMol = mid;
+  if (mid !== "deriv") {
+    var molHint2 = document.querySelector(".mol-hint");
+    if (molHint2) molHint2.textContent = "ドラッグで回転 ／ 水素のまとまりをタップで選択";
+  }
   var M = MOLECULES[mid];
   GROUPS = M.groups;
   GROUP_ORDER = M.order;
@@ -7107,7 +7940,7 @@ function setMolecule(mid) {
     buildDerivButtons();
     $("molTitle").textContent = "分子 ― " + derivDef().formula;
     buildChips();
-    selectGroup(derivX === "PH" ? "ph" : "ch2");
+    selectGroup("ch2");
   }
   else { buildChips(); selectGroup(M.def); }
   resizeMain();
@@ -7123,9 +7956,9 @@ function setMolecule(mid) {
 var ROOMS = {
   ch1: {
     title: "第1章　なぜ移動する？ ― 化学シフト",
-    takeaway: "ピークの<b>横の位置</b>は、水素のまわりの電子環境と、環電流が作る磁場で決まります。",
-    feature: "骨格 CH₃–CH₂–X は固定して、官能基Xだけを替えます。電子を引くXほどCH₂の電子密度が下がり、ピークは低磁場（左）へ移動します。最後のフェニル基だけは別の理由で、環の水素が環電流で約7 ppmに出ます（仕組みは第4章）。",
-    canSay: "位置で環境が分かる ― 電子を引く官能基の隣ほどピークは低磁場（左）に出て、芳香環の水素は環電流で約7 ppmに出る。",
+    takeaway: "主役は真ん中の<b>CH₂だけ</b>。ピークの<b>横の位置</b>は、電子密度と、周りの磁場の2つで決まります。",
+    feature: "骨格 CH₃–CH₂–X は固定して、官能基Xだけを替えます。棚①は電子を引っ張るXで、引くほどCH₂の電子雲が薄くなってピークは左へ。棚②は磁場を変えるXで、感じる磁場が強まれば左、弱まれば右へ押し戻されます。同じCH₂が理由違いで同じ向きにも逆向きにも動くのが見どころです。",
+    canSay: "位置で環境が分かる ― 電子を引く官能基の隣ほど左へ、誘起磁場が強める場所でも左へ、弱める場所では右へ押し戻される。",
     nextQ: "でも、水素が何個あるかは位置だけでは分からない。",
     next: "ch2", nextLabel: "第2章　面積は何を表す？ へ"
   },
@@ -7191,13 +8024,13 @@ var ROOMS = {
     feature: "アセトンからメントールまで9化合物、ピークを選んで構造のどこか当ててみてください。",
     canSay: "帰属は根拠の積み重ね ― 位置が環境を、面積が数を、割れ方が隣を教えてくれる。重なって読めない所は、読めないと言えることも実務の力。",
     nextQ: "そもそも、ピークの裏側で磁化は何をしているのだろう？",
-    next: "basic", nextLabel: "基礎編　磁化の動き へ"
+    next: "basic", nextLabel: "原理編　ピークになるまで へ"
   },
   basic: {
-    title: "基礎編　磁化の動き",
-    takeaway: "磁化が<b>倒れて回る動き</b>が、そのまま信号（FID）になります。",
-    feature: "RFパルスで磁化を倒し、歳差運動と緩和を見て、FIDをスペクトルに変換します。",
-    canSay: "信号の正体が分かる ― 倒れた磁化の回転がFIDになり、変換されてピークになる。",
+    title: "原理編　ピークになるまで",
+    takeaway: "水素原子核の情報は、<b>偏り→縦磁化→パルスで横磁化→コイル信号（FID）→フーリエ変換</b>を経てピークになります。",
+    feature: "貫く問いは「水素原子核の情報が、どうやってNMRスペクトルのピークになるのか？」。小さな磁石、存在数の偏り、測れない理由、RFパルス、共鳴、緩和、ピークへの変換まで、疑問を1つずつ触って確かめます。",
+    canSay: "ピークの出どころが分かる ― 周波数が位置に、量が面積に、減衰の速さが線幅になる。位置・面積・割れ方はFIDの中に最初から入っていた。",
     nextQ: "最後に、スペクトルを読む順番をまとめる。",
     next: "summary", nextLabel: "まとめ ― 読む順番を見る"
   }
@@ -7486,7 +8319,7 @@ function buildAnnulene() {
       var em = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 10),
         new THREE.MeshBasicMaterial({ color: 0x1d4ed8 }));
       group.add(em);
-      electrons.push({ mesh: em, y: side * 0.34, ang0: j * Math.PI * 2 / 9 + (side > 0 ? 0.35 : 0) });
+      electrons.push({ mesh: em, y: side * 0.34, dir: -1, ang0: j * Math.PI * 2 / 9 + (side > 0 ? 0.35 : 0) });
     }
   });
   var labOutA = makeTextSprite("外側H 約9.3 ppm", "#c2410c", 3.1);
@@ -7547,7 +8380,7 @@ function buildAnnulene() {
     var t = (now - start) / 1000;
     // No auto-rotation; dragging still orbits the camera.
     annu.electrons.forEach(function (el) {
-      var ang = el.ang0 + t * 1.2;
+      var ang = el.ang0 + (el.dir || 1) * t * 1.2;
       el.mesh.position.set(Math.cos(ang) * annu.R, el.y, Math.sin(ang) * annu.R);
     });
     annu.camera.position.set(
@@ -7667,8 +8500,8 @@ var GLOSSARY = {
   multiplicity: ["多重度", "ピークの割れ方（本数と形）の呼び方。1本はシングレット、2本はダブレット、3本はトリプレット、4本はカルテット。隣に等価な水素が n 個あると n+1 本に割れます。相手が別々の組（左右で違う基など）なら、組ごとに (n+1) を掛け算した本数が最大で、結合定数Jが近いと線が重なって見かけの本数はそれより少なくなります。"],
   jconst: ["結合定数 J", "カップリングで割れた線同士の間隔（Hz）。装置の磁場の強さによらず一定です。アルキル同士の隣り合う水素ではどちらも約7 Hzと近いため、別々の組の線が重なって、見かけは合計個数+1本に近づくことが多いです。"],
   integral: ["積分値", "ピークの面積。含まれる水素の個数に比例します。エタノールでは CH₃ : CH₂ : OH ＝ 3 : 2 : 1 になり、基ごとの水素の個数を読み取る手がかりになります。"],
-  ringcurrent: ["環電流", "ベンゼン環のπ電子が、外部磁場の中で環に沿ってぐるぐる回る流れ。生まれる誘起磁場は、環の外側では外部磁場と同じ向きに重なって感じる磁場を強め、環の内側・上下では逆向きに弱めます。感じる磁場が強いほど共鳴周波数は高く ppm は大きくなるため、芳香環の水素は約 7 ppm と軸の左に現れます（「低磁場側」は測定の言葉で、感じる磁場自体は強い）。"],
-  anisotropy: ["磁気異方性（電流効果）", "π電子を持つ基（ベンゼン環やカルボニル基）のまわりでは、外部磁場によって誘起された電流が、場所によって感じる磁場を強めたり弱めたりします。この場所による偏りが磁気異方性です。ベンゼン環では平面内・外側が感じる磁場を強める空間（脱遮蔽ゾーン）で周波数が高く ppm が大きく、上下が弱める空間（遮蔽ゾーン）で周波数が低く ppm が小さくなります。水素がどちらの空間にあるかでピーク位置が大きく変わります。"],
+  ringcurrent: ["環電流", "ベンゼン環のπ電子が、外部磁場の中で環に沿ってぐるぐる回る流れ。外部磁場が環の面に垂直なときに最大になります。生まれる誘起磁場は、環の外側では外部磁場と同じ向きに重なって感じる磁場を強め、環の内側・上下では逆向きに弱めます。感じる磁場が強いほど共鳴周波数は高く ppm は大きくなるため、芳香環の水素は約 7 ppm と軸の左に現れます（「低磁場側」は測定の言葉で、感じる磁場自体は強い）。"],
+  anisotropy: ["磁気異方性（電流効果）", "π電子を持つ基（ベンゼン環、カルボニル基、三重結合）のまわりでは、外部磁場によって誘起された電流が、場所によって感じる磁場を強めたり弱めたりします。この場所による偏りが磁気異方性です。電流が流れる向きは基ごとに違い、ベンゼン環とカルボニル基では外部磁場が平面に垂直なとき、三重結合では外部磁場が結合の軸と平行なときに効果が最大になります。ベンゼン環では平面内・外側が感じる磁場を強める空間（脱遮蔽ゾーン）で周波数が高く ppm が大きく、上下が弱める空間（遮蔽ゾーン）で周波数が低く ppm が小さくなります。水素がどちらの空間にあるかでピーク位置が大きく変わります。"],
   roof: ["屋根効果（roof effect）", "カップリングする相手同士のピークで、内側の線が高く外側の線が低くなり、屋根のように相手の方へ傾いて見える現象。強さはシフト差 Δν（Hz）と結合定数 J の比 Δν/J で決まり、相手が近いほど強く出ます。傾きの高い側に相手がいるので、誰とカップリングしているかを読む手がかりになります。なお、なぜ内側の線が強くなるかは、2つの水素のスピンの状態が混ざり合う量子力学の話で、直感だけでは正確に説明できません（第6章の「なぜ？」に正直に書いてあります）。"],
   multiplet: ["マルチプレット", "複雑に割れたピークのまとまりの呼び方。フェニル基のように、化学シフトの近い水素同士が互いにカップリングすると、きれいな n+1 本にはならず、ごちゃっとしたマルチプレットになります。芳香族の水素が約 7 ppm 付近にまとまって出るのが典型です。"],
   exchange: ["化学交換", "OHやNHの水素が、分子の間を行き来すること。交換が速いと、自由な状態と水素結合した状態の平均の位置に1本のピークが出て、隣とのカップリングも平均化されて消えます。交換が遅くなると（DMSO中など）、割れ方が見えるようになります。"],
@@ -7721,127 +8554,252 @@ requestAnimationFrame(molAnimate);
 (function () {
 "use strict";
 /* ============================================================
-   BASIC MODE : magnetization lab (Bloch equations, rotating frame)
+   PRINCIPLE MODE （原理編）: how does a hydrogen nucleus become
+   a peak? Seven questions, one phenomenon per screen.
+   1 tiny magnet / 2 population bias & macroscopic M / 3 why
+   precession alone is invisible to the coil / 4 RF pulse /
+   5 resonance & rotating frame / 6 relaxation T1 vs T2 (T2*) /
+   7 coil signal -> FID -> Fourier transform -> peak.
+   Classical vector model throughout; exaggerations are stated
+   on screen. Display frequencies are slowed to ~1 Hz.
    ============================================================ */
-var SCALE = 2.0;
-var N_SPINS = 12;
-var FS = 60;
-var H = 1 / 240;
-var PULSE_RATE = (Math.PI / 2) / 0.6;
+var $ = function (id) { return document.getElementById(id); };
+var SCALE = 2.0, FS = 60, H = 1 / 240;
+var PULSE_RATE = (Math.PI / 2) / 0.6; /* 90 deg in 0.6 s of display time */
 
-var params = { T1: 3.0, T2: 1.5, B0: 1.0 };
-function omega0() { return 2 * Math.PI * 1.0 * params.B0; }
+var STAGES = [
+  { short: "小さな磁石", title: "核は小さな磁石？",
+    q: "水素の原子核（陽子）は、磁気モーメントを持つ小さな磁石です。ここでは1個だけ取り出して、矢印で表します。磁場がなければ矢印はその場に止まったまま。では、強い静磁場 B₀ をかけると何が起きるでしょう？",
+    try_: "試す：B₀ のスイッチを入れて、矢印の動きを見てください。",
+    insight: "磁場の中では、傾いた磁石は倒れ込まず、コマの首振りのように B₀ のまわりを回り続けます。これが歳差運動です。回る速さ（ラーモア周波数）は B₀ の強さで決まります。",
+    note: "単純化：矢印は古典ベクトルによる模式です。実際の核スピンは量子力学の対象で、向きを連続的に測ることはできません。ここでは「磁化の向き」という集団の量を考えるための絵として使います。" },
+  { short: "偏りと磁化", title: "たくさん集まると、縦の磁化ができる？",
+    q: "試料には水素核が膨大な数あります。B₀ の中では、上向き（低エネルギー）の核が下向きよりほんの少し多くなります。個々の核は歳差運動を続けていますが、横向きの成分は向きがばらばらで打ち消し合い、縦の成分だけが偏りの分だけ残ります。この合計が巨視的磁化 M です。",
+    try_: "試す：B₀ を強くすると、偏りと歳差の速さがどう変わるか見てください。",
+    insight: "個々の核（細い矢印）と、その合計である巨視的磁化 M（太い矢印）は別のものです。熱平衡では M は B₀ と平行な縦磁化 Mz だけを持ちます。B₀ が強いほど偏りが増えて Mz が大きくなり、歳差も速くなります。",
+    note: "誇張：実際の偏りは室温・400 MHz で数万個に1個程度しかありません。ここでは見えるように大きく誇張し、矢印の傾きも模式的に描いています。" },
+  { short: "測れない", title: "回っているのに、なぜ測れない？",
+    q: "核は歳差運動をしているのに、熱平衡のままでは信号が出ません。受信コイルが見ているのは、コイルを通る磁束の「時間変化」です。横磁化が打ち消し合ってゼロなら、磁束は変化せず、出力はゼロのままです。",
+    try_: "試す：思考実験として、個々の核の横向き成分の位相（回るタイミング）を手でそろえてみてください。コイル信号はどうなりますか？",
+    insight: "動いていることと、測れることは別です。位相がばらばらだと横磁化は消え、コイルには何も届きません。位相のそろった横磁化 Mxy があって初めて、回転する磁束の変化が信号になります。",
+    note: "単純化：位相を手でそろえる操作は思考実験です。実際に位相のそろった横磁化を作るのが、次の段階のRFパルスです。" },
+  { short: "パルスで倒す", title: "RFパルスで、縦磁化を測れる横磁化に変える",
+    q: "ラーモア周波数と同じ周波数の電波（RFパルス）を短時間当てると、縦磁化 Mz が横へ倒れて、位相のそろった横磁化 Mxy になります。90°倒すのが90°パルスです。照射している間は検出せず、照射が終わってからコイルで信号を受けます。",
+    try_: "試す：90°パルスを当てて、照射中／検出中の切り替わりとコイル信号を見てください。フリップ角を変えると信号の大きさはどうなりますか？",
+    insight: "パルスは磁化を「倒す」役割で、倒れたあとの回転の速さはパルスでは決まりません。回転は核自身のラーモア周波数で続き、その回転がコイル信号になります。90°で横磁化が最大、180°では真逆向きになって信号はゼロです。",
+    note: "単純化：ここでは緩和を止めたモデルです（信号が減衰しない）。実際の減衰は段階6で扱います。パルスの長さも表示用に長くしています（実際はマイクロ秒オーダー）。" },
+  { short: "共鳴", title: "RFの周波数がずれると、なぜ効かない？",
+    q: "パルスが効くのは、RFの周波数が核のラーモア周波数に合っているときだけです（共鳴）。ここで初めて「回転座標系」を導入します。歳差と同じ速さで回る視点に立つと、共鳴したRF磁場 B₁ は止まって見え、磁化はそのまわりをきれいに倒れます。",
+    try_: "試す：RFのずれを大きくしてから90°パルスを当て、倒れ方と信号の大きさを見てください。視点も切り替えてみてください。",
+    insight: "周波数がずれると、回転座標系では縦方向の余分な磁場が残り、磁化は傾いた軸のまわりを回るため、きれいに横へ倒れません。大きく外れるとほとんど励起されません。なお、倒れたあとの信号の周波数はRFではなく核自身の周波数です。",
+    note: "単純化：緩和なしモデルです。実際の装置では、化学シフトの違い（ppmオーダー）に対してパルスは十分に広い周波数範囲を励起できるよう設計されます。" },
+  { short: "緩和", title: "倒れた磁化は、どう戻る？（T1とT2）",
+    q: "まず緩和のないモデルでは、横磁化は回り続け、縦磁化は戻りません。実際には2つの戻り方があります。T1（縦緩和）は Mz が熱平衡へ回復する過程、T2（横緩和）は位相がばらけて Mxy が消える過程です。成分ごとに別々に進み、磁化ベクトルの長さ自体も変わります。",
+    try_: "試す：緩和なし→T1だけ→T2だけ→両方、と切り替えて、成分グラフとベクトルの長さを見てください。最後に磁場の不均一さを上げてみてください。",
+    insight: "T1だけなら Mz は戻りますが Mxy は残り、T2だけなら Mxy は消えますが Mz は戻りません。信号の減衰を決めるのは横の消え方です。磁場の不均一さで位相が余分にばらける分まで含めた見かけの減衰が T2* で、これはスピンエコーで取り戻せる部分を含みます（T2そのものは取り戻せません）。",
+    note: "単純化：T1・T2の数値は表示スケールです。実際の¹HではT1は秒オーダー、T2はそれ以下が典型で、試料によって大きく変わります。" },
+  { short: "ピークになる", title: "コイル信号が、ピークになるまで",
+    q: "最後に全部つなぎます。まず1種類の水素だけ：回転する横磁化→コイル信号（FID）→フーリエ変換→1本のピーク。次に周波数の違う水素を増やすと、FIDは波の重ね合わせになり、変換すると種類ごとにピークが分かれます。",
+    try_: "試す：種類を2つ・3つに増やし、周波数の離れ具合・量の比・減衰の速さを1つずつ変えて、ピークの位置・面積・線幅のどれが動くか確かめてください。",
+    insight: "対応は3つです。回転の周波数→ピークの位置、最初の横磁化の大きさ（量）→ピークの面積、減衰の速さ→線幅（速く減衰するほど太い）。化学シフト・積分・線幅は、FIDの中に最初から入っていた情報です。",
+    note: "前提：面積が量に比例するのは、十分に待ってMzが回復してから測る、励起が均一、といった条件がそろったときです。条件を外すと積分の定量性は崩れます。周波数の離れ具合も表示用に大きくしています。" }
+];
 
-var spins = [];
-function makeSpins() {
-  spins = [];
-  for (var i = 0; i < N_SPINS; i++) {
-    var frac = (i / (N_SPINS - 1)) * 2 - 1;
-    var dw = frac * 0.85 + Math.sin(i * 12.9898) * 0.18;
-    spins.push({ x: 0, y: 0, z: 1, dw: dw });
-  }
-}
-makeSpins();
-
-var M = { x: 0, y: 0, z: 1 };
-var phase = 0;
-var thetaD = 0;
+var stage = 1;
+var paused = false, speed = 1;
+var simTime = 0, phase = 0, thetaD = 0;
 var labWeight = 1, labTarget = 1;
-var pulse = null;
-var simTime = 0;
+var pulse = null;           /* {remaining, rate, offsetHz} */
+var detecting = false;      /* after a pulse, coil records */
+var recordT = 0;
+var params = { B0: 1.0, b0on: false, align: 0, flip: 90, rfOffset: 0,
+               relaxMode: "none", T1: 3.0, T2: 1.5, inhom: 0,
+               species: 1, sep: 0.55, ratio: 0.6, decayT2: 2.2 };
+var spins = [];             /* {x,y,z,dw,phase0,tilt} in rotating frame */
+var species = [];           /* stage 7: {x,y,z,f,amt,color} */
+var M = { x: 0, y: 0, z: 0 };
+var mScale = 1;             /* display exaggeration of |M| arrow */
+var coilScroll = [], specBuf = [], compHist = [], sampleAcc = 0;
+var snapshots = [], snapIndex = -1, scrubbing = false;
 
+function omega0() { return 2 * Math.PI * 0.85 * params.B0; }
+function rotZ(v, a) { var c = Math.cos(a), s = Math.sin(a), x = v.x, y = v.y; v.x = x * c - y * s; v.y = x * s + y * c; }
+function rotAxis(v, ax, ay, az, ang) {
+  var c = Math.cos(ang), s = Math.sin(ang), t = 1 - c;
+  var x = v.x, y = v.y, z = v.z;
+  v.x = (t * ax * ax + c) * x + (t * ax * ay - s * az) * y + (t * ax * az + s * ay) * z;
+  v.y = (t * ax * ay + s * az) * x + (t * ay * ay + c) * y + (t * ay * az - s * ax) * z;
+  v.z = (t * ax * az - s * ay) * x + (t * ay * az + s * ax) * y + (t * az * az + c) * z;
+}
 function computeM() {
-  var sx = 0, sy = 0, sz = 0;
-  for (var i = 0; i < spins.length; i++) { sx += spins[i].x; sy += spins[i].y; sz += spins[i].z; }
-  M.x = sx / spins.length; M.y = sy / spins.length; M.z = sz / spins.length;
-}
-function rotZ(v, a) {
-  var c = Math.cos(a), s = Math.sin(a), x = v.x, y = v.y;
-  v.x = x * c - y * s; v.y = x * s + y * c;
-}
-function rotX(v, a) {
-  var c = Math.cos(a), s = Math.sin(a), y = v.y, z = v.z;
-  v.y = y * c - z * s; v.z = y * s + z * c;
-}
-
-function step(h) {
-  simTime += h;
-  var w0 = omega0();
-  phase += w0 * h;
-  labWeight += (labTarget - labWeight) * (1 - Math.exp(-h / 0.45));
-  thetaD += w0 * h * labWeight;
-
-  if (pulse) {
-    var da = Math.min(PULSE_RATE * h, pulse.remaining);
-    for (var i = 0; i < spins.length; i++) rotX(spins[i], -da);
-    pulse.remaining -= da;
-    if (pulse.remaining <= 1e-9) { pulse = null; onPulseEnd(); }
+  if (stage === 7) {
+    M.x = M.y = M.z = 0;
+    species.forEach(function (s) { M.x += s.amt * s.x; M.y += s.amt * s.y; M.z += s.amt * s.z; });
+    var tot = species.reduce(function (a, s) { return a + s.amt; }, 0) || 1;
+    M.x /= tot; M.y /= tot; M.z /= tot;
+    return;
   }
+  var sx = 0, sy = 0, sz = 0;
+  spins.forEach(function (s) { sx += s.x; sy += s.y; sz += s.z; });
+  var n = spins.length || 1;
+  M.x = sx / n; M.y = sy / n; M.z = sz / n;
+}
+function coilSignal() {
+  if (stage < 3 || pulse) return NaN;
+  if ((stage === 4 || stage === 5 || stage === 6 || stage === 7) && !detecting) return 0;
+  var c = Math.cos(phase), s = Math.sin(phase);
+  return M.x * c - M.y * s;
+}
 
-  var e2 = Math.exp(-h / params.T2), e1 = 1 - Math.exp(-h / params.T1);
-  for (var j = 0; j < spins.length; j++) {
-    var sp = spins[j];
-    if (pulse) continue;
-    rotZ(sp, sp.dw * h);
-    sp.x *= e2; sp.y *= e2;
-    sp.z += (1 - sp.z) * e1;
+/* ---------- stage setup ---------- */
+function coneSpins(n, upFrac, tiltDeg) {
+  spins = [];
+  var up = Math.round(n * upFrac), tilt = tiltDeg * Math.PI / 180;
+  for (var i = 0; i < n; i++) {
+    var isUp = i < up;
+    var th = isUp ? tilt : Math.PI - tilt;
+    var ph = i * 2.399963; /* golden angle: phases look random, stay fixed */
+    spins.push({ x: Math.sin(th) * Math.cos(ph), y: Math.sin(th) * Math.sin(ph),
+                 z: Math.cos(th), dw: 0, phase0: ph, tilt: th, up: isUp });
+  }
+}
+function equilibriumSpins(n) {
+  spins = [];
+  for (var i = 0; i < n; i++) {
+    var frac = n === 1 ? 0 : (i / (n - 1)) * 2 - 1;
+    spins.push({ x: 0, y: 0, z: 1, dw: frac * 0.9 + Math.sin(i * 12.9898) * 0.15,
+                 phase0: 0, tilt: 0, up: true });
+  }
+}
+function setupSpecies() {
+  var cols = [0x2563eb, 0xea580c, 0x0d9488];
+  var defs = [];
+  if (params.species === 1) defs = [{ df: 0, amt: 1 }];
+  else if (params.species === 2) defs = [{ df: -params.sep / 2, amt: 1 }, { df: params.sep / 2, amt: params.ratio }];
+  else defs = [{ df: -params.sep, amt: 1 }, { df: 0, amt: params.ratio }, { df: params.sep, amt: 0.45 }];
+  species = defs.map(function (d, i) {
+    return { x: 0, y: 0, z: 1, f: 0.85 + d.df, amt: d.amt, color: cols[i] };
+  });
+}
+function resetStage() {
+  pulse = null; detecting = false; recordT = 0;
+  coilScroll = []; specBuf = []; compHist = []; clearTrail();
+  snapshots = []; snapIndex = -1; scrubbing = false;
+  labTarget = 1; /* every stage starts in the lab frame */
+  params.b0on = stage !== 1;
+  if (stage === 1) {
+    var th = 50 * Math.PI / 180;
+    spins = [{ x: Math.sin(th), y: 0, z: Math.cos(th), dw: 0, phase0: 0, tilt: th, up: true }];
+    mScale = 1;
+  } else if (stage === 2) {
+    coneSpins(24, biasFrac(), 35); mScale = 2.4;
+  } else if (stage === 3) {
+    params.align = 0;
+    coneSpins(24, 0.72, 35); mScale = 2.4;
+  } else if (stage === 7) {
+    setupSpecies(); mScale = 1;
+  } else {
+    equilibriumSpins(16); mScale = 1;
   }
   computeM();
+  updateStageUI();
+}
+function biasFrac() { return 0.5 + 0.15 * params.B0; } /* 0.56 .. 0.80, exaggerated */
 
-  fidAcc += h;
-  if (fidAcc >= 1 / FS) {
-    fidAcc -= 1 / FS;
+function startPulse(deg, offsetHz) {
+  if (deg <= 0 || pulse) return;
+  pulse = { remaining: deg * Math.PI / 180, offsetHz: offsetHz || 0 };
+  detecting = false; recordT = 0; specBuf = []; compHist = [];
+  clearTrail();
+  setPhaseChip("tx");
+}
+function onPulseEnd() {
+  detecting = true; recordT = 0;
+  setPhaseChip("rx");
+}
+
+/* ---------- simulation step ---------- */
+function step(h) {
+  simTime += h;
+  var b0Active = stage !== 1 || params.b0on;
+  if (b0Active) phase += omega0() * h;
+  labWeight += (labTarget - labWeight) * (1 - Math.exp(-h / 0.45));
+  if (b0Active) thetaD += omega0() * h * labWeight;
+
+  var targets = stage === 7 ? species : spins;
+  if (pulse) {
+    var w1 = PULSE_RATE;
+    var dw = 2 * Math.PI * pulse.offsetHz;
+    var wEff = Math.hypot(w1, dw);
+    var da = Math.min(w1 * h, pulse.remaining);
+    var ang = -da * wEff / w1;
+    targets.forEach(function (v) { rotAxis(v, w1 / wEff, 0, dw / wEff, ang); });
+    pulse.remaining -= da;
+    if (pulse.remaining <= 1e-9) { pulse = null; onPulseEnd(); }
+  } else if (stage === 3) {
+    /* thought experiment: azimuths interpolate toward a common phase */
+    spins.forEach(function (s) {
+      var ph = s.phase0 * (1 - params.align);
+      s.x = Math.sin(s.tilt) * Math.cos(ph);
+      s.y = Math.sin(s.tilt) * Math.sin(ph);
+      s.z = Math.cos(s.tilt);
+    });
+  } else if (stage === 7) {
+    if (detecting) {
+      var e2 = Math.exp(-h / params.decayT2);
+      species.forEach(function (s) {
+        rotZ(s, 2 * Math.PI * (s.f - 0.85) * h);
+        s.x *= e2; s.y *= e2;
+      });
+    }
+  } else if (stage >= 4) {
+    var relax = stage === 6 ? params.relaxMode : "none";
+    var eT2 = (relax === "t2" || relax === "both") ? Math.exp(-h / params.T2) : 1;
+    var eT1 = (relax === "t1" || relax === "both") ? 1 - Math.exp(-h / params.T1) : 0;
+    spins.forEach(function (s) {
+      if (stage === 6 && params.inhom > 0) rotZ(s, s.dw * params.inhom * h);
+      s.x *= eT2; s.y *= eT2;
+      s.z += (1 - s.z) * eT1;
+    });
+  }
+  computeM();
+  if (detecting) recordT += h;
+
+  sampleAcc += h;
+  if (sampleAcc >= 1 / FS) {
+    sampleAcc -= 1 / FS;
     pushTrail();
-    if (!pulse) {
-      var c = Math.cos(phase), s = Math.sin(phase);
-      var mxLab = M.x * c - M.y * s;
-      fidScroll.push(mxLab); if (fidScroll.length > FS * 10) fidScroll.shift();
-      if (recording && specBuf.length < FS * 25) specBuf.push(mxLab);
+    var sig = coilSignal();
+    coilScroll.push(sig);
+    if (coilScroll.length > FS * 10) coilScroll.shift();
+    if (detecting && !pulse && isFinite(sig) && specBuf.length < FS * 25) specBuf.push(sig);
+    if (!scrubbing) {
+      snapshots.push({
+        t: simTime, phase: phase, thetaD: thetaD, detecting: detecting, recordT: recordT,
+        spins: spins.map(function (s) { return { x: s.x, y: s.y, z: s.z }; }),
+        species: species.map(function (s) { return { x: s.x, y: s.y, z: s.z }; }),
+        coil: coilScroll.slice(), specLen: specBuf.length, compLen: compHist.length
+      });
+      if (snapshots.length > FS * 30) snapshots.shift();
+      snapIndex = snapshots.length - 1;
+    }
+    if (stage === 6 && detecting) {
+      compHist.push({ t: recordT, mz: M.z, mxy: Math.hypot(M.x, M.y) });
+      if (compHist.length > FS * 30) compHist.shift();
     }
   }
 }
 
-var fidScroll = [], specBuf = [], fidAcc = 0, recording = false, pendingSpec = false;
-
-var trailPts = [], TRAIL_MAX = 1400;
-function pushTrail() {
-  trailPts.push(M.x * SCALE, M.y * SCALE, 0.02);
-  if (trailPts.length > TRAIL_MAX * 3) trailPts.splice(0, trailPts.length - TRAIL_MAX * 3);
-  trailDirty = true;
-}
-var trailDirty = false;
-function clearTrail() { trailPts = []; trailDirty = true; }
-
-function startPulse(deg) {
-  if (deg <= 0) return;
-  pulse = { remaining: deg * Math.PI / 180 };
-  clearTrail();
-  recording = false; pendingSpec = true;
-  hideSpectrum();
-}
-function onPulseEnd() {
-  if (pendingSpec) { specBuf = []; recording = true; pendingSpec = false; }
-}
-function resetSim() {
-  makeSpins(); computeM();
-  pulse = null; clearTrail();
-  specBuf = []; recording = false; pendingSpec = false;
-  hideSpectrum();
-  document.getElementById("specMsg").textContent = "パルスを当ててFIDが溜まったら、変換してみてください。";
-}
-
 /* ---------- Three.js scene ---------- */
-var stageWrap = document.getElementById("stageWrap");
+var stageWrap = $("stageWrap");
 var renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.domElement.className = "gl";
 stageWrap.insertBefore(renderer.domElement, stageWrap.firstChild);
-
 var scene = new THREE.Scene();
 scene.background = new THREE.Color(0xf2f6fb);
 var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
 camera.up.set(0, 0, 1);
-
 var ZAX = new THREE.Vector3(0, 0, 1);
 function makeArrow(color, shaftR, headR, headLen) {
   var mat = new THREE.MeshBasicMaterial({ color: color });
@@ -7862,24 +8820,23 @@ function makeArrow(color, shaftR, headR, headLen) {
     head.position.set(0, 0, sl);
     g.visible = len > 0.03;
   };
+  g.userData.setColor = function (c) { mat.color.setHex(c); };
   return g;
 }
 function makeLabel(text, color, w) {
-  var cv = document.createElement("canvas"); cv.width = 320; cv.height = 160;
+  var cv = document.createElement("canvas"); cv.width = 384; cv.height = 128;
   var ctx = cv.getContext("2d");
-  ctx.font = "700 92px 'Noto Sans JP', sans-serif";
+  ctx.font = "700 62px 'Noto Sans JP', sans-serif";
   ctx.textAlign = "center"; ctx.textBaseline = "middle";
-  ctx.fillStyle = color; ctx.fillText(text, 160, 84);
+  ctx.fillStyle = color; ctx.fillText(text, 192, 68);
   var tex = new THREE.CanvasTexture(cv);
   var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
-  sp.scale.set(w, w / 2, 1);
+  sp.scale.set(w, w / 3, 1);
   return sp;
 }
-
 var b0Arrow = makeArrow(0x6b7280, 0.034, 0.11, 0.34);
 b0Arrow.userData.set({ x: 0, y: 0, z: 1 }, 3.15); scene.add(b0Arrow);
 var b0Label = makeLabel("B₀", "#6b7280", 0.85); b0Label.position.set(0.42, 0, 3.3); scene.add(b0Label);
-
 function addLine(p1, p2, color, opacity) {
   var geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(p1[0], p1[1], p1[2]), new THREE.Vector3(p2[0], p2[1], p2[2])]);
   var line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: color, transparent: true, opacity: opacity }));
@@ -7895,15 +8852,29 @@ scene.add(grid);
 var xl = makeLabel("x", "#8fa1b5", 0.5); xl.position.set(2.95, 0, 0); scene.add(xl);
 var yl = makeLabel("y", "#8fa1b5", 0.5); yl.position.set(0, 2.95, 0); scene.add(yl);
 
+/* receiver coil: fixed in the lab frame, axis along x */
+var coilGroup = new THREE.Group();
+var coilMat = new THREE.MeshBasicMaterial({ color: 0xb45309, transparent: true, opacity: 0.85 });
+[-0.55, -0.28, 0, 0.28, 0.55].forEach(function (dx) {
+  var ring = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.045, 10, 72), coilMat);
+  ring.rotation.y = Math.PI / 2;
+  ring.position.x = dx;
+  coilGroup.add(ring);
+});
+var coilLabel = makeLabel("受信コイル", "#b45309", 1.35);
+coilLabel.position.set(1.15, -2.05, -1.55);
+coilGroup.add(coilLabel);
+scene.add(coilGroup);
+
 var sys = new THREE.Group(); scene.add(sys);
 var spinArrows = [];
-var spinTilt = [];
-for (var si = 0; si < N_SPINS; si++) {
+for (var si = 0; si < 24; si++) {
   var a = makeArrow(0x7fb0ee, 0.025, 0.078, 0.24);
   sys.add(a); spinArrows.push(a);
-  var phi = si * (Math.PI * 2 / N_SPINS) + 0.3;
-  spinTilt.push({ x: Math.cos(phi) * 0.22, y: Math.sin(phi) * 0.22 });
 }
+var speciesArrows = [0x2563eb, 0xea580c, 0x0d9488].map(function (c) {
+  var ar = makeArrow(c, 0.045, 0.14, 0.42); sys.add(ar); return ar;
+});
 var mArrow = makeArrow(0x1d4ed8, 0.056, 0.17, 0.5); sys.add(mArrow);
 var mLabel = makeLabel("M", "#1d4ed8", 0.62); sys.add(mLabel);
 var mxyArrow = makeArrow(0xf97316, 0.027, 0.088, 0.27); sys.add(mxyArrow);
@@ -7911,30 +8882,33 @@ var b1Arrow = makeArrow(0xef4444, 0.03, 0.1, 0.3);
 b1Arrow.userData.set({ x: 1, y: 0, z: 0 }, 1.75); b1Arrow.visible = false; sys.add(b1Arrow);
 var b1Label = makeLabel("B₁", "#ef4444", 0.66); b1Label.position.set(2.0, 0, 0.1); b1Label.visible = false; sys.add(b1Label);
 
+var trailPts = [], TRAIL_MAX = 1400, trailDirty = false;
 var trailGeo = new THREE.BufferGeometry();
 var trailAttr = new THREE.BufferAttribute(new Float32Array(TRAIL_MAX * 3), 3);
 trailGeo.setAttribute("position", trailAttr);
 var trailLine = new THREE.Line(trailGeo, new THREE.LineBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.85 }));
 trailLine.frustumCulled = false;
 sys.add(trailLine);
+function pushTrail() {
+  trailPts.push(M.x * SCALE * mScale, M.y * SCALE * mScale, 0.02);
+  if (trailPts.length > TRAIL_MAX * 3) trailPts.splice(0, trailPts.length - TRAIL_MAX * 3);
+  trailDirty = true;
+}
+function clearTrail() { trailPts = []; trailDirty = true; }
 function syncTrail() {
-  var n = trailPts.length / 3;
   for (var i = 0; i < trailPts.length; i++) trailAttr.array[i] = trailPts[i];
   trailAttr.needsUpdate = true;
-  trailGeo.setDrawRange(0, n);
+  trailGeo.setDrawRange(0, trailPts.length / 3);
 }
 
-/* ---------- camera (own orbit) ---------- */
+/* camera orbit */
 var camAz = -0.68, camEl = 0.42, camR = 8.8;
 var pointers = new Map(), pinchD = 0;
 var cvs = renderer.domElement;
 cvs.addEventListener("pointerdown", function (e) {
   cvs.setPointerCapture(e.pointerId);
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  if (pointers.size === 2) {
-    var p = Array.from(pointers.values());
-    pinchD = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
-  }
+  if (pointers.size === 2) { var p = Array.from(pointers.values()); pinchD = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); }
 });
 cvs.addEventListener("pointermove", function (e) {
   if (!pointers.has(e.pointerId)) return;
@@ -7958,24 +8932,10 @@ cvs.addEventListener("wheel", function (e) {
   e.preventDefault();
   camR = Math.max(5, Math.min(14, camR * (1 + e.deltaY * 0.001)));
 }, { passive: false });
-
-var fidCanvas = document.getElementById("fidCanvas");
-var specCanvas = document.getElementById("specCanvas");
-function resize() {
-  var w = stageWrap.clientWidth, h = stageWrap.clientHeight;
-  if (w === 0 || h === 0) return;
-  renderer.setSize(w, h);
-  camera.aspect = w / h; camera.updateProjectionMatrix();
-  sizeGraph(fidCanvas); sizeGraph(specCanvas);
-  drawFID(); drawSpecPlaceholder();
-}
-window.addEventListener("resize", resize);
-window.__basicResize = resize;
-/* no auto-rotation here either; entering the chapter resets the
-   camera to its front-facing start, dragging still orbits */
 window.__basicResetView = function () { camAz = -0.68; camEl = 0.42; camR = 8.8; };
 
-/* ---------- 2D graphs (FID / spectrum) ---------- */
+/* ---------- 2D graphs ---------- */
+var fidCanvas = $("fidCanvas"), compCanvas = $("compCanvas"), specCanvas = $("specCanvas");
 function sizeGraph(cv) {
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
   var w = cv.clientWidth, h = cv.clientHeight;
@@ -7988,92 +8948,122 @@ function graphCtx(cv) {
   ctx.setTransform(k, 0, 0, k, 0, 0);
   return ctx;
 }
-function drawFID() {
+function resize() {
+  var w = stageWrap.clientWidth, h = stageWrap.clientHeight;
+  if (w === 0 || h === 0) return;
+  renderer.setSize(w, h);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  [fidCanvas, compCanvas, specCanvas].forEach(sizeGraph);
+  drawCoil(); drawComp(); drawSpecPlaceholder();
+}
+window.addEventListener("resize", resize);
+window.__basicResize = resize;
+
+function drawCoil() {
   if (!fidCanvas.width) return;
-  var W = fidCanvas.clientWidth, H = fidCanvas.clientHeight;
+  var W = fidCanvas.clientWidth, Hh = fidCanvas.clientHeight;
   var ctx = graphCtx(fidCanvas);
-  ctx.clearRect(0, 0, W, H);
+  ctx.clearRect(0, 0, W, Hh);
   ctx.strokeStyle = "#e3eaf2"; ctx.lineWidth = 1;
-  for (var g = 1; g < 4; g++) {
-    ctx.beginPath(); ctx.moveTo(W * g / 4, 0); ctx.lineTo(W * g / 4, H); ctx.stroke();
-  }
-  ctx.strokeStyle = "#c3d0df"; ctx.lineWidth = 1;
-  ctx.beginPath(); ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.stroke();
-  var data = fidScroll, n = data.length;
-  if (n < 2) return;
-  var span = FS * 10;
-  ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 1.6; ctx.lineJoin = "round";
+  for (var g = 1; g < 4; g++) { ctx.beginPath(); ctx.moveTo(W * g / 4, 0); ctx.lineTo(W * g / 4, Hh); ctx.stroke(); }
+  ctx.strokeStyle = "#c3d0df";
+  ctx.beginPath(); ctx.moveTo(0, Hh / 2); ctx.lineTo(W, Hh / 2); ctx.stroke();
+  var data = coilScroll, n = data.length, span = FS * 10;
+  ctx.strokeStyle = "#b45309"; ctx.lineWidth = 1.7; ctx.lineJoin = "round";
   ctx.beginPath();
+  var pen = false;
   for (var i = 0; i < n; i++) {
+    if (!isFinite(data[i])) { pen = false; continue; }
     var x = W * (i - (span - n)) / span; if (x < 0) x = W * i / span;
-    var y = H / 2 - data[i] * H * 0.44;
-    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    var y = Hh / 2 - data[i] * Hh * 0.44;
+    if (!pen) { ctx.moveTo(x, y); pen = true; } else ctx.lineTo(x, y);
   }
   ctx.stroke();
+  if (pulse) {
+    ctx.fillStyle = "#b91c1c"; ctx.font = "700 11px 'Noto Sans JP', sans-serif";
+    ctx.textAlign = "right"; ctx.fillText("照射中（検出しない）", W - 8, 15);
+  }
+}
+function drawComp() {
+  if (!compCanvas.width || stage !== 6) return;
+  var W = compCanvas.clientWidth, Hh = compCanvas.clientHeight;
+  var ctx = graphCtx(compCanvas);
+  ctx.clearRect(0, 0, W, Hh);
+  var base = Hh - 18, top = 10, span = 12;
+  ctx.strokeStyle = "#c3d0df"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(8, base); ctx.lineTo(W - 8, base); ctx.stroke();
+  ctx.fillStyle = "#8fa1b5"; ctx.font = "500 10px 'IBM Plex Mono', monospace"; ctx.textAlign = "right";
+  ctx.fillText("パルス後 →", W - 8, Hh - 5);
+  if (compHist.length < 2) {
+    ctx.textAlign = "center"; ctx.fillStyle = "#a7b8cc";
+    ctx.font = "500 12px 'Noto Sans JP', sans-serif";
+    ctx.fillText("90°パルスを当てると記録が始まります", W / 2, Hh / 2);
+    return;
+  }
+  function line(key, color) {
+    ctx.strokeStyle = color; ctx.lineWidth = 1.8; ctx.beginPath();
+    compHist.forEach(function (p, i) {
+      var x = 8 + (W - 16) * Math.min(p.t, span) / span;
+      var y = base - Math.max(-0.2, Math.min(1.05, p[key])) * (base - top);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+  }
+  line("mz", "#1d4ed8"); line("mxy", "#ea580c");
 }
 var specData = null;
 function drawSpecPlaceholder() {
   if (!specCanvas.width || specData) return;
-  var W = specCanvas.clientWidth, H = specCanvas.clientHeight;
+  var W = specCanvas.clientWidth, Hh = specCanvas.clientHeight;
   var ctx = graphCtx(specCanvas);
-  ctx.clearRect(0, 0, W, H);
+  ctx.clearRect(0, 0, W, Hh);
   ctx.strokeStyle = "#c3d0df"; ctx.lineWidth = 1;
-  ctx.beginPath(); ctx.moveTo(10, H - 20); ctx.lineTo(W - 10, H - 20); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(10, Hh - 20); ctx.lineTo(W - 10, Hh - 20); ctx.stroke();
   ctx.fillStyle = "#a7b8cc"; ctx.font = "500 12.5px 'Noto Sans JP', sans-serif";
   ctx.textAlign = "center"; ctx.textBaseline = "middle";
-  ctx.fillText("スペクトル（未変換）", W / 2, H / 2 - 4);
-}
-function hideSpectrum() {
-  specData = null;
-  document.getElementById("specNums").style.display = "none";
-  drawSpecPlaceholder();
+  ctx.fillText("スペクトル（未変換）", W / 2, Hh / 2 - 4);
 }
 function drawSpectrum() {
   if (!specCanvas.width || !specData) return;
-  var W = specCanvas.clientWidth, H = specCanvas.clientHeight;
+  var W = specCanvas.clientWidth, Hh = specCanvas.clientHeight;
   var ctx = graphCtx(specCanvas);
-  var left = 12, right = W - 12, base = H - 20, top = 12, fMax = 8;
-  ctx.clearRect(0, 0, W, H);
-  var freqs = specData.freqs, mags = specData.mags;
-  var maxM = 0; for (var i = 0; i < mags.length; i++) if (mags[i] > maxM) maxM = mags[i];
+  var left = 12, right = W - 12, base = Hh - 20, top = 14, fMin = -0.2, fMax = 1.9;
+  ctx.clearRect(0, 0, W, Hh);
+  var freqs = specData.freqs, mags = specData.mags, maxM = 0;
+  mags.forEach(function (m) { if (m > maxM) maxM = m; });
   if (maxM <= 0) return;
-  function X(f) { return left + (right - left) * f / fMax; }
+  function X(f) { return left + (right - left) * (f - fMin) / (fMax - fMin); }
   function Y(m) { return base - (m / maxM) * (base - top); }
   ctx.strokeStyle = "#e3eaf2"; ctx.lineWidth = 1;
   ctx.fillStyle = "#8fa1b5"; ctx.font = "500 10px 'IBM Plex Mono', monospace";
-  ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
-  for (var f = 0; f <= fMax; f += 2) {
+  ctx.textAlign = "center";
+  for (var f = 0; f <= 1.75; f += 0.25) {
     ctx.beginPath(); ctx.moveTo(X(f), top); ctx.lineTo(X(f), base); ctx.stroke();
-    ctx.fillText(f + "", X(f), H - 6);
+    if (Math.abs(f * 2 - Math.round(f * 2)) < 1e-6) ctx.fillText(f.toFixed(1), X(f), Hh - 6);
   }
-  ctx.textAlign = "right";
-  ctx.fillText("Hz", right, top - 2);
-  ctx.strokeStyle = "#c3d0df"; ctx.lineWidth = 1;
+  ctx.textAlign = "right"; ctx.fillText("周波数（表示Hz）→", right, top - 3);
+  ctx.strokeStyle = "#c3d0df";
   ctx.beginPath(); ctx.moveTo(left, base); ctx.lineTo(right, base); ctx.stroke();
+  /* shade peak areas */
   ctx.beginPath();
   var started = false;
   for (var k = 0; k < freqs.length; k++) {
+    if (freqs[k] < fMin) continue;
     if (freqs[k] > fMax) break;
-    var px = X(freqs[k]), py = Y(mags[k]);
-    if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+    if (!started) { ctx.moveTo(X(freqs[k]), base); started = true; }
+    ctx.lineTo(X(freqs[k]), Y(mags[k]));
   }
-  ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 1.7; ctx.lineJoin = "round"; ctx.stroke();
-  var pkx = X(specData.peakF);
-  ctx.strokeStyle = "#f97316"; ctx.lineWidth = 1.2;
-  ctx.setLineDash([5, 4]);
-  ctx.beginPath(); ctx.moveTo(pkx, top); ctx.lineTo(pkx, base); ctx.stroke();
-  ctx.setLineDash([]);
-  if (specData.fwhm > 0) {
-    var pkMag = 0; for (var q = 0; q < mags.length; q++) if (Math.abs(freqs[q] - specData.peakF) < 0.06 && mags[q] > pkMag) pkMag = mags[q];
-    var hy = Y(pkMag * 0.5);
-    ctx.strokeStyle = "#f97316"; ctx.lineWidth = 2.4;
-    ctx.beginPath();
-    ctx.moveTo(X(Math.max(0, specData.peakF - specData.fwhm / 2)), hy);
-    ctx.lineTo(X(Math.min(fMax, specData.peakF + specData.fwhm / 2)), hy);
-    ctx.stroke();
+  ctx.lineTo(X(fMax), base); ctx.closePath();
+  ctx.fillStyle = "rgba(37,99,235,.13)"; ctx.fill();
+  ctx.beginPath(); started = false;
+  for (var k2 = 0; k2 < freqs.length; k2++) {
+    if (freqs[k2] < fMin) continue;
+    if (freqs[k2] > fMax) break;
+    if (!started) { ctx.moveTo(X(freqs[k2]), Y(mags[k2])); started = true; }
+    else ctx.lineTo(X(freqs[k2]), Y(mags[k2]));
   }
+  ctx.strokeStyle = "#1d4ed8"; ctx.lineWidth = 1.8; ctx.lineJoin = "round"; ctx.stroke();
 }
-
 function fftMag(re, im) {
   var n = re.length, i, j, len;
   for (i = 1, j = 0; i < n; i++) {
@@ -8103,18 +9093,10 @@ function fftMag(re, im) {
   for (i = 0; i < n / 2; i++) mags[i] = Math.hypot(re[i], im[i]);
   return mags;
 }
-function convertSpectrum() {
-  var msg = document.getElementById("specMsg");
+function convertSpectrum(silent) {
   var data = specBuf;
   if (data.length < FS * 0.8) {
-    msg.textContent = "FIDがまだ短すぎます。パルスを当てて、少し溜まってから変換してください。";
-    return;
-  }
-  var maxAbs = 0; for (var i = 0; i < data.length; i++) maxAbs = Math.max(maxAbs, Math.abs(data[i]));
-  if (maxAbs < 0.03) {
-    specData = null; drawSpecPlaceholder();
-    document.getElementById("specNums").style.display = "none";
-    msg.textContent = "横磁化がほぼ無いので、ピークは現れません（180°パルスの直後など）。90°パルスで試してみてください。";
+    if (!silent) $("specMsg").textContent = "FIDがまだ短すぎます。パルスを当てて、少し溜まってから変換してください。";
     return;
   }
   var N = 1024; while (N < data.length) N <<= 1; if (N > 8192) N = 8192;
@@ -8123,119 +9105,353 @@ function convertSpectrum() {
   var mags = fftMag(re, im);
   var df = FS / N, freqs = new Array(mags.length);
   for (var q = 0; q < mags.length; q++) freqs[q] = q * df;
-  var pk = -1, pkV = 0;
-  for (var p = 0; p < mags.length; p++) {
-    if (freqs[p] < 0.1 || freqs[p] > 8) continue;
-    if (mags[p] > pkV) { pkV = mags[p]; pk = p; }
-  }
-  function cross(from, dir) {
-    var half = pkV / 2, idx = from;
-    while (idx > 0 && idx < mags.length - 1 && mags[idx] > half) idx += dir;
-    var i2 = idx, i1 = idx - dir;
-    if (i1 < 0 || i2 < 0 || i1 >= mags.length || i2 >= mags.length) return freqs[idx] || 0;
-    var m1 = mags[i1], m2 = mags[i2];
-    if (m2 === m1) return freqs[i2];
-    var t = (half - m1) / (m2 - m1);
-    return freqs[i1] + t * (freqs[i2] - freqs[i1]);
-  }
-  var fL = cross(pk, -1), fR = cross(pk, 1);
-  var fwhm = Math.max(0, fR - fL);
-  specData = { freqs: freqs, mags: mags, peakF: freqs[pk], fwhm: fwhm };
-  document.getElementById("specPeak").textContent = freqs[pk].toFixed(2) + " Hz";
-  document.getElementById("specWidth").textContent = fwhm.toFixed(2) + " Hz";
-  document.getElementById("specNums").style.display = "flex";
-  msg.textContent = "FIDが長く生きるほどピークは細く、早く死ぬほど太くなります。T2を短くして、もう一度パルス→変換と比べてみてください。";
+  specData = { freqs: freqs, mags: mags };
   drawSpectrum();
+  if (!silent) $("specMsg").textContent = "ピークの位置＝回転の周波数、面積＝最初の横磁化（量）、太さ＝減衰の速さ。条件を1つずつ変えて、もう一度パルスから測り直してください。";
 }
+$("btnSpectrum").addEventListener("click", function () { convertSpectrum(false); });
 
-/* ---------- UI wiring ---------- */
-var $ = function (id) { return document.getElementById(id); };
-$("btn90").addEventListener("click", function () { startPulse(90); });
-$("btn180").addEventListener("click", function () { startPulse(180); });
-$("btnFlip").addEventListener("click", function () { startPulse(parseFloat($("flipSlider").value)); });
-$("flipSlider").addEventListener("input", function () { $("flipVal").textContent = this.value + "°"; });
-$("btnReset").addEventListener("click", resetSim);
-$("btnSpectrum").addEventListener("click", convertSpectrum);
+/* ---------- UI ---------- */
+var stepsNav = $("prSteps");
+STAGES.forEach(function (s, i) {
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "pr-step";
+  b.innerHTML = "<span class=\"n\">" + (i + 1) + "</span>" + s.short;
+  b.addEventListener("click", function () { setStage(i + 1); });
+  stepsNav.appendChild(b);
+});
+function setStage(n) {
+  stage = Math.max(1, Math.min(7, n));
+  specData = null;
+  resetStage();
+  resize();
+}
+function sliderRow(id, label, min, max, stepV, val, valText) {
+  return "<div class=\"slider-row\"><div class=\"slider-head\"><span class=\"lab\">" + label +
+    "</span><span class=\"val mono\" id=\"" + id + "Val\">" + valText + "</span></div>" +
+    "<input type=\"range\" id=\"" + id + "\" min=\"" + min + "\" max=\"" + max + "\" step=\"" + stepV +
+    "\" value=\"" + val + "\" aria-label=\"" + label + "\" /></div>";
+}
+function setPhaseChip(kind) {
+  var el = $("prPhaseChip");
+  if (!el) return;
+  el.className = "phase-chip" + (kind === "tx" ? " tx" : kind === "rx" ? " rx" : "");
+  el.textContent = kind === "tx" ? "照射中 ― 検出していない" : kind === "rx" ? "検出中 ― コイル信号を記録中" : "待機中 ― 熱平衡";
+}
+function buildControls() {
+  var c = $("prControls"), html = "";
+  if (stage === 1) {
+    html = "<div class=\"btn-row\"><button class=\"btn primary\" id=\"cB0\" type=\"button\">B₀をかける</button></div>" +
+      "<p class=\"mini-note\">核1個だけの絵です。磁場をかけると、傾いた矢印がどう動くか見てください。</p>";
+  } else if (stage === 2) {
+    html = sliderRow("cB0s", "B₀の強さ", 0.4, 2, 0.05, params.B0, "×" + params.B0.toFixed(2)) +
+      "<p class=\"mini-note\">ラーモア周波数（表示）：<span class=\"mono\" id=\"cLarmor\"></span>。強いほど偏りが増え、歳差も速くなります。</p>";
+  } else if (stage === 3) {
+    html = sliderRow("cAlign", "位相のそろい具合（思考実験）", 0, 100, 1, 0, "0%（ばらばら）") +
+      "<p class=\"mini-note\">熱平衡では0%です。手でそろえたら、横磁化とコイル信号がどうなるか確かめてください。</p>";
+  } else if (stage === 4) {
+    html = "<span class=\"phase-chip\" id=\"prPhaseChip\">待機中 ― 熱平衡</span>" +
+      "<div class=\"btn-row\"><button class=\"btn primary\" id=\"c90\" type=\"button\">90°パルス</button>" +
+      "<button class=\"btn\" id=\"c180\" type=\"button\">180°パルス</button></div>" +
+      sliderRow("cFlip", "フリップ角", 0, 180, 1, params.flip, params.flip + "°") +
+      "<div class=\"flip-apply\"><button class=\"btn\" id=\"cFlipBtn\" type=\"button\">その角度でパルス</button></div>" +
+      "<p class=\"mini-note\">照射時間と検出時間は別です。赤いB₁が出ている間が照射、消えてからが検出です。</p>";
+  } else if (stage === 5) {
+    html = "<span class=\"phase-chip\" id=\"prPhaseChip\">待機中 ― 熱平衡</span>" +
+      sliderRow("cRf", "RFのずれ（共鳴からの外れ）", -1.5, 1.5, 0.05, params.rfOffset, params.rfOffset.toFixed(2) + " Hz") +
+      "<div class=\"btn-row\"><button class=\"btn primary\" id=\"c90\" type=\"button\">90°パルス（公称）</button>" +
+      "<button class=\"btn\" id=\"cRf0\" type=\"button\">共鳴に戻す</button></div>" +
+      "<p class=\"sect-title\" style=\"margin-top:13px\">視点</p>" +
+      "<div class=\"segmented\" role=\"group\" aria-label=\"座標系の切替\">" +
+      "<button id=\"cLab\" type=\"button\" class=\"on\">実験室系</button>" +
+      "<button id=\"cRot\" type=\"button\">回転座標系</button></div>" +
+      "<p class=\"mini-note\">回転座標系は歳差と同じ速さで回る視点です。共鳴したB₁は止まって見えます。ずれると、倒れ方が崩れます。</p>";
+  } else if (stage === 6) {
+    html = "<span class=\"phase-chip\" id=\"prPhaseChip\">待機中 ― 熱平衡</span>" +
+      "<div class=\"btn-row\"><button class=\"btn primary\" id=\"c90\" type=\"button\">90°パルスで倒す</button></div>" +
+      "<p class=\"sect-title\" style=\"margin-top:13px\">緩和のモデル</p>" +
+      "<div class=\"segmented\" role=\"group\" aria-label=\"緩和のモデル\">" +
+      "<button data-relax=\"none\" type=\"button\">緩和なし</button>" +
+      "<button data-relax=\"t1\" type=\"button\">T1だけ</button>" +
+      "<button data-relax=\"t2\" type=\"button\">T2だけ</button>" +
+      "<button data-relax=\"both\" type=\"button\">両方</button></div>" +
+      sliderRow("cT1", "T1（縦緩和の速さ）", 0.5, 6, 0.1, params.T1, params.T1.toFixed(1) + " s") +
+      sliderRow("cT2", "T2（横緩和の速さ）", 0.2, 4, 0.1, params.T2, params.T2.toFixed(1) + " s") +
+      sliderRow("cInhom", "磁場の不均一さ（T2*の上乗せ）", 0, 1, 0.05, params.inhom, params.inhom.toFixed(2)) +
+      "<p class=\"mini-note\">不均一さを上げると、細い矢印が扇状に広がって横磁化が余分に速く消えます。これがT2*です。</p>";
+  } else if (stage === 7) {
+    html = "<span class=\"phase-chip\" id=\"prPhaseChip\">待機中 ― 熱平衡</span>" +
+      "<p class=\"sect-title\">水素の種類</p>" +
+      "<div class=\"segmented\" role=\"group\" aria-label=\"水素の種類の数\">" +
+      "<button data-sp=\"1\" type=\"button\">1種類</button>" +
+      "<button data-sp=\"2\" type=\"button\">2種類</button>" +
+      "<button data-sp=\"3\" type=\"button\">3種類</button></div>" +
+      sliderRow("cSep", "周波数の離れ具合", 0.15, 0.8, 0.01, params.sep, params.sep.toFixed(2) + " Hz") +
+      sliderRow("cRatio", "2番目の量の比", 0.2, 1.5, 0.05, params.ratio, "×" + params.ratio.toFixed(2)) +
+      sliderRow("cDecay", "減衰の速さ（T2）", 0.5, 5, 0.1, params.decayT2, params.decayT2.toFixed(1) + " s") +
+      "<div class=\"btn-row\" style=\"margin-top:4px\"><button class=\"btn primary\" id=\"c90\" type=\"button\">90°パルスで測る</button></div>" +
+      "<p class=\"mini-note\">条件を変えたら、パルスから測り直してください。FIDが溜まるとスペクトルも更新されます。</p>";
+  }
+  c.innerHTML = html;
 
+  function on(id, ev, fn) { var el = $(id); if (el) el.addEventListener(ev, fn); }
+  on("cB0", "click", function () {
+    params.b0on = !params.b0on;
+    this.textContent = params.b0on ? "B₀を切る" : "B₀をかける";
+    b0Arrow.visible = params.b0on; b0Label.visible = params.b0on;
+  });
+  on("cB0s", "input", function () {
+    params.B0 = parseFloat(this.value);
+    $("cB0sVal").textContent = "×" + params.B0.toFixed(2);
+    coneSpins(24, biasFrac(), 35); computeM();
+  });
+  on("cAlign", "input", function () {
+    params.align = parseFloat(this.value) / 100;
+    $("cAlignVal").textContent = this.value + "%" + (params.align === 0 ? "（ばらばら）" : params.align === 1 ? "（そろった）" : "");
+  });
+  on("c90", "click", function () {
+    if (stage === 5) { resetExcitation(); startPulse(90, params.rfOffset); }
+    else if (stage === 6 || stage === 7) { resetExcitation(); startPulse(90, 0); }
+    else startPulse(90, 0);
+  });
+  on("c180", "click", function () { startPulse(180, 0); });
+  on("cFlip", "input", function () {
+    params.flip = parseFloat(this.value);
+    $("cFlipVal").textContent = this.value + "°";
+  });
+  on("cFlipBtn", "click", function () { startPulse(params.flip, 0); });
+  on("cRf", "input", function () {
+    params.rfOffset = parseFloat(this.value);
+    $("cRfVal").textContent = params.rfOffset.toFixed(2) + " Hz";
+  });
+  on("cRf0", "click", function () {
+    params.rfOffset = 0;
+    $("cRf").value = 0; $("cRfVal").textContent = "0.00 Hz";
+  });
+  on("cLab", "click", function () { setFrame(false); });
+  on("cRot", "click", function () { setFrame(true); });
+  c.querySelectorAll("[data-relax]").forEach(function (b) {
+    b.classList.toggle("on", b.getAttribute("data-relax") === params.relaxMode);
+    b.addEventListener("click", function () {
+      params.relaxMode = b.getAttribute("data-relax");
+      c.querySelectorAll("[data-relax]").forEach(function (x) { x.classList.toggle("on", x === b); });
+    });
+  });
+  on("cT1", "input", function () { params.T1 = parseFloat(this.value); $("cT1Val").textContent = params.T1.toFixed(1) + " s"; });
+  on("cT2", "input", function () { params.T2 = parseFloat(this.value); $("cT2Val").textContent = params.T2.toFixed(1) + " s"; });
+  on("cInhom", "input", function () { params.inhom = parseFloat(this.value); $("cInhomVal").textContent = params.inhom.toFixed(2); });
+  c.querySelectorAll("[data-sp]").forEach(function (b) {
+    b.classList.toggle("on", parseInt(b.getAttribute("data-sp"), 10) === params.species);
+    b.addEventListener("click", function () {
+      params.species = parseInt(b.getAttribute("data-sp"), 10);
+      c.querySelectorAll("[data-sp]").forEach(function (x) { x.classList.toggle("on", x === b); });
+      resetExcitation();
+    });
+  });
+  on("cSep", "input", function () { params.sep = parseFloat(this.value); $("cSepVal").textContent = params.sep.toFixed(2) + " Hz"; resetExcitation(); });
+  on("cRatio", "input", function () { params.ratio = parseFloat(this.value); $("cRatioVal").textContent = "×" + params.ratio.toFixed(2); resetExcitation(); });
+  on("cDecay", "input", function () { params.decayT2 = parseFloat(this.value); $("cDecayVal").textContent = params.decayT2.toFixed(1) + " s"; });
+}
+function resetExcitation() {
+  /* back to thermal equilibrium so each measurement starts clean */
+  pulse = null; detecting = false; recordT = 0;
+  specBuf = []; compHist = []; clearTrail();
+  snapshots = []; snapIndex = -1; scrubbing = false;
+  if (stage === 7) setupSpecies();
+  else if (stage >= 4) equilibriumSpins(16);
+  computeM();
+  setPhaseChip("idle");
+  if (stage === 7) { specData = null; drawSpecPlaceholder(); }
+}
 function setFrame(rot) {
   labTarget = rot ? 0 : 1;
-  $("segLab").classList.toggle("on", !rot);
-  $("segRot").classList.toggle("on", rot);
-  $("frameChip").textContent = rot ? "回転座標系" : "実験室系";
+  var lab = $("cLab"), r = $("cRot");
+  if (lab) lab.classList.toggle("on", !rot);
+  if (r) r.classList.toggle("on", rot);
+  $("frameChip").textContent = rot ? "回転座標系（歳差と一緒に回る視点）" : "実験室系（装置から見た視点）";
   clearTrail();
 }
-$("segLab").addEventListener("click", function () { setFrame(false); });
-$("segRot").addEventListener("click", function () { setFrame(true); });
 
-function bindSlider(id, valId, fmt, apply) {
-  var el = $(id);
-  var show = function () { $(valId).textContent = fmt(parseFloat(el.value)); apply(parseFloat(el.value)); };
-  el.addEventListener("input", show); show();
+var LEGENDS = {
+  1: [["#7fb0ee", "核スピン1個（小さな磁石）"], ["#6b7280", "B₀ 静磁場"]],
+  2: [["#7fb0ee", "個々の核スピン"], ["#1d4ed8", "M 巨視的磁化（合計）"], ["#6b7280", "B₀ 静磁場"]],
+  3: [["#7fb0ee", "個々の核スピン"], ["#1d4ed8", "M 巨視的磁化"], ["#f97316", "横磁化 Mxy"], ["#b45309", "受信コイル"]],
+  4: [["#1d4ed8", "M 磁化"], ["#f97316", "横磁化の軌跡"], ["#ef4444", "B₁ RF磁場（照射中のみ）"], ["#b45309", "受信コイル"]],
+  5: [["#1d4ed8", "M 磁化"], ["#ef4444", "B₁ RF磁場（照射中のみ）"], ["#b45309", "受信コイル"]],
+  6: [["#7fb0ee", "個々の核スピン"], ["#1d4ed8", "M 磁化"], ["#f97316", "横磁化の軌跡"], ["#b45309", "受信コイル"]],
+  7: [["#2563eb", "水素の種類1"], ["#ea580c", "種類2"], ["#0d9488", "種類3"], ["#1d4ed8", "合計の磁化 M"], ["#b45309", "受信コイル"]]
+};
+function updateStageUI() {
+  var s = STAGES[stage - 1];
+  Array.prototype.forEach.call(stepsNav.children, function (b, i) {
+    b.classList.toggle("on", i === stage - 1);
+    if (i === stage - 1) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+  });
+  $("prQnum").textContent = "段階 " + stage + " / 7";
+  $("prQtitle").textContent = s.title;
+  $("prQbody").textContent = s.q;
+  $("prTry").textContent = s.try_;
+  $("prInsight").textContent = s.insight;
+  $("prNote").textContent = s.note;
+  $("prLegend").innerHTML = LEGENDS[stage].map(function (r) {
+    return "<div class=\"row\"><span class=\"dot\" style=\"background:" + r[0] + "\"></span>" + r[1] + "</div>";
+  }).join("");
+  $("prReadouts").hidden = stage === 1;
+  $("roMxy").hidden = stage < 3;
+  $("roMmag").hidden = stage < 6;
+  $("prPop").hidden = stage !== 2;
+  $("prCoilBox").hidden = stage < 3;
+  $("prCompBox").hidden = stage !== 6;
+  $("prSpecBox").hidden = stage !== 7;
+  $("prCoilLab").textContent = stage === 7 ? "受信コイルの出力信号（FID）" : "受信コイルの出力信号";
+  $("frameChip").textContent = "実験室系（装置から見た視点）";
+  b0Arrow.visible = stage !== 1; b0Label.visible = stage !== 1;
+  coilGroup.visible = stage >= 3;
+  $("prPrev").disabled = stage === 1;
+  $("prNext").disabled = stage === 7;
+  $("prNext").textContent = stage === 7 ? "最後の段階です" : "次の疑問 →";
+  buildControls();
+  setPhaseChip("idle");
+  lastStatus = "";
 }
-bindSlider("t1Slider", "t1Val", function (v) { return v.toFixed(1) + " s"; }, function (v) { params.T1 = v; });
-bindSlider("t2Slider", "t2Val", function (v) { return v.toFixed(1) + " s"; }, function (v) { params.T2 = v; });
-bindSlider("b0Slider", "b0Val", function (v) { return "×" + v.toFixed(2); }, function (v) {
-  params.B0 = v;
-  $("larmorVal").textContent = (1.0 * v).toFixed(2) + " Hz";
+$("prPrev").addEventListener("click", function () { setStage(stage - 1); });
+$("prNext").addEventListener("click", function () { setStage(stage + 1); });
+$("prReset").addEventListener("click", function () { specData = null; resetStage(); resize(); });
+$("prPause").addEventListener("click", function () {
+  paused = !paused;
+  if (!paused && scrubbing) {
+    /* resume from the scrubbed point: discard the recorded future */
+    snapshots.length = snapIndex + 1;
+    scrubbing = false;
+  }
+  this.textContent = paused ? "再開" : "一時停止";
+});
+$("prTime").addEventListener("input", function () {
+  var idx = parseInt(this.value, 10);
+  if (!snapshots[idx]) return;
+  scrubbing = true; paused = true;
+  $("prPause").textContent = "再開（ここから進める）";
+  snapIndex = idx;
+  var s = snapshots[idx];
+  simTime = s.t; phase = s.phase; thetaD = s.thetaD;
+  detecting = s.detecting; recordT = s.recordT;
+  s.spins.forEach(function (v, i) { if (spins[i]) { spins[i].x = v.x; spins[i].y = v.y; spins[i].z = v.z; } });
+  s.species.forEach(function (v, i) { if (species[i]) { species[i].x = v.x; species[i].y = v.y; species[i].z = v.z; } });
+  coilScroll = s.coil.slice();
+  specBuf.length = Math.min(specBuf.length, s.specLen);
+  compHist.length = Math.min(compHist.length, s.compLen);
+  computeM(); clearTrail(); drawCoil(); if (stage === 6) drawComp();
+});
+$("prSpeed").addEventListener("input", function () {
+  speed = parseFloat(this.value);
+  $("prSpeedVal").textContent = "×" + speed.toFixed(1);
 });
 
-/* ---------- main loop ---------- */
-var statusEl = $("statusPill"), lastStatus = "";
+/* ---------- readouts & status ---------- */
+var lastStatus = "";
 function fmt2(v) { return v.toFixed(2).replace("-", "−"); }
 function updateReadouts() {
   var mxy = Math.hypot(M.x, M.y);
+  var mmag = Math.hypot(M.x, M.y, M.z);
   $("valMz").textContent = fmt2(M.z);
   $("valMxy").textContent = fmt2(mxy);
-  $("barMz").style.width = (Math.abs(M.z) * 100) + "%";
-  $("barMxy").style.width = (mxy * 100) + "%";
+  $("valMmag").textContent = fmt2(mmag);
+  $("barMz").style.width = Math.min(100, Math.abs(M.z) * 100) + "%";
+  $("barMxy").style.width = Math.min(100, mxy * 100) + "%";
+  $("barMmag").style.width = Math.min(100, mmag * 100) + "%";
+  var ro = "";
+  if (stage === 2) {
+    var up = spins.filter(function (s) { return s.up; }).length;
+    $("popUpBar").style.width = (up / spins.length * 100) + "%";
+    $("popDownBar").style.width = ((spins.length - up) / spins.length * 100) + "%";
+    $("popUpVal").textContent = up + " / " + spins.length;
+    $("popDownVal").textContent = (spins.length - up) + " / " + spins.length;
+    var lam = $("cLarmor");
+    if (lam) lam.textContent = (0.85 * params.B0).toFixed(2) + " Hz";
+    ro = "横成分は打ち消し合い、Mzだけが偏りの分だけ残ります（Mの矢印は誇張表示）。";
+  } else if (stage === 3) {
+    ro = params.align < 0.05
+      ? "個々は回っているのに、横磁化はほぼゼロ。コイル信号もゼロです。"
+      : "位相がそろうほど横磁化が残り、コイル信号が現れます。";
+  } else if (stage === 5) {
+    ro = "RFのずれ " + params.rfOffset.toFixed(2) + " Hz ／ 核の周波数（表示）" + (0.85 * params.B0).toFixed(2) +
+      " Hz。信号の周波数は核の周波数で、RFでは決まりません。";
+  } else if (stage === 6) {
+    ro = "いまのモデル：" + { none: "緩和なし", t1: "T1だけ", t2: "T2だけ", both: "T1とT2の両方" }[params.relaxMode] +
+      (params.inhom > 0 ? "＋磁場の不均一さ " + params.inhom.toFixed(2) + "（T2*）" : "") +
+      "。|M|が変わることに注目してください。";
+  } else if (stage === 7) {
+    ro = species.map(function (s, i) {
+      return "種類" + (i + 1) + "：" + s.f.toFixed(2) + " Hz・量×" + s.amt.toFixed(2);
+    }).join("　／　");
+  }
+  if ($("prReadout").textContent !== ro) $("prReadout").textContent = ro;
+  var timeSlider = $("prTime");
+  timeSlider.max = Math.max(0, snapshots.length - 1);
+  if (!scrubbing) timeSlider.value = Math.max(0, snapIndex);
+  var t0 = snapshots.length ? snapshots[0].t : simTime;
+  $("prTimeVal").textContent = (simTime - t0).toFixed(1) + " s" + (scrubbing ? "（記録を見ています）" : "");
+
   var st;
-  if (pulse) st = "パルス照射中：MがB₁のまわりを回って倒れています。";
-  else if (mxy > 0.03 && labTarget === 1) st = "横磁化が歳差運動しながら、緩和で縮んでいきます。小さな矢印の扇の広がりが横磁化の減衰です。";
-  else if (mxy > 0.03) st = "回転座標系：歳差は止まって見えます。残るのは緩和のらせんだけです。";
-  else if (Math.abs(M.z - 1) > 0.03) st = "縦磁化がT1でゆっくり回復しています（Mz → 1）。";
-  else st = "熱平衡：MはB₀と平行で静止しています。何も起きていません。";
-  if (st !== lastStatus) { statusEl.textContent = st; lastStatus = st; }
+  if (pulse) st = "照射中：B₁のまわりを磁化が倒れています。この間、コイルでは検出していません。";
+  else if (stage === 1) st = params.b0on ? "歳差運動中：矢印はB₀のまわりを回り続けます（倒れ込みません）。" : "磁場なし：矢印は止まったままです。B₀をかけてみてください。";
+  else if (stage === 2) st = "熱平衡：個々は歳差していますが、合計のMは縦向きで静止しています。";
+  else if (stage === 3) st = mxy > 0.05 ? "横磁化が回り、コイルを通る磁束が変化して信号が出ています。" : "横磁化が打ち消し合い、コイル信号はゼロです。";
+  else if (detecting && mxy > 0.03) st = labTarget === 0
+    ? "回転座標系：歳差は止まって見えます。コイル信号は実験室系の回転から生まれています。"
+    : "検出中：横磁化が回り、コイル信号が出ています。";
+  else if (stage >= 4 && Math.abs(M.z - 1) > 0.05 && mxy <= 0.03) st = "横磁化はほぼありません。信号は出ません（180°パルスの直後など）。";
+  else st = "熱平衡：MはB₀と平行で静止しています。パルスを当ててみてください。";
+  if (st !== lastStatus) { $("statusPill").textContent = st; lastStatus = st; }
 }
 
+/* ---------- main loop ---------- */
 var lastT = performance.now(), acc = 0, frameCount = 0;
 function animate(now) {
   requestAnimationFrame(animate);
   var dt = Math.min((now - lastT) / 1000, 0.05); lastT = now;
-  if (document.getElementById("basicMode").hidden) return;
-  acc += dt;
-  while (acc >= H) { step(H); acc -= H; }
-
-  sys.rotation.z = thetaD;
-  for (var i = 0; i < N_SPINS; i++) {
-    var sp = spins[i];
-    var len = Math.hypot(sp.x, sp.y, sp.z) * SCALE * 0.94;
-    var disp = { x: sp.x + spinTilt[i].x, y: sp.y + spinTilt[i].y, z: sp.z };
-    spinArrows[i].userData.set(disp, len);
+  if ($("basicMode").hidden) return;
+  if (!paused) {
+    acc += dt * speed;
+    var guard = 0;
+    while (acc >= H && guard < 400) { step(H); acc -= H; guard++; }
+    if (guard >= 400) acc = 0;
   }
-  var mLen = Math.hypot(M.x, M.y, M.z) * SCALE;
-  mArrow.userData.set(M, mLen);
-  mLabel.position.set(M.x * SCALE + 0.3, M.y * SCALE, M.z * SCALE + 0.18);
-  var mxyLen = Math.hypot(M.x, M.y) * SCALE;
-  mxyArrow.userData.set({ x: M.x, y: M.y, z: 0 }, mxyLen);
+  sys.rotation.z = thetaD;
+  var showSpins = stage !== 7 && stage !== 4 && stage !== 5;
+  spinArrows.forEach(function (a, i) {
+    if (!showSpins || i >= spins.length) { a.visible = false; return; }
+    var s = spins[i];
+    var len = Math.hypot(s.x, s.y, s.z) * SCALE * (stage === 1 ? 1 : 0.82);
+    a.userData.set(s, len);
+  });
+  speciesArrows.forEach(function (a, i) {
+    if (stage !== 7 || i >= species.length) { a.visible = false; return; }
+    var s = species[i];
+    a.userData.set(s, Math.hypot(s.x, s.y, s.z) * SCALE * (0.55 + 0.45 * s.amt));
+  });
+  var mLen = Math.hypot(M.x, M.y, M.z) * SCALE * mScale;
+  if (stage === 1) { mArrow.visible = false; mLabel.visible = false; mxyArrow.visible = false; }
+  else {
+    mArrow.userData.set(M, mLen);
+    mLabel.visible = mLen > 0.1;
+    mLabel.position.set(M.x * SCALE * mScale + 0.3, M.y * SCALE * mScale, M.z * SCALE * mScale + 0.18);
+    mxyArrow.userData.set({ x: M.x, y: M.y, z: 0 }, Math.hypot(M.x, M.y) * SCALE * mScale);
+  }
   b1Arrow.visible = !!pulse; b1Label.visible = !!pulse;
+  coilMat.opacity = pulse ? 0.35 : 0.85;
   if (trailDirty) { syncTrail(); trailDirty = false; }
-
   var blend = 1 - labWeight;
   var r = camR - 0.55 * blend, el = camEl + 0.06 * blend;
-  camera.position.set(
-    r * Math.cos(el) * Math.cos(camAz),
-    r * Math.cos(el) * Math.sin(camAz),
-    r * Math.sin(el) + 0.35
-  );
+  camera.position.set(r * Math.cos(el) * Math.cos(camAz), r * Math.cos(el) * Math.sin(camAz), r * Math.sin(el) + 0.35);
   camera.lookAt(0, 0, 0.35);
   renderer.render(scene, camera);
-
   frameCount++;
-  if (frameCount % 3 === 0) { updateReadouts(); drawFID(); }
-  if (frameCount % 30 === 0 && specData) drawSpectrum();
+  if (frameCount % 3 === 0) { updateReadouts(); drawCoil(); if (stage === 6) drawComp(); }
+  if (stage === 7 && detecting && frameCount % 24 === 0 && specBuf.length > FS) convertSpectrum(true);
 }
+resetStage();
 resize();
-computeM();
 requestAnimationFrame(animate);
 })();
     </script>
@@ -9022,7 +10238,7 @@ function render() {
   $("exSubmitBtn").disabled = s.submitted || nPlaced < c.peaks.length;
   $("exSubmitBtn").textContent = s.submitted ? "答え合わせ済み"
     : (nPlaced < c.peaks.length ? "これで決定（あと" + (c.peaks.length - nPlaced) + "ピーク）" : "これで決定");
-  $("exNextBtn").textContent = cur < EX.length - 1 ? "次の化合物へ（" + EX[cur + 1].name + "）" : "基礎編へ";
+  $("exNextBtn").textContent = cur < EX.length - 1 ? "次の化合物へ（" + EX[cur + 1].name + "）" : "原理編へ";
   /* answers: correspondence and rationale, only after submitting;
      wrong placements are marked on the structure itself */
   $("exAnswers").hidden = !s.submitted;
@@ -9090,11 +10306,9 @@ function submitExercise(gaveUp) {
   if (s.submitted) return;
   if (!gaveUp && placedCount(s, c) < c.peaks.length) return;
   s.submitted = true;
-  var nOk = correctCount(s, c);
-  s.feedback = { type: nOk === c.peaks.length ? "good" : "bad",
-    msg: "提出しました。" + c.peaks.length + "ピーク中 " + nOk + "ピーク正解です。" +
-      (nOk === c.peaks.length ? "全部、構造式の部位に留まりました。"
-        : "間違えたピークは構造式の赤い×、正しい部位は輪郭のラベルで示しています。下の根拠と合わせて確かめてください。") };
+  /* no submission message: the structure marks and the answer
+     list below already show the result */
+  s.feedback = null;
   render();
 }
 
