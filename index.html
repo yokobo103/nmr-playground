@@ -165,6 +165,123 @@
       .deriv-field-title{ font-size:13px; font-weight:700; margin:0 0 2px; }
       .deriv-field svg{ display:block; width:100%; height:auto; max-height:215px; }
       .deriv-field-cap{ font-size:11.5px; color:var(--sub); line-height:1.6; margin:5px 0 0; }
+      /* chapter 1 summary diagram : read on its own, full width,
+         after the console. Same colour grammar as the chapter --
+         blue density = electron cloud, purple = induced field
+         strengthens, green = weakens, orange = the CH2 peak. */
+      .shift-sum{ max-width:1040px; margin:12px auto 0; padding:0 14px; }
+      .ss-inner{
+        background:rgba(255,255,255,.94); border:1px solid var(--panel-line,#c7d5e6);
+        border-radius:16px; padding:13px 16px 14px;
+        box-shadow:inset 0 4px 0 var(--accent,#2563eb), 0 7px 20px rgba(30,58,95,.07);
+      }
+      .ss-head{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 16px; }
+      .ss-head h2{ margin:0; font-size:17.5px; line-height:1.4; }
+      .ss-head p{ margin:0; font-size:13px; color:var(--sub); line-height:1.65; }
+      .ss-head p b{ color:var(--ink); }
+      .ss-effects{
+        display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+        gap:8px; align-items:stretch; margin-top:10px;
+      }
+      .ss-plus{ align-self:center; font-size:24px; font-weight:700; color:#475569; line-height:1; }
+      .ss-panel{ border-radius:13px; padding:10px 12px 11px; min-width:0; }
+      .ss-panel.elec{ background:#f5f9ff; border:1px solid #bfdbfe; }
+      .ss-panel.mag{ background:#fbfaff; border:1px solid #ddd6fe; }
+      .ss-panel h3{
+        margin:0; font-size:14.5px; line-height:1.45;
+        display:flex; flex-wrap:wrap; align-items:center; gap:3px 9px;
+      }
+      .ss-badge{
+        color:#fff; font-weight:700; font-size:12px; border-radius:999px;
+        padding:2px 11px; white-space:nowrap; line-height:1.6;
+      }
+      .ss-badge.elec{ background:#1d4ed8; }
+      .ss-badge.mag{ background:#334155; }
+      .ss-badge .lab-dot{ display:inline-block; width:8px; height:8px; border-radius:50%; margin-left:4px; vertical-align:1px; }
+      .ss-sub{ font-size:11.5px; font-weight:500; color:var(--sub); }
+      .ss-flow{ display:flex; align-items:stretch; gap:5px; margin-top:8px; }
+      .ss-chip{
+        flex:1 1 0; min-width:0; background:#fff; border:1px solid var(--line);
+        border-radius:10px; padding:6px 5px; text-align:center;
+        font-size:12.5px; font-weight:700; line-height:1.45;
+        display:flex; flex-direction:column; justify-content:center;
+      }
+      .ss-chip small{ display:block; font-size:10.5px; font-weight:500; color:var(--sub); line-height:1.45; margin-top:1px; }
+      .ss-chip.cloud-pale{ background:#eff6ff; border-color:#bfdbfe; }
+      .ss-chip.cloud-dense{ background:#dbeafe; border-color:#93c5fd; }
+      .ss-chip.ind-up{ background:#f5f3ff; border-color:#c4b5fd; }
+      .ss-chip.ind-down{ background:#ecfdf5; border-color:#a7f3d0; }
+      .ss-chip .k-up{ color:#6d28d9; }
+      .ss-chip .k-down{ color:#047857; }
+      .ss-chip.go{ background:#ea580c; border-color:#ea580c; color:#fff; font-size:14.5px; flex:0 0 74px; }
+      .ss-arrow{ align-self:center; color:#94a3b8; font-weight:700; font-size:14px; flex:none; }
+      .ss-total{
+        margin:10px auto 0; width:fit-content; max-width:100%; text-align:center;
+        background:var(--accent-soft,#e3edfd); border:1px solid var(--panel-line,#c7d5e6);
+        border-radius:999px; padding:6px 20px; font-size:14.5px; font-weight:700; line-height:1.55;
+      }
+      .ss-total .hl{ background:linear-gradient(transparent 55%, #fde68a 55%); padding:0 2px; }
+      .ss-axis{
+        margin-top:10px; background:#f8fafc; border:1px solid var(--line);
+        border-radius:13px; padding:8px 16px 6px;
+        display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:6px 16px; align-items:end;
+      }
+      .ss-ax-end{ text-align:center; padding-bottom:12px; }
+      .ss-ax-end .lr{ display:block; font-size:20px; font-weight:900; line-height:1.2; color:#c2410c; }
+      .ss-ax-end .ppm{ display:block; font-size:11.5px; font-weight:700; color:var(--sub); line-height:1.5; white-space:nowrap; }
+      .ss-ax-track{ position:relative; height:84px; border-bottom:2.5px solid #475569; }
+      .ss-ax-track .ax-head{ position:absolute; bottom:-11px; font-size:15px; font-weight:700; color:#475569; line-height:1; }
+      .ss-ax-track .ax-head.l{ left:-3px; }
+      .ss-ax-track .ax-head.r{ right:-3px; }
+      .ss-peak{ position:absolute; bottom:0; width:76px; height:54px; }
+      .ss-peak.p-left{ left:calc(23% - 38px); }
+      .ss-peak.p-right{ left:calc(77% - 38px); }
+      .ss-peak-lab{
+        position:absolute; bottom:58px; transform:translateX(-50%); white-space:nowrap;
+        background:#fff; border:1.5px solid #fdba74; color:#7c2d12; border-radius:999px;
+        padding:2px 12px; font-size:12.5px; font-weight:700; line-height:1.55;
+      }
+      .ss-peak-lab b{ color:#c2410c; }
+      .ss-peak-lab.l{ left:23%; }
+      .ss-peak-lab.r{ left:77%; }
+      .ss-ax-cap{
+        grid-column:1 / -1; margin:0; text-align:center;
+        font-size:11.5px; color:var(--sub); line-height:1.6;
+      }
+      .ss-concl{
+        margin:10px 0 0; text-align:center; background:#fff7ed; border:1.5px solid #fdba74;
+        border-radius:13px; padding:9px 16px 8px;
+        font-size:18.5px; font-weight:900; line-height:1.5;
+      }
+      .ss-concl .lr{ color:#c2410c; font-size:22px; }
+      .ss-concl small{ display:block; font-size:12.5px; font-weight:500; color:var(--sub); margin-top:2px; }
+      @media (max-width:920px){
+        .shift-sum{ padding:0 10px; }
+        .ss-effects{ grid-template-columns:1fr; }
+        .ss-plus{ justify-self:center; }
+        }
+      @media (max-width:640px){
+        .ss-inner{ padding:13px 12px 14px; border-radius:14px; }
+        .ss-head h2{ font-size:17px; }
+        .ss-panel{ padding:11px 10px 12px; }
+        .ss-panel h3{ font-size:14.5px; }
+        .ss-flow{ gap:4px; }
+        .ss-chip{ font-size:11.5px; padding:6px 3px; }
+        .ss-chip small{ font-size:9.5px; }
+        .ss-chip.go{ flex-basis:56px; font-size:13px; }
+        .ss-arrow{ font-size:12px; }
+        .ss-total{ font-size:14px; padding:7px 14px; border-radius:14px; }
+        .ss-axis{ padding:10px 8px 7px; gap:4px 8px; }
+        .ss-ax-end .lr{ font-size:19px; }
+        .ss-ax-end .ppm{ font-size:10px; }
+        .ss-ax-track{ height:76px; }
+        .ss-peak{ width:60px; height:46px; }
+        .ss-peak.p-left{ left:calc(23% - 30px); }
+        .ss-peak.p-right{ left:calc(77% - 30px); }
+        .ss-peak-lab{ bottom:50px; font-size:11px; padding:1px 8px; }
+        .ss-concl{ font-size:17px; }
+        .ss-concl .lr{ font-size:20px; }
+      }
       /* negative current effect (acetylene): hatched segment that
          is subtracted, not added */
       .contrib-bar .seg-curr.neg{
@@ -2257,7 +2374,11 @@
   
     <style>
       /* ---------- principle mode (原理編) ---------- */
-      #basicMode .pr-wrap{ max-width:1460px; margin:0 auto; }
+      #basicMode .pr-wrap{ max-width:1460px; margin:0 auto; padding-bottom:18px; }
+      #basicMode .pr-steps, #basicMode .pr-prop, #basicMode .pr-flow{ scroll-margin-top:12px; }
+      #basicMode .pr-prop-next-note{ margin:14px 0 8px; font-size:13px; line-height:1.7; color:var(--sub); }
+      #basicMode .pr-prop-nav{ display:flex; gap:9px; flex-wrap:wrap; }
+      #basicMode .pr-prop-nav .btn{ flex:1 1 220px; }
       #basicMode .pr-lead{
         margin:14px 14px 0; font-size:14.5px; line-height:1.7; color:var(--ink);
       }
@@ -2359,6 +2480,163 @@
       #basicMode .pr-flow-item b{ display:block; font-size:13px; line-height:1.45; color:var(--ink); }
       #basicMode .pr-flow-item p{ margin:2px 0 0; font-size:12px; line-height:1.6; color:var(--sub); }
       #basicMode .pr-flow-note{ margin:8px 0 0; font-size:11.5px; line-height:1.6; color:var(--sub); }
+      /* foundation after stage 1 (tiny magnet / precession), in two
+         parts sharing one
+         field slider: (1) field strength and precession frequency are
+         proportional, (2) ppm is that offset divided by the spectrometer
+         frequency, so the peak stays put -- and the low-field /
+         high-field names point the opposite way from the field the
+         hydrogen actually feels. */
+      #basicMode .pr-prop{
+        margin:10px 14px 0; padding:14px 16px 16px;
+        background:rgba(255,255,255,.92); border:1px solid var(--panel-line,#c7d5e6);
+        border-radius:14px;
+      }
+      #basicMode .pr-prop-kicker{ margin:0; font-size:11.5px; font-weight:700; color:var(--accent-deep); }
+      #basicMode .pr-prop-head h2{ margin:2px 0 4px; font-size:19px; line-height:1.45; }
+      #basicMode .pr-prop-head p{ margin:0; font-size:13px; line-height:1.7; color:var(--sub); }
+      #basicMode .pr-prop-head p b{ color:var(--ink); }
+      #basicMode .pr-prop-ctl{
+        margin-top:12px; border:1.5px solid #c9d9ee; background:#f7fafd;
+        border-radius:12px; padding:10px 14px 8px;
+      }
+      #basicMode .pr-prop-ctl .slider-head .lab{ font-size:14px; }
+      #basicMode .pr-prop-ctl .slider-head .val{ font-size:15px; font-weight:700; }
+      #basicMode .pr-prop-scale{
+        display:flex; justify-content:space-between; font-size:11px; color:var(--sub); margin-top:-3px;
+      }
+      #basicMode .pr-prop-presets{ display:flex; flex-wrap:wrap; gap:7px; margin-top:8px; }
+      #basicMode .pr-prop-presets button{
+        appearance:none; border:1.5px solid #c3d2e4; background:#fff; color:var(--ink);
+        border-radius:999px; padding:6px 14px; font:inherit; font-size:12.5px; font-weight:700;
+        cursor:pointer; min-height:36px;
+      }
+      #basicMode .pr-prop-presets button[aria-pressed="true"]{
+        background:var(--accent); border-color:var(--accent); color:#fff;
+      }
+      #basicMode .pr-prop-card{
+        margin-top:12px; border:1px solid var(--line); border-radius:12px;
+        background:#fbfcfe; padding:13px 15px 14px;
+      }
+      #basicMode .pr-prop-card h3{
+        margin:0 0 8px; font-size:15.5px; line-height:1.5;
+        display:flex; align-items:center; gap:9px; flex-wrap:wrap;
+      }
+      #basicMode .pr-prop-badge{
+        display:inline-flex; align-items:center; justify-content:center;
+        width:24px; height:24px; border-radius:50%; flex:none;
+        background:var(--accent); color:#fff; font-size:13px; font-weight:700;
+      }
+      #basicMode .pr-prop-cols{
+        display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+        gap:8px 26px; align-items:start;
+      }
+      #basicMode .pr-prop-text p{ margin:0; font-size:13.5px; line-height:1.8; }
+      #basicMode .pr-prop-text p b{ color:var(--accent-deep); }
+      #basicMode .pr-prop-try{
+        margin-top:9px !important; font-size:13px !important; font-weight:700; color:var(--accent-deep);
+        background:var(--accent-soft); border-radius:9px; padding:7px 10px; line-height:1.65 !important;
+      }
+      #basicMode .pr-prop-formula{
+        margin-top:10px; text-align:center; font-size:15px; font-weight:700;
+        background:#fff; border:1px solid #c9d9ee; border-radius:10px; padding:8px 10px; line-height:1.6;
+      }
+      #basicMode .pr-prop-formula .mono{ color:var(--accent-deep); }
+      #basicMode .pr-prop-formula small{ display:block; font-size:11.5px; font-weight:500; color:var(--sub); }
+      /* part 1 visual : spinning arrow + two bars growing together + wave */
+      #basicMode .pr-prop-viz{ display:grid; grid-template-columns:212px minmax(0,1fr); gap:6px 18px; align-items:center; }
+      #basicMode .pr-cone{ width:212px; height:auto; display:block; }
+      #basicMode .pr-rel{
+        display:flex; justify-content:space-between; align-items:baseline; gap:10px;
+        margin-top:12px; border-top:1px dashed var(--line); padding-top:9px;
+        font-size:12.5px; font-weight:700; color:var(--sub);
+      }
+      #basicMode .pr-rel .val{ font-size:21px; font-weight:900; color:#c2410c; white-space:nowrap; }
+      #basicMode .pr-why{ margin-top:10px; border-top:1px dashed var(--line); padding-top:8px; }
+      #basicMode .pr-why summary{ cursor:pointer; font-size:13px; font-weight:700; color:var(--accent-deep); }
+      #basicMode .pr-why p{ margin:7px 0 0; font-size:12.5px; line-height:1.75; color:var(--sub); }
+      #basicMode .pr-why .eq{
+        display:block; text-align:center; font-size:17px; font-weight:700; color:var(--ink);
+        margin:6px 0 2px; font-family:"IBM Plex Mono",ui-monospace,monospace;
+      }
+      #basicMode .pr-prop-bars{ min-width:0; }
+      #basicMode .pr-bar-row{ margin-bottom:11px; }
+      #basicMode .pr-bar-row:last-child{ margin-bottom:0; }
+      #basicMode .pr-bar-head{
+        display:flex; justify-content:space-between; align-items:baseline; gap:8px;
+        font-size:12.5px; font-weight:700; margin-bottom:3px;
+      }
+      #basicMode .pr-bar-head .val{ font-size:15px; color:var(--accent-deep); white-space:nowrap; }
+      #basicMode .pr-bar-track{ height:15px; background:#e8eef5; border-radius:8px; overflow:hidden; }
+      #basicMode .pr-bar-track > i{ display:block; height:100%; border-radius:8px; transition:width .18s ease; }
+      #basicMode .pr-bar-b0{ background:#1e40af; }
+      #basicMode .pr-bar-freq{ background:#ea580c; }
+      #basicMode .pr-prop-wave{ grid-column:1 / -1; }
+      #basicMode .pr-prop-wave svg{ display:block; width:100%; height:52px; }
+      #basicMode .pr-prop-cap{ margin:3px 0 0; font-size:11px; color:var(--sub); line-height:1.6; text-align:center; }
+      /* part 2 visual : ppm spectrum whose peak does not move */
+      #basicMode .pr-ppm-spec svg{ display:block; width:100%; height:auto; }
+      /* naming reversal : left = feels a stronger field */
+      #basicMode .pr-name{
+        margin-top:14px; border-top:1px dashed var(--line); padding-top:12px;
+      }
+      #basicMode .pr-name h4{ margin:0 0 8px; font-size:14px; line-height:1.55; }
+      #basicMode .pr-name-axis{
+        display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+        gap:10px; align-items:stretch;
+      }
+      #basicMode .pr-name-box{ border-radius:11px; padding:10px 13px; min-width:0; }
+      #basicMode .pr-name-box.low{ background:#fff7ed; border:1.5px solid #fdba74; }
+      #basicMode .pr-name-box.high{ background:#eff6ff; border:1.5px solid #93c5fd; text-align:center; }
+      #basicMode .pr-name-box.low{ text-align:center; }
+      #basicMode .pr-name-box .nm{ display:block; font-size:16px; font-weight:900; line-height:1.4; }
+      #basicMode .pr-name-box.low .nm{ color:#c2410c; }
+      #basicMode .pr-name-box.high .nm{ color:#1d4ed8; }
+      #basicMode .pr-name-box .where{ display:block; font-size:12px; font-weight:700; color:var(--sub); margin-top:1px; }
+      #basicMode .pr-name-box .feel{ display:block; font-size:14px; font-weight:700; line-height:1.55; margin-top:6px; }
+      #basicMode .pr-name-box .speed{ display:block; font-size:12.5px; color:var(--sub); line-height:1.55; }
+      #basicMode .pr-chain{ margin-top:7px; text-align:center; }
+      #basicMode .pr-chain .step{ display:block; font-size:14.5px; font-weight:700; line-height:1.5; }
+      #basicMode .pr-chain .step.big{ font-size:17px; font-weight:900; }
+      #basicMode .pr-chain .down{ display:block; font-size:12px; color:#94a3b8; line-height:1.35; }
+      #basicMode .pr-name-box.low .pr-chain .out{ color:#c2410c; }
+      #basicMode .pr-name-box.high .pr-chain .out{ color:#1d4ed8; }
+      #basicMode .pr-name-mid{
+        align-self:center; text-align:center; font-size:11.5px; font-weight:700;
+        color:var(--sub); line-height:1.7; white-space:nowrap;
+      }
+      #basicMode .pr-name-mid .arr{ display:block; font-size:17px; color:#94a3b8; letter-spacing:2px; }
+      #basicMode .pr-name-why{
+        display:grid; grid-template-columns:1fr 1fr; gap:6px 26px; margin-top:11px;
+      }
+      #basicMode .pr-name-why p{ margin:0; font-size:13px; line-height:1.8; }
+      #basicMode .pr-name-why p b{ color:var(--accent-deep); }
+      #basicMode .pr-name-concl{
+        margin:12px 0 0; text-align:center; background:#fff7ed; border:1.5px solid #fdba74;
+        border-radius:11px; padding:10px 14px; font-size:15.5px; font-weight:900; line-height:1.65;
+      }
+      #basicMode .pr-name-concl .l{ color:#c2410c; }
+      #basicMode .pr-name-concl .r{ color:#1d4ed8; }
+      #basicMode .pr-name-concl small{ display:block; font-size:12px; font-weight:500; color:var(--sub); }
+      @media (max-width:860px){
+        #basicMode .pr-prop-cols{ grid-template-columns:1fr; }
+        #basicMode .pr-name-why{ grid-template-columns:1fr; }
+      }
+      @media (max-width:640px){
+        #basicMode .pr-prop{ margin:8px 10px 0; padding:12px 12px 13px; }
+        #basicMode .pr-prop-head h2{ font-size:17px; }
+        #basicMode .pr-prop-viz{ grid-template-columns:158px minmax(0,1fr); gap:6px 12px; }
+        #basicMode .pr-cone{ width:158px; }
+        #basicMode .pr-name-axis{ gap:7px; }
+        #basicMode .pr-name-box{ padding:9px 10px; }
+        #basicMode .pr-name-box .nm{ font-size:14.5px; }
+        #basicMode .pr-name-box .feel{ font-size:13px; }
+        #basicMode .pr-name-mid{ font-size:10.5px; }
+        #basicMode .pr-name-concl{ font-size:14.5px; }
+        #basicMode .pr-prop-ctl .slider-head{ flex-direction:column; align-items:flex-start; gap:1px; }
+        #basicMode .pr-bar-head{ font-size:12px; }
+        #basicMode .pr-bar-head .val{ font-size:13.5px; }
+      }
       /* still-diagram view for stages 2-3 : grid of moments -> one M */
       #basicMode .pr-diagram{
         position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
@@ -3974,6 +4252,60 @@
       </div>
     </main>
 
+    <!-- chapter 1 summary diagram : two effects, one yardstick.
+         Read on its own at full width, after the console. -->
+    <section class="shift-sum" id="shiftSumCard" aria-label="化学シフトのまとめ図 ― 左に行くか右に行くか">
+      <div class="ss-inner">
+        <div class="ss-head">
+          <h2>まとめ図 ― 左に行く？　右に行く？</h2>
+          <p>理由は違っても、行き先は<b>「感じる磁場の強さ」</b>で決まります。</p>
+        </div>
+        <div class="ss-effects">
+          <div class="ss-panel elec">
+            <h3><span class="ss-badge elec">効果①</span>電子を引っ張る<span class="ss-sub">電子密度の変化</span></h3>
+            <div class="ss-flow">
+              <span class="ss-chip cloud-pale">電子密度が低い<small>雲が薄い・遮蔽が弱い</small></span><span class="ss-arrow" aria-hidden="true">→</span>
+              <span class="ss-chip">感じる磁場が<b>強い</b></span><span class="ss-arrow" aria-hidden="true">→</span>
+              <span class="ss-chip go">← 左へ</span>
+            </div>
+            <div class="ss-flow">
+              <span class="ss-chip cloud-dense">電子密度が高い<small>雲が厚い・遮蔽が強い</small></span><span class="ss-arrow" aria-hidden="true">→</span>
+              <span class="ss-chip">感じる磁場が<b>弱い</b></span><span class="ss-arrow" aria-hidden="true">→</span>
+              <span class="ss-chip go">右へ →</span>
+            </div>
+          </div>
+          <div class="ss-plus" aria-hidden="true">＋</div>
+          <div class="ss-panel mag">
+            <h3><span class="ss-badge mag">効果②<i class="lab-dot" style="background:#a78bfa"></i><i class="lab-dot" style="background:#34d399"></i></span>電子の流れがつくる磁場<span class="ss-sub">誘起磁場</span></h3>
+            <div class="ss-flow">
+              <span class="ss-chip ind-up">B₀と<span class="k-up">同じ向き</span>に重なる<small>紫の矢印</small></span><span class="ss-arrow" aria-hidden="true">→</span>
+              <span class="ss-chip">感じる磁場が<b>強い</b></span><span class="ss-arrow" aria-hidden="true">→</span>
+              <span class="ss-chip go">← 左へ</span>
+            </div>
+            <div class="ss-flow">
+              <span class="ss-chip ind-down">B₀と<span class="k-down">逆向き</span>に重なる<small>緑の矢印</small></span><span class="ss-arrow" aria-hidden="true">→</span>
+              <span class="ss-chip">感じる磁場が<b>弱い</b></span><span class="ss-arrow" aria-hidden="true">→</span>
+              <span class="ss-chip go">右へ →</span>
+            </div>
+          </div>
+        </div>
+        <p class="ss-total">2つの効果の<span class="hl">合計</span>で、CH₂が感じる磁場の強さが決まる</p>
+        <div class="ss-axis" role="img" aria-label="化学シフトの軸の図。感じる磁場が強いピークは左（ppmが大きく、低磁場側）に出て、弱いピークは右（ppmが小さく、高磁場側）に出る。ピークの位置は模式図">
+          <div class="ss-ax-end" aria-hidden="true"><span class="lr">左</span><span class="ppm">ppm 大<br>低磁場側</span></div>
+          <div class="ss-ax-track" aria-hidden="true">
+            <span class="ss-peak-lab l">感じる磁場が<b>強い</b></span>
+            <svg class="ss-peak p-left" viewBox="0 0 92 82"><path d="M4,82 Q30,82 38,34 Q43,6 46,6 Q49,6 54,34 Q62,82 88,82" fill="rgba(234,88,12,.13)" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"></path></svg>
+            <span class="ss-peak-lab r">感じる磁場が<b>弱い</b></span>
+            <svg class="ss-peak p-right" viewBox="0 0 92 82"><path d="M4,82 Q30,82 38,34 Q43,6 46,6 Q49,6 54,34 Q62,82 88,82" fill="rgba(234,88,12,.13)" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"></path></svg>
+            <span class="ax-head l">←</span><span class="ax-head r">→</span>
+          </div>
+          <div class="ss-ax-end" aria-hidden="true"><span class="lr">右</span><span class="ppm">ppm 小<br>高磁場側</span></div>
+          <p class="ss-ax-cap" aria-hidden="true">δ（ppm）― ピークの位置は模式図です</p>
+        </div>
+        <p class="ss-concl">感じる磁場が強いと<span class="lr">左</span>、弱いと<span class="lr">右</span><small>迷ったら、最後は「感じる磁場がどう変わるか」を見る</small></p>
+      </div>
+    </section>
+
     <!-- ======== EXERCISE MODE : assign the peaks ======== -->
     <main id="exerciseMode" hidden>
       <div class="ex-wrap">
@@ -4025,29 +4357,7 @@
     <!-- ======== PRINCIPLE MODE : from nucleus to peak, 7 questions ======== -->
     <div id="basicMode" hidden>
       <div class="pr-wrap">
-        <p class="pr-lead">貫く問い：<b>水素原子核の情報が、どうやってNMRスペクトルのピークになるのか？</b><br>400 MHzの水素を例にします。疑問を1つずつ、触って確かめながら進みます。1つの画面で扱う現象は、1つだけです。</p>
-        <section class="pr-flow" aria-label="400 MHzの水素の全体像">
-          <p class="pr-flow-title">全体像 ― 400 MHzの水素を例に <span>（下の7段階で1つずつ確かめます）</span></p>
-          <div class="pr-flow-row">
-            <div class="pr-flow-item">
-              <svg viewBox="0 0 46 38" aria-hidden="true"><line x1="23" y1="2" x2="23" y2="36" stroke="#94a3b8" stroke-width="1.4"/><ellipse cx="23" cy="10" rx="16" ry="5" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="17" y1="33" x2="36" y2="9" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/><polygon points="36,4 39,12 31,12" fill="#0d9488"/></svg>
-              <div><b>① 磁場に入れる</b><p>個々の核は400 MHzで回ります。ただし、合計の磁化には横向きの成分がありません。そのため、この状態では信号は測れません。</p></div>
-            </div>
-            <div class="pr-flow-item">
-              <svg viewBox="0 0 46 38" aria-hidden="true"><path d="M2,19 Q7,2 12,19 Q17,36 22,19 Q27,2 32,19 Q37,36 44,19" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linecap="round"/></svg>
-              <div><b>② 速さを合わせて倒す</b><p>水素の回る速さは400 MHzです。電波の振動の速さを、水素の回る速さに合わせます。2つの速さが合うと、磁化をよく倒せます。</p></div>
-            </div>
-            <div class="pr-flow-item">
-              <svg viewBox="0 0 46 38" aria-hidden="true"><line x1="13" y1="2" x2="13" y2="36" stroke="#94a3b8" stroke-width="1.4"/><ellipse cx="13" cy="20" rx="12" ry="5" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="13" y1="20" x2="25" y2="16" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/><polygon points="29,14 22,13 24,20" fill="#0d9488"/><ellipse cx="36" cy="19" rx="5" ry="14" fill="none" stroke="#b45309" stroke-width="1.8"/><ellipse cx="40" cy="19" rx="5" ry="14" fill="none" stroke="#b45309" stroke-width="1.8"/></svg>
-              <div><b>③ 電波を止めて測る</b><p>横に倒れた磁化は、400 MHzで回ります。受信コイルは、その回転による波を受け取ります。</p></div>
-            </div>
-            <div class="pr-flow-item">
-              <svg viewBox="0 0 46 38" aria-hidden="true"><line x1="2" y1="33" x2="44" y2="33" stroke="#94a3b8" stroke-width="1.4"/><path d="M4,33 L18,33 Q22,33 23,8 Q24,33 28,33 L42,33" fill="none" stroke="#0d9488" stroke-width="2.4" stroke-linecap="round"/></svg>
-              <div><b>④ 波から回る速さを取り出す</b><p>波の中から、磁化の回る速さを取り出します。取り出した速さのところに、ピークが見えます。</p></div>
-            </div>
-          </div>
-          <p class="pr-flow-note">実際の装置では、400 MHzそのものは表示しません。実際の装置では、基準の速さとの差を使って信号を処理します。その差をppmに換算して表示します。</p>
-        </section>
+        <p class="pr-lead">貫く問い：<b>水素原子核の情報が、どうやってNMRスペクトルのピークになるのか？</b><br>まず段階1で、小さな磁石である水素の核が、磁場の中で回る様子を見ます。次に、磁場と回る速さの比例と、ppmの意味を確かめます。そのあとは400 MHzの装置を例に、疑問を1つずつ、触って確かめながら進みます。1つの画面で扱う現象は、1つだけです。</p>
         <nav class="pr-steps" id="prSteps" aria-label="原理編の段階"></nav>
         <section class="card pr-qcard" aria-label="この段階の疑問">
           <p class="pr-qnum" id="prQnum"></p>
@@ -4130,6 +4440,173 @@
             </div>
           </aside>
         </div>
+        <section class="pr-prop" id="prProp" aria-label="段階1のあと ― 磁場と回る速さ、ppm、低磁場と高磁場の言葉">
+          <div class="pr-prop-head">
+            <p class="pr-prop-kicker">段階1「小さな磁石」のあとに ― 土台</p>
+            <h2>磁場が強いほど、水素は速く回る</h2>
+            <p>段階1で、矢印が磁場 B₀ のまわりを回る歳差運動を見ました。回る速さは、磁場の強さで決まります。ここでは、その関係を確かめます。スライダーで、装置の磁場の強さを変えてください。下の<b>①比例</b>と<b>②ppmと言葉</b>は、同じスライダーで一緒に変わります。</p>
+          </div>
+          <div class="pr-prop-ctl">
+            <div class="slider-head"><span class="lab">装置の磁場の強さ</span><span class="val mono" id="propFieldVal">約 9.4 テスラ（400 MHz装置）</span></div>
+            <input type="range" id="propField" min="100" max="900" step="10" value="400" aria-label="装置の磁場の強さ（水素の回る速さで100から900MHz）" />
+            <div class="pr-prop-scale" aria-hidden="true"><span>弱い（100 MHz）</span><span>強い（900 MHz）</span></div>
+            <div class="pr-prop-presets" role="group" aria-label="よくある装置の強さ">
+              <button type="button" data-mhz="200" aria-pressed="false">200 MHz</button>
+              <button type="button" data-mhz="400" aria-pressed="true">400 MHz</button>
+              <button type="button" data-mhz="600" aria-pressed="false">600 MHz</button>
+              <button type="button" data-mhz="900" aria-pressed="false">900 MHz</button>
+            </div>
+          </div>
+
+          <article class="pr-prop-card" aria-label="① 磁場と回る速さは比例する">
+            <h3><span class="pr-prop-badge">1</span>磁場と回る速さは比例する</h3>
+            <div class="pr-prop-cols">
+              <div class="pr-prop-text">
+                <p>水素の核は、磁場の中で回ります。回る速さは、磁場の強さで決まります。<b>磁場を2倍にすると、回る速さも2倍になります。</b>この関係を「比例」と言います。</p>
+                <p style="margin-top:7px">装置の名前は、この速さから来ています。「400 MHz装置」は、水素が400 MHzで回る装置です。そのためには、約9.4テスラの磁場が必要です。</p>
+                <p class="pr-prop-try">試す：スライダーを動かしてください。2本の棒が、同じ割合で伸び縮みします。</p>
+                <details class="pr-why">
+                  <summary>なぜ？（くわしく知りたい人へ）</summary>
+                  <p>回る速さを「ラーモア周波数」と呼びます。記号では ν（ニュー）と書きます。</p>
+                  <span class="eq">ν ＝ γB / 2π</span>
+                  <p>Bは磁場の強さです。γ（ガンマ）は、核の種類で決まる定数です。水素では、γ/2π が約42.6 MHz/テスラです。だから、回る速さ（MHz）＝約42.6×磁場（テスラ）になります。Bが2倍になれば、νも2倍になります。</p>
+                </details>
+              </div>
+              <div class="pr-prop-viz">
+                <svg class="pr-cone" id="propCone" viewBox="0 0 220 196" role="img" aria-label="磁場B0の矢印と、核スピンの歳差運動の円錐の模式図。磁場が強いほど、矢印の先が円錐の上を速く回る">
+                  <text x="35" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">磁場 B₀</text>
+                  <line x1="27" y1="152" x2="27" y2="42" stroke="#2563eb" stroke-width="2.6"></line>
+                  <path d="M27,32 L20,46 L34,46 z" fill="#2563eb"></path>
+                  <line x1="43" y1="152" x2="43" y2="42" stroke="#2563eb" stroke-width="2.6"></line>
+                  <path d="M43,32 L36,46 L50,46 z" fill="#2563eb"></path>
+                  <path d="M82,54 L140,160 L198,54 A58,16 0 0 1 82,54 z" fill="rgba(124,58,237,.07)"></path>
+                  <line x1="140" y1="24" x2="140" y2="172" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 5"></line>
+                  <ellipse cx="140" cy="54" rx="58" ry="16" fill="rgba(124,58,237,.08)" stroke="#8b5cf6" stroke-width="2.2"></ellipse>
+                  <line id="propSpinLine" x1="140" y1="160" x2="198" y2="54" stroke="#ea580c" stroke-width="3.6" stroke-linecap="round"></line>
+                  <polygon id="propSpinHead" points="198,42 189,56 204,58" fill="#ea580c"></polygon>
+                  <circle cx="140" cy="160" r="6" fill="#ea580c"></circle>
+                  <text x="204" y="122" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c2410c">核スピン</text>
+                  <text x="140" y="190" text-anchor="middle" font-size="11.5" fill="#64748b">歳差運動（模式図）</text>
+                </svg>
+                <div class="pr-prop-bars">
+                  <div class="pr-bar-row">
+                    <div class="pr-bar-head"><span>装置の磁場 B₀</span><span class="val mono" id="propTesla">約 9.4 テスラ</span></div>
+                    <div class="pr-bar-track"><i class="pr-bar-b0" id="propBarB0" style="width:44.4%"></i></div>
+                  </div>
+                  <div class="pr-bar-row">
+                    <div class="pr-bar-head"><span>水素の回る速さ</span><span class="val mono" id="propMHz">400 MHz</span></div>
+                    <div class="pr-bar-track"><i class="pr-bar-freq" id="propBarFreq" style="width:44.4%"></i></div>
+                  </div>
+                  <p class="pr-rel"><span>歳差運動の相対周波数<br><small>400 MHz装置を1.0倍として</small></span><span class="val mono" id="propRel">1.0 倍</span></p>
+                </div>
+                <div class="pr-prop-wave">
+                  <svg viewBox="0 0 520 56" aria-hidden="true">
+                    <line x1="4" y1="28" x2="516" y2="28" stroke="#cbd5e1" stroke-width="1.4"></line>
+                    <path id="propWave" d="" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round"></path>
+                  </svg>
+                  <p class="pr-prop-cap">波の細かさも、磁場に比例して変わります（模式図）。実際の回転はMHz級で、目には見えません。</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pr-prop-card" aria-label="② ppmは割合。低磁場と高磁場の言葉">
+            <h3><span class="pr-prop-badge">2</span>ppmは割合。だから位置は変わらない</h3>
+            <div class="pr-prop-cols">
+              <div class="pr-prop-text">
+                <p>ピークの位置は、基準からのずれで表します。ずれをHzで測ると、磁場が強いほど大きくなります。そこで、<b>ずれを装置の周波数で割ります。</b>割った割合がppmです。</p>
+                <p style="margin-top:7px">磁場を変えても、分子の環境は変わりません。だからppmの位置は、装置が違っても同じです。</p>
+                <p class="pr-prop-try">試す：スライダーを動かしてください。ピークは動きません。変わるのは、Hzで測ったずれだけです。</p>
+                <p class="pr-prop-formula"><span class="mono" id="propHz">1,460 Hz</span> ÷ <span class="mono" id="propMHz2">400 MHz</span> ＝ <span class="mono">3.65 ppm</span><small>CH₂の例です。磁場を変えても、答えはいつも3.65 ppmです</small></p>
+              </div>
+              <div class="pr-ppm-spec">
+                <svg viewBox="0 0 520 196" role="img" aria-label="ppmの軸の図。CH2のピークは3.65ppm、基準のTMSは0ppm。磁場を変えてもピークの位置は変わらず、基準からのずれをHzで測った数字だけが変わる">
+                  <line x1="159" y1="34" x2="480" y2="34" stroke="#64748b" stroke-width="1.8"></line>
+                  <line x1="159" y1="28" x2="159" y2="40" stroke="#64748b" stroke-width="1.8"></line>
+                  <line x1="480" y1="28" x2="480" y2="40" stroke="#64748b" stroke-width="1.8"></line>
+                  <text id="propOffsetLab" x="320" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">基準からのずれ 1,460 Hz</text>
+                  <line x1="159" y1="44" x2="159" y2="150" stroke="#fdba74" stroke-width="1.6" stroke-dasharray="4 4"></line>
+                  <line x1="480" y1="44" x2="480" y2="150" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="4 4"></line>
+                  <path d="M124,150 Q148,150 155,92 Q158,62 159,62 Q160,62 163,92 Q170,150 194,150" fill="rgba(234,88,12,.13)" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"></path>
+                  <path d="M452,150 Q472,150 477,104 Q479,82 480,82 Q481,82 483,104 Q488,150 508,150" fill="rgba(100,116,139,.12)" stroke="#64748b" stroke-width="2.6" stroke-linejoin="round"></path>
+                  <text x="159" y="54" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c2410c">CH₂の例 3.65 ppm</text>
+                  <text x="466" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#475569">基準 TMS 0 ppm</text>
+                  <line x1="36" y1="150" x2="508" y2="150" stroke="#475569" stroke-width="2.2"></line>
+                  <g font-size="12" fill="#64748b" text-anchor="middle">
+                    <text x="40" y="172">5</text><text x="128" y="172">4</text><text x="216" y="172">3</text>
+                    <text x="304" y="172">2</text><text x="392" y="172">1</text><text x="480" y="172">0 ppm</text>
+                  </g>
+                  <text x="272" y="192" text-anchor="middle" font-size="11.5" fill="#94a3b8">ピークの位置は模式図です。位置は溶媒などで少し動きます</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="pr-name">
+              <h4>②の続き ― 「低磁場」「高磁場」の言葉は、逆向きに聞こえる</h4>
+              <div class="pr-name-axis" role="img" aria-label="低磁場シフトと高磁場シフトの図。左の低磁場シフトはppmが大きく、感じる磁場は強い。右の高磁場シフトはppmが小さく、感じる磁場は弱い">
+                <div class="pr-name-box low">
+                  <span class="nm">低磁場シフト</span>
+                  <span class="where">ppm 大</span>
+                  <span class="pr-chain">
+                    <span class="step">感じる磁場が強い</span>
+                    <span class="down" aria-hidden="true">↓</span>
+                    <span class="step big">速く回る</span>
+                    <span class="down" aria-hidden="true">↓</span>
+                    <span class="step">周波数が高い</span>
+                    <span class="down" aria-hidden="true">↓</span>
+                    <span class="step big out">← 左に出る</span>
+                  </span>
+                </div>
+                <div class="pr-name-mid" aria-hidden="true"><span class="arr">← ─── →</span>ppm 大　　　ppm 小</div>
+                <div class="pr-name-box high">
+                  <span class="nm">高磁場シフト</span>
+                  <span class="where">ppm 小</span>
+                  <span class="pr-chain">
+                    <span class="step">感じる磁場が弱い</span>
+                    <span class="down" aria-hidden="true">↓</span>
+                    <span class="step big">ゆっくり回る</span>
+                    <span class="down" aria-hidden="true">↓</span>
+                    <span class="step">周波数が低い</span>
+                    <span class="down" aria-hidden="true">↓</span>
+                    <span class="step big out">右に出る →</span>
+                  </span>
+                </div>
+              </div>
+              <div class="pr-name-why">
+                <p><b>なぜ逆に聞こえるのか。</b>昔の装置は、電波の速さを固定していました。昔の装置は、磁場の強さを変えて共鳴を探していました。感じる磁場が強い水素は、装置の磁場を低くしても共鳴します。だから左は「低磁場側」と呼ばれました。感じる磁場が弱い水素は、装置の磁場を高くしないと共鳴しません。だから右は「高磁場側」と呼ばれました。</p>
+                <p><b>今の装置は違います。</b>今の装置は、磁場を固定しています。今の装置は、周波数の違いを見ています。だから言葉だけが、逆向きに聞こえます。言葉の由来は測定のやり方で、感じる磁場の強さではありません。</p>
+              </div>
+              <p class="pr-name-concl">読むときは、こう置き換えてください。<span class="l">感じる磁場が強い＝左・ppm大</span>。<span class="r">感じる磁場が弱い＝右・ppm小</span>。<small>第1章のまとめ図の結論は、この置き換えそのものです</small></p>
+            </div>
+          </article>
+          <p class="pr-prop-next-note">ここからは400 MHzの装置を例に、水素の核がたくさん集まったときの話に進みます。</p>
+          <div class="pr-prop-nav">
+            <button class="btn" id="prPropBack" type="button">← 段階1「小さな磁石」へ戻る</button>
+            <button class="btn primary" id="prPropNext" type="button">段階2「数が少し偏る」へ →</button>
+          </div>
+        </section>
+        <section class="pr-flow" id="prFlow" aria-label="400 MHzの水素の全体像">
+          <p class="pr-flow-title">全体像 ― 400 MHzの水素を例に <span>（7段階を1枚にまとめると、こうなります）</span></p>
+          <div class="pr-flow-row">
+            <div class="pr-flow-item">
+              <svg viewBox="0 0 46 38" aria-hidden="true"><line x1="23" y1="2" x2="23" y2="36" stroke="#94a3b8" stroke-width="1.4"/><ellipse cx="23" cy="10" rx="16" ry="5" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="17" y1="33" x2="36" y2="9" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/><polygon points="36,4 39,12 31,12" fill="#0d9488"/></svg>
+              <div><b>① 磁場に入れる</b><p>個々の核は400 MHzで回ります。ただし、合計の磁化には横向きの成分がありません。そのため、この状態では信号は測れません。</p></div>
+            </div>
+            <div class="pr-flow-item">
+              <svg viewBox="0 0 46 38" aria-hidden="true"><path d="M2,19 Q7,2 12,19 Q17,36 22,19 Q27,2 32,19 Q37,36 44,19" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linecap="round"/></svg>
+              <div><b>② 速さを合わせて倒す</b><p>水素の回る速さは400 MHzです。電波の振動の速さを、水素の回る速さに合わせます。2つの速さが合うと、磁化をよく倒せます。</p></div>
+            </div>
+            <div class="pr-flow-item">
+              <svg viewBox="0 0 46 38" aria-hidden="true"><line x1="13" y1="2" x2="13" y2="36" stroke="#94a3b8" stroke-width="1.4"/><ellipse cx="13" cy="20" rx="12" ry="5" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="13" y1="20" x2="25" y2="16" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/><polygon points="29,14 22,13 24,20" fill="#0d9488"/><ellipse cx="36" cy="19" rx="5" ry="14" fill="none" stroke="#b45309" stroke-width="1.8"/><ellipse cx="40" cy="19" rx="5" ry="14" fill="none" stroke="#b45309" stroke-width="1.8"/></svg>
+              <div><b>③ 電波を止めて測る</b><p>横に倒れた磁化は、400 MHzで回ります。受信コイルは、その回転による波を受け取ります。</p></div>
+            </div>
+            <div class="pr-flow-item">
+              <svg viewBox="0 0 46 38" aria-hidden="true"><line x1="2" y1="33" x2="44" y2="33" stroke="#94a3b8" stroke-width="1.4"/><path d="M4,33 L18,33 Q22,33 23,8 Q24,33 28,33 L42,33" fill="none" stroke="#0d9488" stroke-width="2.4" stroke-linecap="round"/></svg>
+              <div><b>④ 波から回る速さを取り出す</b><p>波の中から、磁化の回る速さを取り出します。取り出した速さのところに、ピークが見えます。</p></div>
+            </div>
+          </div>
+          <p class="pr-flow-note">実際の装置では、400 MHzそのものは表示しません。実際の装置では、基準の速さとの差を使って信号を処理します。上の②で見たように、その差をppmに換算して表示します。</p>
+        </section>
       </div>
     </div>
 
@@ -8424,7 +8901,7 @@ var ROOMS = {
   basic: {
     title: "原理編　ピークになるまで",
     takeaway: "水素の核の情報は、<b>数の偏り→縦向きの磁化→電波で横に倒す→受信コイルの波→回る速さを取り出す</b>という順番で、ピークになります。",
-    feature: "貫く問いは「水素原子核の情報が、どうやってNMRスペクトルのピークになるのか？」です。小さな磁石から始めて、数の偏り、測れない理由、電波で倒すこと、2つの速さを合わせること、磁化の戻り方、波からピークになることまで進みます。疑問を1つずつ、触って確かめます。",
+    feature: "貫く問いは「水素原子核の情報が、どうやってNMRスペクトルのピークになるのか？」です。まず小さな磁石である水素の核が磁場の中で回る様子を見て、次に磁場と回る速さの比例、ppmの意味、低磁場・高磁場の言葉を確かめます。そのあとは数の偏り、測れない理由、電波で倒すこと、2つの速さを合わせること、磁化の戻り方、波からピークになることまで進みます。疑問を1つずつ、触って確かめます。",
     canSay: "ピークの出どころが分かります。磁化の回る速さは、ピークの位置になります。水素の量は、ピークの面積になります。波の消え方は、ピークの太さになります。位置・面積・太さは、受信コイルの波の中に最初から入っていました。",
     nextQ: "この矢印は、実物の装置のどこにあるのだろう？",
     next: "device", nextLabel: "装置編　400 MHz装置の中身 へ"
@@ -8452,6 +8929,7 @@ function applyRoomVisibility() {
   $("shiftSeg").hidden = room !== "ch3";
   $("coupleRootCard").hidden = room !== "ch3";
   $("derivCard").hidden = room !== "ch1";
+  $("shiftSumCard").hidden = room !== "ch1";
   $("posOnlyNote").hidden = room !== "ch1";
   $("ringCard").hidden = room !== "ch4";
   document.querySelector(".spec-card").classList.toggle("tol-zoom", room === "ch4" || room === "ch5" || room === "ch6");
@@ -9021,7 +9499,7 @@ var STAGES = [
   { short: "小さな磁石", title: "核は小さな磁石？",
     q: "水素の原子核は、陽子1個です。この陽子は、小さな磁石のような性質を持っています。その磁石の向きを、ここでは矢印1本で表します。矢印は、少し傾けて描いています。磁場がないとき、矢印は止まったままです。では、装置が作る強い磁場 B₀ をかけると、矢印はどう動くでしょうか？",
     try_: "試す：「磁場 B₀ をかける」を押してください。矢印の先が、破線の円の上をどう動くか見てください。",
-    insight: "磁場 B₀ の中では、傾いた矢印は倒れ込みません。矢印は、コマの首振りのように、B₀ のまわりを回り続けます。この回り方を「歳差運動」と呼びます。矢印が回る速さは、B₀ の強さで決まります。この速さを「ラーモア周波数」と呼びます。400 MHzのNMRでは、水素の矢印が回る速さも400 MHzです。ここでは、回る様子が見えるように、矢印の回転を極端にゆっくりにしています。",
+    insight: "磁場 B₀ の中では、傾いた矢印は倒れ込みません。矢印は、コマの首振りのように、B₀ のまわりを回り続けます。この回り方を「歳差運動」と呼びます。矢印が回る速さは、B₀ の強さで決まります。この速さを「ラーモア周波数」と呼びます。400 MHzのNMRでは、水素の矢印が回る速さも400 MHzです。ここでは、回る様子が見えるように、矢印の回転を極端にゆっくりにしています。磁場を強くするとどれだけ速く回るかは、このあとの土台で確かめます。",
     note: "単純化の話です。矢印は、本物の核の姿ではありません。矢印は、磁石の向きを考えるための模式図です。本物の核スピンは、量子力学の対象です。そのため、本物の核の向きを、この矢印のように連続的に測ることはできません。" },
   { short: "数が少し偏る", title: "たくさん集まると、縦向きの磁化ができる？",
     q: "試料の中には、水素の原子核が膨大な数だけあります。磁場の中に入れると、水素の核は2つのエネルギー状態に分かれます。1つは、エネルギーの低い「上向き」の状態です。もう1つは、エネルギーの高い「下向き」の状態です。上向きの核の方が、下向きの核よりほんの少しだけ多くなります。左の格子は、個々の核を表す矢印です。個々の矢印は、回るタイミングがバラバラです。この回るタイミングを「位相」と呼びます。位相がバラバラなので、個々の矢印の横向きの成分は、互いに打ち消し合います。個々の矢印の縦向きの成分は、数の偏りの分だけ残ります。残った縦向きの成分の合計が、右の太い矢印です。この合計を「巨視的磁化 M」と呼びます。平たく言えば、巨視的磁化 M は「試料全体としての磁化」です。",
@@ -10068,14 +10546,35 @@ function updateStageUI() {
   b0Arrow.visible = stage !== 1; b0Label.visible = stage !== 1;
   coilGroup.visible = stage >= 3;
   $("prPrev").disabled = stage === 1;
-  $("prNext").disabled = stage === 7;
-  $("prNext").textContent = stage === 7 ? "最後の段階です" : "次の疑問 →";
+  $("prPrev").textContent = stage === 2 ? "← 磁場と回る速さへ戻る" : "← 前の疑問";
+  $("prNext").disabled = false;
+  $("prNext").textContent = stage === 1 ? "次：磁場と回る速さ（比例・ppm）→"
+    : stage === 7 ? "全体像で振り返る →" : "次の疑問 →";
   buildControls();
   setPhaseChip("idle");
   lastStatus = "";
 }
-$("prPrev").addEventListener("click", function () { setStage(stage - 1); });
-$("prNext").addEventListener("click", function () { setStage(stage + 1); });
+/* reading order: stage 1 (tiny magnet) -> foundation (field /
+   frequency proportionality and ppm, below the stage screen)
+   -> stages 2-7 -> overview strip at the bottom. The prev/next
+   buttons walk that order, scrolling to the sections between
+   stages instead of skipping them. */
+function prScrollTo(id) {
+  var el = $(id);
+  if (!el) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+}
+$("prPrev").addEventListener("click", function () {
+  if (stage === 2) prScrollTo("prProp"); else setStage(stage - 1);
+});
+$("prNext").addEventListener("click", function () {
+  if (stage === 1) prScrollTo("prProp");
+  else if (stage === 7) prScrollTo("prFlow");
+  else setStage(stage + 1);
+});
+$("prPropBack").addEventListener("click", function () { setStage(1); prScrollTo("prSteps"); });
+$("prPropNext").addEventListener("click", function () { setStage(2); prScrollTo("prSteps"); });
 $("prReset").addEventListener("click", function () { specData = null; resetStage(); resize(); });
 $("cConvert").addEventListener("click", function () { convertSpectrum(false); });
 $("prPause").addEventListener("click", function () {
@@ -10249,6 +10748,82 @@ function animate(now) {
   frameCount++;
   if (frameCount % 3 === 0) { updateReadouts(); drawCoil(); if (stage === 6) drawComp(); }
 }
+/* foundation after stage 1: one field slider drives both the
+   proportionality
+   picture and the ppm picture. Frequency (MHz) is the slider;
+   tesla = MHz / 42.577, and a 3.65 ppm offset is 3.65 x MHz Hz,
+   so dividing by the spectrometer frequency always returns 3.65. */
+(function () {
+  var slider = $("propField");
+  if (!slider) return;
+  var presets = document.querySelectorAll(".pr-prop-presets button");
+  function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function wavePath(mhz) {
+    var cycles = mhz / 100, d = "", x, y;
+    for (x = 4; x <= 516; x += 4) {
+      y = 28 - 19 * Math.sin((x - 4) / 512 * cycles * 2 * Math.PI);
+      d += (x === 4 ? "M" : "L") + x + "," + y.toFixed(1) + " ";
+    }
+    return d;
+  }
+  function update() {
+    var mhz = +slider.value;
+    var tesla = mhz / 42.577;
+    var hz = 3.65 * mhz;
+    var pct = (mhz / 900 * 100).toFixed(1) + "%";
+    $("propFieldVal").textContent = "約 " + tesla.toFixed(1) + " テスラ（" + mhz + " MHz装置）";
+    $("propTesla").textContent = "約 " + tesla.toFixed(1) + " テスラ";
+    $("propMHz").textContent = mhz + " MHz";
+    $("propMHz2").textContent = mhz + " MHz";
+    $("propHz").textContent = fmt(hz) + " Hz";
+    $("propOffsetLab").textContent = "基準からのずれ " + fmt(hz) + " Hz";
+    $("propBarB0").style.width = pct;
+    $("propBarFreq").style.width = pct;
+    $("propWave").setAttribute("d", wavePath(mhz));
+    curMHz = mhz;
+    var rel = mhz / 400;
+    $("propRel").textContent = (Math.round(rel * 100) % 10 === 0 ? rel.toFixed(1) : rel.toFixed(2)) + " 倍";
+    slider.setAttribute("aria-valuetext", "約" + tesla.toFixed(1) + "テスラ、水素の回る速さ" + mhz + "MHz");
+    presets.forEach(function (b) {
+      b.setAttribute("aria-pressed", +b.getAttribute("data-mhz") === mhz ? "true" : "false");
+    });
+  }
+  /* precession cone: the spin arrow's tip travels the ellipse,
+     faster as the field grows (one turn per 1.6 s at 400 MHz) */
+  var curMHz = 400, conePhase = -0.7, coneLast = null;
+  var spinLine = $("propSpinLine"), spinHead = $("propSpinHead");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function drawCone() {
+    var tipX = 140 + 58 * Math.cos(conePhase);
+    var tipY = 54 + 16 * Math.sin(conePhase);
+    var dx = tipX - 140, dy = tipY - 160;
+    var len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len;
+    var bx = tipX - ux * 13, by = tipY - uy * 13;
+    spinLine.setAttribute("x2", tipX.toFixed(1));
+    spinLine.setAttribute("y2", tipY.toFixed(1));
+    spinLine.setAttribute("opacity", Math.sin(conePhase) > 0 ? "1" : "0.55");
+    spinHead.setAttribute("points",
+      tipX.toFixed(1) + "," + tipY.toFixed(1) + " " +
+      (bx - uy * 6).toFixed(1) + "," + (by + ux * 6).toFixed(1) + " " +
+      (bx + uy * 6).toFixed(1) + "," + (by - ux * 6).toFixed(1));
+    spinHead.setAttribute("opacity", Math.sin(conePhase) > 0 ? "1" : "0.55");
+  }
+  function coneTick(ts) {
+    if (coneLast !== null && !reduceMotion && !$("basicMode").hidden) {
+      conePhase += (ts - coneLast) / 1000 * (curMHz / 400) * (2 * Math.PI / 1.6);
+      drawCone();
+    }
+    coneLast = ts;
+    requestAnimationFrame(coneTick);
+  }
+  drawCone();
+  requestAnimationFrame(coneTick);
+  slider.addEventListener("input", update);
+  presets.forEach(function (b) {
+    b.addEventListener("click", function () { slider.value = b.getAttribute("data-mhz"); update(); });
+  });
+  update();
+})();
 resetStage();
 resize();
 requestAnimationFrame(animate);
