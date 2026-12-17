@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
-    <title>NMRって何を見てる？ ― 化学シフトからカップリングまで、ピークの読み方</title>
+    <title>NMRって何を見てる？ ― イメージで感じるNMR</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
@@ -1046,7 +1046,7 @@
         margin:0 0 10px; font-size:12px; font-weight:700; letter-spacing:.14em; color:var(--sub);
       }
       #basicMode .readouts{ display:flex; flex-direction:column; gap:9px; margin-bottom:12px; }
-      #basicMode .ro{ display:grid; grid-template-columns:44px 1fr 58px; align-items:center; gap:9px; font-size:13px; }
+      #basicMode .ro{ display:grid; grid-template-columns:112px 1fr 58px; align-items:center; gap:9px; font-size:13px; }
       #basicMode .ro .name{ font-weight:700; }
       #basicMode .ro .val{ text-align:right; font-size:14px; }
       #basicMode .bar{ height:9px; background:#e8eef5; border-radius:99px; overflow:hidden; }
@@ -1058,6 +1058,8 @@
       #basicMode canvas.graph{ display:block; width:100%; height:112px; background:#fbfcfe; border:1px solid var(--line); border-radius:10px; }
       #basicMode canvas.graph.tall{ height:118px; }
       #basicMode .spec-msg{ font-size:12px; color:var(--sub); line-height:1.6; margin-top:7px; min-height:1.2em; }
+      #basicMode .convert-row{ margin-top:11px; }
+      #basicMode .convert-row .btn{ width:100%; padding:14px 12px; font-size:15.5px; border-radius:12px; }
       #basicMode .spec-nums{ display:flex; gap:16px; flex-wrap:wrap; margin-top:6px; font-size:13px; }
       #basicMode .spec-nums b{ font-weight:600; }
       #basicMode .spec-nums .k{ color:var(--sub); font-size:11.5px; margin-right:5px; }
@@ -2288,6 +2290,9 @@
       }
       #basicMode .pr-insight p{ margin:0; font-size:13.5px; line-height:1.75; }
       #basicMode .pr-note{ margin-top:8px !important; font-size:12px !important; color:var(--sub); line-height:1.65 !important; }
+      #basicMode .pr-why{ margin-top:10px; border-top:1px dashed var(--line); padding-top:8px; }
+      #basicMode .pr-why summary{ cursor:pointer; font-size:13px; font-weight:700; color:var(--accent-deep); }
+      #basicMode .pr-why p{ margin:7px 0 0; font-size:12.5px; line-height:1.7; color:var(--sub); }
       #basicMode .bar .mmag{ background:#7c3aed; }
       #basicMode .pop-row{
         display:grid; grid-template-columns:150px 1fr 64px; align-items:center; gap:9px;
@@ -2312,6 +2317,69 @@
       }
       #basicMode .phase-chip.tx{ background:#fee2e2; color:#b91c1c; }
       #basicMode .phase-chip.rx{ background:#dcfce7; color:#15803d; }
+      /* stage 5 : the two speeds being compared, side by side */
+      #basicMode .freq-cmp{
+        border:1px solid var(--line); border-radius:10px; background:#fbfcfe;
+        padding:10px 12px 9px; margin-bottom:13px;
+      }
+      #basicMode .freq-cmp-title{ margin:0 0 8px; font-size:13px; font-weight:800; }
+      #basicMode .freq-row{ margin-bottom:7px; }
+      #basicMode .freq-head{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+      #basicMode .freq-lab{ font-size:12.5px; font-weight:700; line-height:1.45; }
+      #basicMode .freq-lab.nuc{ color:var(--blue); }
+      #basicMode .freq-lab.rf{ color:#dc2626; }
+      #basicMode .freq-val{ font-size:14px; font-weight:700; white-space:nowrap; }
+      #basicMode .freq-row svg{ display:block; width:100%; height:32px; }
+      #basicMode .freq-verdict{
+        margin:8px 0 0; text-align:center; font-size:13px; font-weight:800;
+        border-radius:10px; padding:5px 10px; background:#e8eef5; color:var(--sub); line-height:1.5;
+      }
+      #basicMode .freq-verdict.ok{ background:#dcfce7; color:#15803d; }
+      #basicMode .freq-verdict.slight{ background:#fef3c7; color:#92400e; }
+      #basicMode .freq-verdict.off{ background:#fee2e2; color:#b91c1c; }
+      #basicMode .freq-cmp-cap{ margin:7px 0 0; font-size:11px; color:var(--sub); line-height:1.55; }
+      #basicMode .freq-scale{ display:grid; grid-template-columns:1fr auto 1fr; font-size:11px; color:var(--sub); margin-top:-4px; }
+      #basicMode .freq-scale span:last-child{ text-align:right; }
+      #basicMode .freq-scale span:nth-child(2){ font-weight:700; color:var(--blue); }
+      /* 400 MHz overview strip : the whole journey in four stills */
+      #basicMode .pr-flow{
+        margin:10px 14px 0; padding:11px 16px 9px;
+        background:rgba(255,255,255,.88); border:1px solid var(--panel-line,#c7d5e6);
+        border-radius:14px;
+      }
+      #basicMode .pr-flow-title{ margin:0 0 8px; font-size:13px; font-weight:800; color:var(--ink); }
+      #basicMode .pr-flow-title span{ font-weight:600; color:var(--sub); font-size:12px; }
+      #basicMode .pr-flow-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:0; }
+      #basicMode .pr-flow-item{ display:flex; gap:10px; align-items:flex-start; padding:2px 14px 2px 0; position:relative; }
+      #basicMode .pr-flow-item + .pr-flow-item{ padding-left:22px; }
+      #basicMode .pr-flow-item + .pr-flow-item::before{
+        content:"→"; position:absolute; left:2px; top:12px; color:#94a9c4; font-weight:700;
+      }
+      #basicMode .pr-flow-item svg{ flex:none; width:46px; height:38px; }
+      #basicMode .pr-flow-item b{ display:block; font-size:13px; line-height:1.45; color:var(--ink); }
+      #basicMode .pr-flow-item p{ margin:2px 0 0; font-size:12px; line-height:1.6; color:var(--sub); }
+      #basicMode .pr-flow-note{ margin:8px 0 0; font-size:11.5px; line-height:1.6; color:var(--sub); }
+      /* still-diagram view for stages 2-3 : grid of moments -> one M */
+      #basicMode .pr-diagram{
+        position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+        padding:10px 14px 72px;
+      }
+      #basicMode .pr-diagram[hidden]{ display:none; }
+      #basicMode .pr-diagram svg{ width:min(820px,100%); height:100%; max-height:560px; }
+      #basicMode .pr-diagram svg text, #basicMode .pr-energy svg text{ font-family:inherit; }
+      #basicMode .pr-energy svg{ display:block; width:100%; height:auto; background:#fbfcfe; border:1px solid var(--line); border-radius:10px; }
+      @media (max-width:920px){
+        #basicMode .pr-flow-row{ grid-template-columns:1fr 1fr; gap:10px 0; }
+        #basicMode .pr-flow-item:nth-child(3){ padding-left:0; }
+        #basicMode .pr-flow-item:nth-child(3)::before{ display:none; }
+      }
+      @media (max-width:640px){
+        #basicMode .pr-flow{ margin:8px 10px 0; padding:10px 12px 8px; }
+        #basicMode .pr-flow-item svg{ width:38px; height:32px; }
+        #basicMode .pr-flow-item b{ font-size:12px; }
+        #basicMode .pr-flow-item p{ font-size:11px; }
+        #basicMode .pr-diagram{ padding:6px 4px 84px; }
+      }
       @media (max-width:640px){
         #basicMode .pr-lead{ margin:10px 10px 0; font-size:13.5px; }
         #basicMode .pr-qcard{ margin:8px 10px 0; }
@@ -2345,6 +2413,7 @@
       body[data-room="adv"]{ --accent:#0d9488; --accent-deep:#0f766e; --accent-soft:#ddf3f0; --bg-tint:#e8f2f0; }
       body[data-room="ex"]{ --accent:#d97706; --accent-deep:#b45309; --accent-soft:#fdf0dd; --bg-tint:#f4efe6; }
       body[data-room="basic"]{ --accent:#1e40af; --accent-deep:#1e3a8a; --accent-soft:#e2e9fa; --bg-tint:#e9edf6; }
+      body[data-room="device"]{ --accent:#0e7490; --accent-deep:#155e75; --accent-soft:#dff3f8; --bg-tint:#e8f1f4; }
 
       body{
         background-color:var(--bg-tint);
@@ -2395,6 +2464,8 @@
       .doc-face{ position:relative; padding-right:158px; min-height:148px; }
       .doc-title{ font-weight:900; letter-spacing:.005em; }
       .doc-sub{ color:var(--accent-deep); }
+      .pc-note{ display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin:8px 0 0; font-size:12.5px; line-height:1.55; color:var(--sub); }
+      .pc-badge{ flex:none; border-radius:999px; padding:2px 10px; background:var(--accent); color:#fff; font-size:11.5px; font-weight:800; letter-spacing:.04em; }
       .route-lead b{
         background:linear-gradient(transparent 60%, var(--accent-soft) 60%);
         padding:0 2px;
@@ -2437,6 +2508,7 @@
       .room-btn[data-room="adv"]{ --rc:#0d9488; }
       .room-btn[data-room="ex"]{ --rc:#d97706; }
       .room-btn[data-room="basic"]{ --rc:#1e40af; }
+      .room-btn[data-room="device"]{ --rc:#0e7490; }
       .room-btn .rname{ display:flex; align-items:center; min-width:0; }
       .room-btn .rnum{
         display:inline-flex; align-items:center; justify-content:center; flex:none;
@@ -2479,6 +2551,7 @@
       body[data-room="adv"] .ps-method::before{ content:"METHOD · アドバンス編 OHとNH"; }
       body[data-room="ex"] .ps-method::before{ content:"METHOD · 演習編 帰属"; }
       body[data-room="basic"] .ps-method::before{ content:"METHOD · 原理編 ピークになるまで"; }
+      body[data-room="device"] .ps-method::before{ content:"METHOD · 装置編 400 MHz装置の中身"; }
       .ps-ppm{ display:inline-flex; align-items:center; gap:6px; color:#8aa3bf; }
       .ps-ppm i{
         display:block; width:96px; height:8px;
@@ -2588,6 +2661,7 @@
         body[data-room="adv"] .ps-method::before{ content:"アドバンス編"; }
         body[data-room="ex"] .ps-method::before{ content:"演習編"; }
         body[data-room="basic"] .ps-method::before{ content:"原理編"; }
+        body[data-room="device"] .ps-method::before{ content:"装置編"; }
         .room-feature{ border-left:0; padding-left:0; }
         .doc-sub{ font-size:11.5px; letter-spacing:-.2px; }
         .route-lead, .room-takeaway{ text-wrap:pretty; }
@@ -2601,6 +2675,80 @@
         .doc-title{ font-size:21px; }
         .fid-labs .fid-arrow{ display:none; }
       }
+
+      /* ---------- device mode (装置編) ---------- */
+      #deviceMode .dev-wrap{ max-width:1252px; margin:0 auto; padding:12px 14px 0; }
+      #deviceMode .dev-lead{ margin:2px 2px 12px; font-size:14.5px; line-height:1.75; }
+      #deviceMode .dev-lead b{ color:var(--accent-deep); }
+      #deviceMode .dev-grid{ display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); gap:14px; align-items:start; }
+      #deviceMode .dev-card{
+        background:rgba(255,255,255,.94); border:1px solid var(--panel-line); border-radius:16px;
+        padding:15px 16px; box-shadow:0 7px 20px rgba(30,58,95,.07);
+      }
+      #deviceMode .dev-card h2{ margin:0 0 8px; font-size:16px; line-height:1.45; }
+      #deviceMode .dev-card h2::before{
+        content:""; display:inline-block; width:9px; height:9px; border-radius:2.5px;
+        background:var(--accent); margin-right:8px;
+      }
+      #deviceMode .dev-fig{ padding:12px 10px 8px; }
+      #deviceMode .dev-svg{ display:block; width:100%; height:auto; }
+      #deviceMode .dev-svg text{ font-family:inherit; }
+      #deviceMode .dev-layer{ transition:opacity .45s ease; }
+      #deviceMode .dev-callout{ transition:opacity .45s ease; }
+      #deviceMode .dev-cap{ margin:4px 6px 6px; font-size:12px; line-height:1.65; color:var(--sub); }
+      #deviceMode .dev-steps{ display:flex; flex-wrap:wrap; gap:7px; margin:0 0 13px; }
+      #deviceMode .dev-step{
+        appearance:none; border:1px solid var(--panel-line); background:#fff; border-radius:999px;
+        padding:7px 13px; font:inherit; font-size:12.5px; font-weight:700; color:var(--sub);
+        cursor:pointer; min-height:38px;
+      }
+      #deviceMode .dev-step.on{ background:var(--accent); border-color:var(--accent); color:#fff; }
+      #deviceMode .dev-step:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+      #deviceMode .dev-now-lab{
+        display:inline-block; background:var(--accent-soft); color:var(--accent-deep);
+        border-radius:999px; padding:2px 11px; font-size:11.5px; font-weight:800; margin-bottom:7px;
+      }
+      #deviceMode .dev-now-title{ margin:0 0 7px; font-size:18px; line-height:1.45; }
+      #deviceMode .dev-now-body p{ margin:0 0 8px; font-size:13.5px; line-height:1.8; }
+      #deviceMode .dev-now-body p:last-child{ margin-bottom:0; }
+      #deviceMode .dev-look{
+        margin:12px 0 0; background:var(--accent-soft); border-radius:10px; padding:9px 12px;
+        font-size:13px; line-height:1.7; font-weight:700; color:var(--accent-deep);
+      }
+      #deviceMode .dev-side{ display:grid; gap:14px; }
+      #deviceMode .dev-temp{ display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:11px; }
+      #deviceMode .dev-temp div{ border:1px solid var(--line); border-radius:11px; padding:9px 11px; background:#fbfcfe; }
+      #deviceMode .dev-temp b{ display:block; font-size:13px; margin-bottom:2px; }
+      #deviceMode .dev-temp span{ display:block; font-size:12px; line-height:1.6; color:var(--sub); }
+      #deviceMode .dev-temp .t-he{ color:#0369a1; }
+      #deviceMode .dev-temp .t-n2{ color:#2563eb; }
+      #deviceMode .dev-qa{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+      #deviceMode .dev-qa .dev-card p{ margin:0 0 8px; font-size:13.5px; line-height:1.8; }
+      #deviceMode .dev-qa .dev-card p:last-child{ margin-bottom:0; }
+      #deviceMode .dev-flow{
+        margin-top:14px; display:flex; flex-wrap:wrap; align-items:stretch; gap:8px;
+      }
+      #deviceMode .dev-flow-item{
+        flex:1 1 150px; background:rgba(255,255,255,.94); border:1px solid var(--panel-line);
+        border-radius:12px; padding:10px 12px;
+      }
+      #deviceMode .dev-flow-item b{ display:block; font-size:13.5px; margin-bottom:3px; }
+      #deviceMode .dev-flow-item p{ margin:0; font-size:12px; line-height:1.65; color:var(--sub); }
+      #deviceMode .dev-flow-arrow{ align-self:center; color:#8aa3bf; font-weight:800; }
+      @media (max-width:920px){
+        #deviceMode .dev-grid{ grid-template-columns:1fr; }
+        #deviceMode .dev-qa{ grid-template-columns:1fr; }
+      }
+      @media (max-width:640px){
+        #deviceMode .dev-wrap{ padding:10px 10px 0; }
+        #deviceMode .dev-lead{ font-size:13.5px; }
+        #deviceMode .dev-card{ padding:12px; border-radius:13px; }
+        #deviceMode .dev-fig{ padding:8px 2px 4px; }
+        #deviceMode .dev-step{ font-size:12px; padding:6px 10px; min-height:36px; }
+        #deviceMode .dev-temp{ grid-template-columns:1fr; }
+        #deviceMode .dev-flow-arrow{ display:none; }
+        #deviceMode .dev-flow-item{ flex-basis:calc(50% - 4px); }
+      }
     </style>
   </head>
   <body data-room="ch1">
@@ -2610,7 +2758,8 @@
     <header class="doc-head">
       <div class="doc-face">
         <h1 class="doc-title">NMRって何を見てる？</h1>
-        <p class="doc-sub">化学シフトからカップリングまで、ピークの読み方</p>
+        <p class="doc-sub">イメージで感じるNMR</p>
+        <p class="pc-note"><span class="pc-badge">PC推奨</span><span>画面の広いPCで開くと、図と操作を並べて見られます。</span></p>
         <p class="route-lead">スペクトル1枚から分子を読むための順路です。<b>なぜ移動する？ 面積は何を表す？ なぜ分かれる？</b> の3つの問いを、エタノールとその仲間を追いながら順にたどり、最後は演習編で実際の化合物のピークを帰属します。</p>
         <svg class="bore" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
           <circle cx="76" cy="80" r="72" fill="none" stroke="#b9cbe2" stroke-width="1.6"/>
@@ -2680,6 +2829,10 @@
       <button class="room-btn" data-room="basic">
         <span class="rname"><span class="rnum">原</span>原理編 ― ピークになるまで</span>
         <span class="rq">核からピークまで、7つの疑問</span>
+      </button>
+      <button class="room-btn" data-room="device">
+        <span class="rname"><span class="rnum">装</span>装置編 ― 400 MHz装置の中身</span>
+        <span class="rq">磁石・コイル・ヘリウムの居場所</span>
       </button>
         </nav>
       </div>
@@ -3868,7 +4021,29 @@
     <!-- ======== PRINCIPLE MODE : from nucleus to peak, 7 questions ======== -->
     <div id="basicMode" hidden>
       <div class="pr-wrap">
-        <p class="pr-lead">貫く問い：<b>水素原子核の情報が、どうやってNMRスペクトルのピークになるのか？</b><br>疑問を1つずつ、触って確かめながら進みます。1画面で扱う現象は1つだけです。</p>
+        <p class="pr-lead">貫く問い：<b>水素原子核の情報が、どうやってNMRスペクトルのピークになるのか？</b><br>400 MHzの水素を例にします。疑問を1つずつ、触って確かめながら進みます。1つの画面で扱う現象は、1つだけです。</p>
+        <section class="pr-flow" aria-label="400 MHzの水素の全体像">
+          <p class="pr-flow-title">全体像 ― 400 MHzの水素を例に <span>（下の7段階で1つずつ確かめます）</span></p>
+          <div class="pr-flow-row">
+            <div class="pr-flow-item">
+              <svg viewBox="0 0 46 38" aria-hidden="true"><line x1="23" y1="2" x2="23" y2="36" stroke="#94a3b8" stroke-width="1.4"/><ellipse cx="23" cy="10" rx="16" ry="5" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="17" y1="33" x2="36" y2="9" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/><polygon points="36,4 39,12 31,12" fill="#0d9488"/></svg>
+              <div><b>① 磁場に入れる</b><p>個々の核は400 MHzで回ります。ただし、合計の磁化には横向きの成分がありません。そのため、この状態では信号は測れません。</p></div>
+            </div>
+            <div class="pr-flow-item">
+              <svg viewBox="0 0 46 38" aria-hidden="true"><path d="M2,19 Q7,2 12,19 Q17,36 22,19 Q27,2 32,19 Q37,36 44,19" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linecap="round"/></svg>
+              <div><b>② 速さを合わせて倒す</b><p>水素の回る速さは400 MHzです。電波の振動の速さを、水素の回る速さに合わせます。2つの速さが合うと、磁化をよく倒せます。</p></div>
+            </div>
+            <div class="pr-flow-item">
+              <svg viewBox="0 0 46 38" aria-hidden="true"><line x1="13" y1="2" x2="13" y2="36" stroke="#94a3b8" stroke-width="1.4"/><ellipse cx="13" cy="20" rx="12" ry="5" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="13" y1="20" x2="25" y2="16" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/><polygon points="29,14 22,13 24,20" fill="#0d9488"/><ellipse cx="36" cy="19" rx="5" ry="14" fill="none" stroke="#b45309" stroke-width="1.8"/><ellipse cx="40" cy="19" rx="5" ry="14" fill="none" stroke="#b45309" stroke-width="1.8"/></svg>
+              <div><b>③ 電波を止めて測る</b><p>横に倒れた磁化は、400 MHzで回ります。受信コイルは、その回転による波を受け取ります。</p></div>
+            </div>
+            <div class="pr-flow-item">
+              <svg viewBox="0 0 46 38" aria-hidden="true"><line x1="2" y1="33" x2="44" y2="33" stroke="#94a3b8" stroke-width="1.4"/><path d="M4,33 L18,33 Q22,33 23,8 Q24,33 28,33 L42,33" fill="none" stroke="#0d9488" stroke-width="2.4" stroke-linecap="round"/></svg>
+              <div><b>④ 波から回る速さを取り出す</b><p>波の中から、磁化の回る速さを取り出します。取り出した速さのところに、ピークが見えます。</p></div>
+            </div>
+          </div>
+          <p class="pr-flow-note">実際の装置では、400 MHzそのものは表示しません。実際の装置では、基準の速さとの差を使って信号を処理します。その差をppmに換算して表示します。</p>
+        </section>
         <nav class="pr-steps" id="prSteps" aria-label="原理編の段階"></nav>
         <section class="card pr-qcard" aria-label="この段階の疑問">
           <p class="pr-qnum" id="prQnum"></p>
@@ -3877,11 +4052,14 @@
           <p class="pr-try" id="prTry"></p>
             </section>
         <div class="layout">
-          <section class="stage-wrap" id="stageWrap" aria-label="核スピンと磁化の3D表示">
+          <section class="stage-wrap" id="stageWrap" aria-label="核スピンと磁化の表示">
+            <div class="pr-diagram" id="prDiagram" hidden>
+              <svg id="prDiagramSvg" viewBox="0 0 640 405" role="img" aria-label="個々の核を表す矢印を格子状に並べた模式図と、合計の磁化を表す太い矢印"></svg>
+            </div>
             <div class="overlay legend" id="prLegend"></div>
-            <div class="overlay frame-chip" id="frameChip">実験室系（装置から見た視点）</div>
+            <div class="overlay frame-chip" id="frameChip">装置から見た図</div>
             <div class="overlay status-pill" id="statusPill"></div>
-            <div class="overlay slow-note">※ 実際の歳差はMHzオーダーで目に見えません。ここでは動きが見える速さに落としたスロー表示です（数値も表示スケール）。矢印は古典ベクトルによる模式です。</div>
+            <div class="overlay slow-note">※ この図では、矢印の回転を極端にゆっくりにしています。実際の水素の回転は400 MHz級で、目には見えません。矢印は、磁石の向きを考えるための模式図です。</div>
           </section>
 
           <aside>
@@ -3906,28 +4084,28 @@
             <section class="card" aria-label="モニター">
               <h2>モニター ― 見る</h2>
               <div class="readouts" id="prReadouts">
-                <div class="ro" id="roMz"><span class="name">Mz</span><div class="bar"><i class="mz" id="barMz"></i></div><span class="val mono" id="valMz">0.00</span></div>
-                <div class="ro" id="roMxy"><span class="name">Mxy</span><div class="bar"><i class="mxy" id="barMxy"></i></div><span class="val mono" id="valMxy">0.00</span></div>
-                <div class="ro" id="roMmag"><span class="name">|M|</span><div class="bar"><i class="mmag" id="barMmag"></i></div><span class="val mono" id="valMmag">0.00</span></div>
+                <div class="ro" id="roMz"><span class="name">縦向きの成分</span><div class="bar"><i class="mz" id="barMz"></i></div><span class="val mono" id="valMz">0.00</span></div>
+                <div class="ro" id="roMxy"><span class="name">横向きの成分</span><div class="bar"><i class="mxy" id="barMxy"></i></div><span class="val mono" id="valMxy">0.00</span></div>
+                <div class="ro" id="roMmag"><span class="name">合計の矢印の長さ</span><div class="bar"><i class="mmag" id="barMmag"></i></div><span class="val mono" id="valMmag">0.00</span></div>
               </div>
-              <div id="prPop" hidden>
-                <div class="pop-row"><span class="pop-lab">上向き（低エネルギー）</span><div class="bar"><i class="pop-up" id="popUpBar"></i></div><span class="val mono" id="popUpVal"></span></div>
-                <div class="pop-row"><span class="pop-lab">下向き（高エネルギー）</span><div class="bar"><i class="pop-down" id="popDownBar"></i></div><span class="val mono" id="popDownVal"></span></div>
+              <div id="prEnergy" class="pr-energy" hidden>
+                <div class="graph-label"><span>エネルギー状態（模式図）</span><span class="hint">磁場をかけると、状態が2つに分かれます</span></div>
+                <svg id="prEnergySvg" viewBox="0 0 340 212" role="img" aria-label="磁場がないときは1つだったエネルギー状態が、磁場をかけるとエネルギーが高い状態と低い状態の2つに分かれる図"></svg>
+                <p class="spec-msg">400 MHz・室温付近では、100万個の水素の核に対して、上向きと下向きの数の差は約32個しかありません。この小さな数の偏りが、試料全体としての磁化を作ります。この試料全体としての磁化を「巨視的磁化 M」と呼びます。</p>
               </div>
               <div id="prCoilBox" hidden>
-                <div class="graph-label"><span id="prCoilLab">受信コイルの出力信号</span><span class="hint" id="prCoilHint">コイルを通る磁束の時間変化だけが見えます</span></div>
+                <div class="graph-label"><span id="prCoilLab">受信コイルの波</span><span class="hint" id="prCoilHint">受信コイルの軸は横向きです。軸を貫く磁場の変化だけを受け取ります</span></div>
                 <canvas class="graph" id="fidCanvas"></canvas>
               </div>
               <div id="prCompBox" hidden>
-                <div class="graph-label"><span>成分の時間変化</span><span class="hint">青＝Mz（縦）／橙＝Mxy（横）</span></div>
+                <div class="graph-label"><span>縦向きの成分と横向きの成分の移り変わり</span><span class="hint">青の線＝縦向きの成分（戻る）／橙の線＝横向きの成分（小さくなる）</span></div>
                 <canvas class="graph" id="compCanvas"></canvas>
               </div>
               <div id="prSpecBox" hidden>
-                <div style="margin-top:11px">
-                  <button class="btn primary" id="btnSpectrum" type="button" style="width:100%">フーリエ変換してスペクトルにする</button>
-                </div>
-                <canvas class="graph tall" id="specCanvas" style="margin-top:11px"></canvas>
-                <p class="spec-msg" id="specMsg">パルスを当てると、コイル信号（FID）が溜まって変換できます。</p>
+                <div class="convert-row"><button class="btn primary" id="cConvert" type="button">② 波の中から周波数を取り出す</button></div>
+                <div class="graph-label" style="margin-top:11px"><span>ピーク</span><span class="hint">波の速さのところに立ちます</span></div>
+                <canvas class="graph tall" id="specCanvas"></canvas>
+                <p class="spec-msg" id="specMsg">まだピークはありません。波を測ってから、「波の中から周波数を取り出す」を押してください。</p>
               </div>
               <p class="spec-msg" id="prReadout"></p>
             </section>
@@ -3936,6 +4114,10 @@
               <h2>気づき</h2>
               <p id="prInsight"></p>
               <p class="pr-note" id="prNote"></p>
+              <details class="pr-why" id="prWhy" hidden>
+                <summary>なぜ？（くわしく知りたい人へ）</summary>
+                <p id="prWhyBody"></p>
+              </details>
             </section>
 
             <div class="pr-nav">
@@ -3943,6 +4125,214 @@
               <button class="btn primary" id="prNext" type="button">次の疑問 →</button>
             </div>
           </aside>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ======== DEVICE MODE : inside a real 400 MHz magnet ======== -->
+    <div id="deviceMode" hidden>
+      <div class="dev-wrap">
+        <p class="dev-lead">原理編では、磁化の矢印を中心に見ました。装置編では、その矢印が実物のどこにあるかを見ます。題材は、よくある<b>400 MHzのNMR装置</b>です。400 MHzという名前は、この装置の中で水素が回る速さから来ています。水素が400 MHzで回るためには、約9.4テスラの強い磁場が必要です。</p>
+
+        <div class="dev-grid">
+          <section class="dev-card dev-fig" aria-label="400 MHz NMR装置の断面図">
+            <svg class="dev-svg" viewBox="0 0 760 760" role="img" aria-label="400 MHz NMR装置を縦に切った断面図。中心に縦の穴であるボアがあり、試料管が上から縦に差し込まれています。磁場B0も縦向きです。試料のところにあるプローブのコイルは、軸が横向きで、磁場B0と直角です。その外側にシムコイル、超伝導磁石のコイル、液体ヘリウムの容器、液体窒素の容器、真空のすき間、外側の壁が層になっています">
+              <defs>
+                <marker id="devArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#64748b"></path>
+                </marker>
+                <marker id="devArrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#0d9488"></path>
+                </marker>
+                <marker id="devArrowBrown" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#92400e"></path>
+                </marker>
+              </defs>
+
+              <!-- outer wall -->
+              <g class="dev-layer" data-layer="case">
+                <rect x="118" y="104" width="464" height="566" rx="58" fill="#dbe5ef" stroke="#7d93ad" stroke-width="3"></rect>
+                <rect x="176" y="670" width="52" height="34" rx="6" fill="#94a9c4"></rect>
+                <rect x="472" y="670" width="52" height="34" rx="6" fill="#94a9c4"></rect>
+                <text x="146" y="250" transform="rotate(-90 146 250)" text-anchor="middle" font-size="18" font-weight="700" fill="#52677f">外側の壁</text>
+              </g>
+
+              <!-- vacuum gap + liquid nitrogen vessel -->
+              <g class="dev-layer" data-layer="n2">
+                <rect x="146" y="132" width="408" height="510" rx="48" fill="#f8fafc" stroke="#b6c6d8" stroke-width="2" stroke-dasharray="7 6"></rect>
+                <text x="166" y="540" transform="rotate(-90 166 540)" text-anchor="middle" font-size="16" fill="#7d93ad">真空のすき間</text>
+                <rect x="184" y="158" width="332" height="458" rx="40" fill="#bfdbfe" stroke="#60a5fa" stroke-width="2.5"></rect>
+                <rect x="216" y="86" width="26" height="86" rx="8" fill="#bfdbfe" stroke="#60a5fa" stroke-width="2.5"></rect>
+                <rect x="208" y="72" width="42" height="20" rx="6" fill="#3b82f6"></rect>
+                <circle cx="212" cy="250" r="5" fill="#eff6ff"></circle><circle cx="222" cy="430" r="4" fill="#eff6ff"></circle>
+                <circle cx="492" cy="300" r="5" fill="#eff6ff"></circle><circle cx="484" cy="520" r="4" fill="#eff6ff"></circle>
+                <text x="205" y="320" transform="rotate(-90 205 320)" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">液体窒素</text>
+              </g>
+
+              <!-- liquid helium vessel -->
+              <g class="dev-layer" data-layer="he">
+                <rect x="226" y="198" width="248" height="378" rx="34" fill="#a5f3fc" stroke="#22b8cf" stroke-width="2.5"></rect>
+                <rect x="458" y="86" width="26" height="126" rx="8" fill="#a5f3fc" stroke="#22b8cf" stroke-width="2.5"></rect>
+                <rect x="450" y="72" width="42" height="20" rx="6" fill="#0891b2"></rect>
+                <circle cx="248" cy="280" r="5" fill="#ecfeff"></circle><circle cx="254" cy="470" r="4" fill="#ecfeff"></circle>
+                <circle cx="452" cy="360" r="5" fill="#ecfeff"></circle><circle cx="446" cy="520" r="4" fill="#ecfeff"></circle>
+                <text x="245" y="480" transform="rotate(-90 245 480)" text-anchor="middle" font-size="18" font-weight="700" fill="#155e75">液体ヘリウム</text>
+              </g>
+
+              <!-- superconducting magnet coil -->
+              <g class="dev-layer" data-layer="magnet">
+                <rect x="262" y="232" width="176" height="312" rx="24" fill="#fde68a" stroke="#d97706" stroke-width="2.5"></rect>
+                <g stroke="#d97706" stroke-width="2" opacity="0.55">
+                  <line x1="264" y1="264" x2="436" y2="264"></line><line x1="264" y1="296" x2="436" y2="296"></line>
+                  <line x1="264" y1="328" x2="436" y2="328"></line><line x1="264" y1="360" x2="436" y2="360"></line>
+                  <line x1="264" y1="392" x2="436" y2="392"></line><line x1="264" y1="424" x2="436" y2="424"></line>
+                  <line x1="264" y1="456" x2="436" y2="456"></line><line x1="264" y1="488" x2="436" y2="488"></line>
+                  <line x1="264" y1="520" x2="436" y2="520"></line>
+                </g>
+                <text x="284" y="390" transform="rotate(-90 284 390)" text-anchor="middle" font-size="17" font-weight="700" fill="#92400e">超伝導磁石のコイル</text>
+              </g>
+
+              <!-- bore + sample + probe : always visible -->
+              <g class="dev-layer" data-layer="center">
+                <rect x="308" y="62" width="84" height="648" rx="16" fill="#ffffff" stroke="#64748b" stroke-width="2.5"></rect>
+                <!-- B0 arrows inside the bore -->
+                <line x1="326" y1="300" x2="326" y2="196" stroke="#64748b" stroke-width="3" marker-end="url(#devArrow)"></line>
+                <line x1="374" y1="300" x2="374" y2="196" stroke="#64748b" stroke-width="3" marker-end="url(#devArrow)"></line>
+                
+                <!-- shim coils lining the bore -->
+                <g fill="#c4b5fd" stroke="#7c3aed" stroke-width="1.6">
+                  <rect x="311" y="318" width="15" height="34"></rect><rect x="311" y="356" width="15" height="34"></rect>
+                  <rect x="311" y="394" width="15" height="34"></rect><rect x="311" y="432" width="15" height="34"></rect>
+                  <rect x="311" y="470" width="15" height="34"></rect>
+                  <rect x="374" y="318" width="15" height="34"></rect><rect x="374" y="356" width="15" height="34"></rect>
+                  <rect x="374" y="394" width="15" height="34"></rect><rect x="374" y="432" width="15" height="34"></rect>
+                  <rect x="374" y="470" width="15" height="34"></rect>
+                </g>
+                <!-- sample tube, vertical, from the top -->
+                <rect x="336" y="34" width="28" height="452" rx="13" fill="#ffffff" stroke="#475569" stroke-width="2.4"></rect>
+                <path d="M338,386 L362,386 L362,472 Q362,484 350,484 Q338,484 338,472 Z" fill="#67e8f9" opacity="0.75"></path>
+                <rect x="333" y="18" width="34" height="24" rx="6" fill="#334155"></rect>
+                <text x="350" y="176" text-anchor="middle" font-size="19" font-weight="800" fill="#475569" stroke="#ffffff" stroke-width="5" paint-order="stroke">B₀ ↑</text>
+                <!-- spinner turbine near the top of the bore -->
+                <rect x="318" y="118" width="64" height="30" rx="9" fill="#f59e0b" stroke="#b45309" stroke-width="2"></rect>
+                <path d="M326,148 Q350,160 374,148" fill="none" stroke="#b45309" stroke-width="2.4"></path>
+                <!-- probe body from below -->
+                <rect x="322" y="512" width="56" height="198" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.4"></rect>
+                <line x1="350" y1="710" x2="350" y2="738" stroke="#0284c7" stroke-width="5" stroke-linecap="round"></line>
+                <!-- RF / receiver coil : same grammar as the principle chapter.
+                     Tall narrow turns offset sideways = coil axis horizontal,
+                     at right angles to B0. Not a solenoid wound along the tube. -->
+                <g fill="none" stroke="#b45309" stroke-width="3.2">
+                  <ellipse cx="338" cy="430" rx="17" ry="52"></ellipse>
+                  <ellipse cx="346" cy="430" rx="17" ry="52"></ellipse>
+                  <ellipse cx="354" cy="430" rx="17" ry="52"></ellipse>
+                  <ellipse cx="362" cy="430" rx="17" ry="52"></ellipse>
+                </g>
+                <!-- coil axis, horizontal : the flux through this axis is what is picked up -->
+                <line x1="316" y1="430" x2="384" y2="430" stroke="#92400e" stroke-width="2" stroke-dasharray="6 5" marker-start="url(#devArrowBrown)" marker-end="url(#devArrowBrown)"></line>
+                <!-- transverse magnetization rotating in the horizontal plane -->
+                <ellipse cx="350" cy="430" rx="34" ry="10" fill="none" stroke="#0d9488" stroke-width="2" stroke-dasharray="5 4"></ellipse>
+                <line x1="350" y1="430" x2="374" y2="437" stroke="#0d9488" stroke-width="4" stroke-linecap="round" marker-end="url(#devArrowTeal)"></line>
+                <circle cx="350" cy="430" r="4" fill="#0d9488"></circle>
+              </g>
+
+              <!-- callouts -->
+              <g font-size="17" font-weight="700" fill="#334155">
+                <g class="dev-callout" data-callout="n2">
+                  <line x1="229" y1="82" x2="150" y2="48" stroke="#94a9c4" stroke-width="1.8"></line>
+                  <text x="146" y="44" text-anchor="end">窒素の注入口</text>
+                </g>
+                <g class="dev-callout" data-callout="he">
+                  <line x1="471" y1="82" x2="548" y2="48" stroke="#94a9c4" stroke-width="1.8"></line>
+                  <text x="552" y="44">ヘリウムの注入口</text>
+                </g>
+                <g class="dev-callout" data-callout="center">
+                  <line x1="382" y1="133" x2="600" y2="133" stroke="#94a9c4" stroke-width="1.8"></line>
+                  <text x="606" y="140">スピナー</text>
+                  <line x1="364" y1="250" x2="600" y2="250" stroke="#94a9c4" stroke-width="1.8"></line>
+                  <text x="606" y="257">試料管（縦）</text>
+                  <line x1="389" y1="345" x2="600" y2="345" stroke="#94a9c4" stroke-width="1.8"></line>
+                  <text x="606" y="352">シムコイル</text>
+                  <line x1="378" y1="402" x2="600" y2="424" stroke="#94a9c4" stroke-width="1.8"></line>
+                  <text x="606" y="424">プローブのコイル</text>
+                  <text x="606" y="448" font-size="14" font-weight="500" fill="#64748b">軸は横向き（B₀と直角）</text>
+                  <line x1="378" y1="600" x2="600" y2="600" stroke="#94a9c4" stroke-width="1.8"></line>
+                  <text x="606" y="594">プローブ</text>
+                  <text x="606" y="618" font-size="14" font-weight="500" fill="#64748b">下から差し込む</text>
+                </g>
+              </g>
+            </svg>
+            <p class="dev-cap">縦に切った断面の模式図です。大きさの比は、見やすいように変えています。中心の縦の穴を「ボア」と呼びます。試料管はボアの上から、プローブはボアの下から差し込みます。茶色の輪がプローブのコイルで、破線の軸は横向きです。輪の形は、軸の向きが分かるように描いています。</p>
+          </section>
+
+          <div class="dev-side">
+            <section class="dev-card" aria-label="層を剥がして見る">
+              <h2>層を1つずつ剥がして見る</h2>
+              <div class="dev-steps" role="group" aria-label="剥がす層の選択">
+                <button class="dev-step on" data-step="0" type="button">全部見る</button>
+                <button class="dev-step" data-step="1" type="button">外側の壁を外す</button>
+                <button class="dev-step" data-step="2" type="button">窒素の層を外す</button>
+                <button class="dev-step" data-step="3" type="button">ヘリウムの容器を外す</button>
+                <button class="dev-step" data-step="4" type="button">中心だけ見る</button>
+              </div>
+              <span class="dev-now-lab" id="devNowLab">いま見ている層</span>
+              <h3 class="dev-now-title" id="devNowTitle"></h3>
+              <div class="dev-now-body" id="devNowBody"></div>
+              <p class="dev-look" id="devLook"></p>
+              <div class="dev-temp">
+                <div><b class="t-he">液体ヘリウム ― 約4 K</b><span>約 −269 ℃です。超伝導磁石のコイルを冷やします。</span></div>
+                <div><b class="t-n2">液体窒素 ― 約77 K</b><span>約 −196 ℃です。外側から入る熱を受け止めます。</span></div>
+              </div>
+            </section>
+
+            <section class="dev-card" aria-label="磁場と試料管の向き">
+              <h2>磁場も試料管も、縦です</h2>
+              <p>磁場B₀は、ボアに沿って縦向きです。試料管も、ボアに沿って縦向きです。試料は、磁石の中心に置かれます。磁石の中心は、磁場が一番そろっている場所です。</p>
+              <p>原理編の矢印で言うと、合計の磁化は最初、縦を向いています。電波で倒れた磁化は、横向きになって回ります。その回転を拾うコイルは、軸が横向きです。原理編の受信コイルと同じ向きで、磁場B₀とは直角です。</p>
+            </section>
+          </div>
+        </div>
+
+        <div class="dev-qa">
+          <section class="dev-card" aria-label="なぜヘリウムが必要か">
+            <h2>なぜヘリウムが必要？</h2>
+            <p>磁石のコイルは、超伝導の材料でできています。超伝導の材料は、十分に冷やすと電気抵抗がゼロになります。電気抵抗がゼロになると、電流は流れ続けます。電流が流れ続けるので、強い磁場が安定して出続けます。</p>
+            <p>ただし、コイルが温まると超伝導は止まります。超伝導が止まると、磁場も失われます。だから、コイルは液体ヘリウムの中で冷やし続けます。</p>
+            <p>液体窒素と真空のすき間は、熱の侵入を減らすための層です。熱の侵入が減ると、ヘリウムの減り方が遅くなります。それでもヘリウムは少しずつ蒸発するので、定期的に補充します。</p>
+          </section>
+
+          <section class="dev-card" aria-label="なぜ試料を上から入れるか">
+            <h2>なぜ試料は上から入れる？</h2>
+            <p>ボアは、磁石を縦に貫く穴です。試料管は、その穴の上から入れます。試料管はスピナーに取り付けられます。スピナーは、空気の力で試料管を支えます。</p>
+            <p>試料管は、空気に支えられてゆっくり下りていきます。試料管は、プローブの中で止まります。プローブは、ボアの下から差し込まれています。</p>
+            <p>測定中、スピナーは試料管を回し続けます。回す速さは、毎秒10〜20回ほどです。試料管を回すと、横方向の磁場のムラが平均化されます。</p>
+          </section>
+
+          <section class="dev-card" aria-label="コイルの向きと横磁化">
+            <h2>コイルの軸は横向きです</h2>
+            <p>プローブのコイルは、試料管に沿って縦に巻かれているのではありません。コイルの軸は横向きで、磁場B₀と直角です。原理編の受信コイルと同じ向きです。よくある形では、試料管の表面に沿う鞍（くら）のような形に巻かれています。図では、軸の向きが分かるように輪で描いています。</p>
+            <p>磁石のコイルとは向きが違います。磁石のコイルはボアを囲んで、縦向きの磁場B₀を作ります。プローブのコイルが作る電波の磁場は、横向きです。横向きの電波は、縦向きの磁化を横へ倒します。</p>
+            <p>電波を止めると、横に倒れた磁化が水平面で回ります。回る磁化は、横向きの軸に沿ってコイルを貫く磁場を、増えたり減ったりさせます。コイルは、その変化を電気の波として受け取ります。</p>
+            <p>縦向きの磁化だけでは、横向きの軸を貫く磁場はほとんど変化しません。だから、原理編で「縦向きの磁化は測れない」と言ったのです。測れるのは、横に倒れて回る磁化です。</p>
+          </section>
+
+          <section class="dev-card" aria-label="シムコイルの役目">
+            <h2>シムコイルは、磁場のムラを直します</h2>
+            <p>磁石の磁場には、場所による小さなムラがあります。磁場が場所で違うと、水素の回る速さも場所で違います。回る速さがばらつくと、ピークは太くなります。</p>
+            <p>シムコイルは、小さなコイルの集まりです。シムコイルは、弱い磁場を足してムラを打ち消します。ムラが減ると、ピークは細くなります。</p>
+            <p>ピークの細さは、磁場のそろい具合で決まります。装置の調整で「シムを合わせる」と言うのは、このムラ消しのことです。</p>
+          </section>
+        </div>
+
+        <div class="dev-flow" aria-label="信号の流れ">
+          <div class="dev-flow-item"><b>プローブのコイル</b><p>横に倒れた磁化の回転を、電気の波として受け取ります。</p></div>
+          <span class="dev-flow-arrow">→</span>
+          <div class="dev-flow-item"><b>増幅と記録</b><p>波はとても小さいので、増幅してから記録します。</p></div>
+          <span class="dev-flow-arrow">→</span>
+          <div class="dev-flow-item"><b>フーリエ変換</b><p>波の中から、磁化の回る速さを取り出します。</p></div>
+          <span class="dev-flow-arrow">→</span>
+          <div class="dev-flow-item"><b>スペクトル</b><p>回る速さのところに、ピークが見えます。</p></div>
         </div>
       </div>
     </div>
@@ -3987,6 +4377,7 @@
       <button class="room-btn" data-room="adv"><span class="rname">アドバンス編</span></button>
       <button class="room-btn" data-room="ex"><span class="rname">演習編</span></button>
       <button class="room-btn" data-room="basic"><span class="rname">原理編</span></button>
+      <button class="room-btn" data-room="device"><span class="rname">装置編</span></button>
     </nav>
 
     <footer><span class="foot-spec">¹H NMR · 400 MHz</span><span>© 2026 <a href="https://yokobo-ai-lab.vercel.app" target="_blank" rel="noopener">よこぼのAIラボ</a></span></footer>
@@ -8028,9 +8419,17 @@ var ROOMS = {
   },
   basic: {
     title: "原理編　ピークになるまで",
-    takeaway: "水素原子核の情報は、<b>偏り→縦磁化→パルスで横磁化→コイル信号（FID）→フーリエ変換</b>を経てピークになります。",
-    feature: "貫く問いは「水素原子核の情報が、どうやってNMRスペクトルのピークになるのか？」。小さな磁石、存在数の偏り、測れない理由、RFパルス、共鳴、緩和、ピークへの変換まで、疑問を1つずつ触って確かめます。",
-    canSay: "ピークの出どころが分かる ― 周波数が位置に、量が面積に、減衰の速さが線幅になる。位置・面積・割れ方はFIDの中に最初から入っていた。",
+    takeaway: "水素の核の情報は、<b>数の偏り→縦向きの磁化→電波で横に倒す→受信コイルの波→回る速さを取り出す</b>という順番で、ピークになります。",
+    feature: "貫く問いは「水素原子核の情報が、どうやってNMRスペクトルのピークになるのか？」です。小さな磁石から始めて、数の偏り、測れない理由、電波で倒すこと、2つの速さを合わせること、磁化の戻り方、波からピークになることまで進みます。疑問を1つずつ、触って確かめます。",
+    canSay: "ピークの出どころが分かります。磁化の回る速さは、ピークの位置になります。水素の量は、ピークの面積になります。波の消え方は、ピークの太さになります。位置・面積・太さは、受信コイルの波の中に最初から入っていました。",
+    nextQ: "この矢印は、実物の装置のどこにあるのだろう？",
+    next: "device", nextLabel: "装置編　400 MHz装置の中身 へ"
+  },
+  device: {
+    title: "装置編　400 MHz装置の中身",
+    takeaway: "試料管と磁場B₀は<b>縦</b>、プローブのコイルの軸は<b>横向き</b>で、横に倒れた磁化の回転を拾います。ヘリウムは、超伝導磁石を冷やし続けるためにあります。",
+    feature: "400 MHz装置を縦に切った断面図で、外側の壁から中心まで層を1つずつ剥がして見ます。ボア、試料管、スピナー、シムコイル、プローブのコイル、超伝導磁石、液体ヘリウム、液体窒素、真空のすき間の居場所を確かめてください。",
+    canSay: "装置の中身が言える ― 中心に試料とコイル、その外に超伝導磁石、さらに外にヘリウムと窒素と真空の層がある。磁場と試料管は縦で、コイルの軸は横向き。",
     nextQ: "最後に、スペクトルを読む順番をまとめる。",
     next: "summary", nextLabel: "まとめ ― 読む順番を見る"
   }
@@ -8042,8 +8441,9 @@ var ALKYLS = { CH3: 1, ET: 1, IP: 1, TB: 1 };
 function applyRoomVisibility() {
   var room = curRoom;
   document.body.setAttribute("data-room", room);
-  $("mainMode").hidden = room === "basic" || room === "ex";
+  $("mainMode").hidden = room === "basic" || room === "ex" || room === "device";
   $("basicMode").hidden = room !== "basic";
+  $("deviceMode").hidden = room !== "device";
   $("exerciseMode").hidden = room !== "ex";
   $("shiftSeg").hidden = room !== "ch3";
   $("coupleRootCard").hidden = room !== "ch3";
@@ -8066,7 +8466,7 @@ function applyRoomVisibility() {
   $("envCard").hidden = !(room === "ch4" || (room === "ch3" && couplingView === "ethanol"));
   $("envPullRow").hidden = room === "ch3";
   $("envCountRow").hidden = !(room === "ch3" && couplingView === "ethanol");
-  $("summaryCard").hidden = room !== "basic";
+  $("summaryCard").hidden = room !== "device";
   document.querySelectorAll(".room-btn").forEach(function (b) {
     var on = b.getAttribute("data-room") === room;
     b.classList.toggle("on", on);
@@ -8180,7 +8580,7 @@ function setRoom(room) {
     if (window.__exRender) window.__exRender();
   }
   applyRoomVisibility();
-  if (room !== "basic" && room !== "ex") resizeMain();
+  if (room !== "basic" && room !== "ex" && room !== "device") resizeMain();
   window.scrollTo(0, 0);
 }
 /* ---------- advanced chapter : OH shift follows H-bonding ---------- */
@@ -8474,6 +8874,52 @@ document.querySelectorAll(".shiftseg-btn").forEach(function (b) {
     setRoom("ch3");
   });
 });
+
+/* ---------- device mode : peel the magnet layers one by one ---------- */
+var DEV_STEPS = [
+  { lab: "全部見る", title: "外から見た400 MHz装置",
+    body: "<p>一番外側は、装置の壁です。壁の中には、層が何重にもあります。中心には、縦の穴であるボアがあります。</p><p>試料管は、上からボアに入ります。プローブは、下からボアに入ります。試料とコイルは、磁石の中心で出会います。</p>",
+    look: "見る場所：中心の縦の穴と、上から入る試料管です。" },
+  { lab: "外側の壁を外す", title: "真空のすき間と、液体窒素の容器",
+    body: "<p>壁のすぐ内側には、真空のすき間があります。真空では、熱が伝わりにくくなります。</p><p>その内側には、液体窒素の容器があります。液体窒素は約77 Kです。液体窒素は、外から入る熱を受け止めます。</p>",
+    look: "見る場所：青い層が液体窒素です。窒素は、ヘリウムを守る外側の層です。" },
+  { lab: "窒素の層を外す", title: "液体ヘリウムの容器",
+    body: "<p>液体窒素の内側には、液体ヘリウムの容器があります。液体ヘリウムは約4 Kです。約 −269 ℃という、とても低い温度です。</p><p>ヘリウムの容器の中に、磁石のコイルが入っています。コイルは、ヘリウムの中で冷やされ続けます。</p>",
+    look: "見る場所：水色の層が液体ヘリウムです。注入口は装置の上にあります。" },
+  { lab: "ヘリウムの容器を外す", title: "超伝導磁石のコイル",
+    body: "<p>黄色い層が、超伝導磁石のコイルです。コイルは、ボアを囲むように巻かれています。</p><p>コイルが冷えている間、電気抵抗はゼロです。電流は流れ続けます。そのため、磁場B₀は電源を切っても残り続けます。</p>",
+    look: "見る場所：コイルはボアを囲んでいます。磁場B₀はボアに沿って縦向きです。" },
+  { lab: "中心だけ見る", title: "試料管・コイル・シムコイル",
+    body: "<p>中心には、試料管とプローブのコイルがあります。茶色の輪がコイルで、破線の軸は横向きです。磁場B₀とは直角で、原理編の受信コイルと同じ向きです。</p><p>コイルの外側には、シムコイルがあります。シムコイルは、磁場のムラを直します。上のスピナーは、試料管を回し続けます。</p>",
+    look: "見る場所：緑の矢印が、横に倒れて回る磁化です。茶色の輪の軸は横向きです。原理編の矢印は、ここにあります。" }
+];
+function setDevStep(n) {
+  var st = DEV_STEPS[n];
+  $("devNowLab").textContent = "いま見ている層 ― " + st.lab;
+  $("devNowTitle").textContent = st.title;
+  $("devNowBody").innerHTML = st.body;
+  $("devLook").textContent = st.look;
+  document.querySelectorAll(".dev-step").forEach(function (b) {
+    var on = parseInt(b.getAttribute("data-step"), 10) === n;
+    b.classList.toggle("on", on);
+    if (on) b.setAttribute("aria-current", "true");
+    else b.removeAttribute("aria-current");
+  });
+  var fade = { case: n >= 1, n2: n >= 2, he: n >= 3, magnet: n >= 4 };
+  document.querySelectorAll(".dev-layer").forEach(function (g) {
+    var k = g.getAttribute("data-layer");
+    g.style.opacity = fade[k] ? "0.06" : "1";
+  });
+  document.querySelectorAll(".dev-callout").forEach(function (g) {
+    var k = g.getAttribute("data-callout");
+    g.style.opacity = fade[k] ? "0.25" : "1";
+  });
+}
+document.querySelectorAll(".dev-step").forEach(function (b) {
+  b.addEventListener("click", function () { setDevStep(parseInt(b.getAttribute("data-step"), 10)); });
+});
+setDevStep(0);
+
 $("cfNextBtn").addEventListener("click", function () {
   var next = ROOMS[curRoom].next;
   if (next === "summary") {
@@ -8507,14 +8953,14 @@ var GLOSSARY = {
   exchange: ["化学交換", "OHやNHの水素が、分子の間を行き来すること。交換が速いと、自由な状態と水素結合した状態の平均の位置に1本のピークが出て、隣とのカップリングも平均化されて消えます。交換が遅くなると（DMSO中など）、割れ方が見えるようになります。"],
   hbond: ["水素結合", "OHやNHの水素が、別の分子の酸素や窒素に引き寄せられる弱い結合。水素結合すると水素の電子が相手側へ引かれて遮蔽が弱まり、ピークは低磁場（左）へ動きます。濃度・温度・溶媒で強さが変わるため、OH・NHの位置はふらふらします。"],
   shoolery: ["加算則（Shoolery則）", "化学シフトの見積もり方。CH₂の基準値（約 1.3 ppm）に、両隣の置換基ごとの増分を足し合わせてピーク位置を予測します。置換基が電子を引き寄せるほど増分が大きく、ピークは低磁場へ動きます。実際の化学者も使う、実在の物差しです。"],
-  precession: ["歳差運動", "コマの首振りのように、磁化がB₀のまわりを回り続ける運動。NMRの信号は、この回転する横磁化から生まれます。"],
-  larmor: ["ラーモア周波数", "歳差運動の回転数。B₀が強いほど速くなり、核種ごとに比例定数γが違います。この周波数が、そのまま信号の周波数になります。"],
-  flip: ["フリップ角", "RFパルスで磁化が倒れる角度。90°で真横（信号は最大）、180°で真逆向き（信号はゼロ）になります。"],
-  t1: ["T1（縦緩和）", "倒れた磁化がB₀の方向へ戻っていく速さの時定数。エネルギーを周囲（格子）へ逃がす過程で、Mzが回復します。"],
-  t2: ["T2（横緩和）", "横を向いた磁化が消えていく速さの時定数。スピン同士の位相がバラバラになることで起きます。小さな矢印が扇状に広がる様子がそれです。"],
-  fid: ["FID（自由誘導減衰）", "パルスのあとに受信コイルへ流れ込む、振動しながら減衰する信号。NMRの生データで、これをフーリエ変換するとスペクトルになります。"],
-  rotframe: ["回転座標系", "歳差運動と同じ速さで回る物差しの視点。回転が止まって見えるので、パルスで倒れる動きと緩和のらせんだけを観察できます。"],
-  b0: ["B₀（静磁場）", "試料にかける強い一定磁場。核スピンはこの向きに揃い、このまわりを歳差します。強いほど信号は速く回ります。"]
+  precession: ["歳差運動", "磁化の矢印が、コマの首振りのように、磁場 B₀ のまわりを回り続けることです。横に倒れた磁化が回ると、受信コイルに波が出ます。"],
+  larmor: ["ラーモア周波数", "磁化の矢印が磁場 B₀ のまわりを回る速さです。磁場 B₀ が強いほど、矢印は速く回ります。矢印の回る速さが、そのまま受信コイルの波の速さになります。"],
+  flip: ["フリップ角", "電波のパルスで、合計の磁化が倒れる角度です。90°倒すと、横向きの成分が一番大きくなります。そのため、受信コイルの波も一番大きくなります。180°倒すと、合計の磁化は真逆の縦向きになります。そのため、180°倒した直後は波が出ません。"],
+  t1: ["T1（縦向きの成分が戻る速さ）", "横に倒れた磁化の縦向きの成分が、元の大きさへ戻っていく速さです。縦向きの成分が戻ると、次の測定でまた磁化を倒せるようになります。"],
+  t2: ["T2（横向きの成分が小さくなる速さ）", "横に倒れた成分が、小さくなっていく速さです。個々の核の回るタイミングがバラバラになると、横向きの成分は打ち消し合って小さくなります。横向きの成分が小さくなると、受信コイルの波も小さくなります。"],
+  fid: ["FID（受信コイルの波）", "電波を止めたあとに、受信コイルで受け取る波です。波は振動しながら、だんだん小さくなります。波の中から磁化の回る速さを取り出すと、スペクトルのピークになります。"],
+  rotframe: ["回転座標系", "水素の磁化と一緒に回る視点です。その視点から見ると、磁化の回転は止まって見えます。"],
+  b0: ["B₀（装置が作る強い磁場）", "試料にかける、強い磁場です。合計の磁化は、最初はこの磁場と同じ縦向きになります。磁場 B₀ が強いほど、磁化の矢印は速く回ります。"]
 };
 var pop = $("popover"), popFor = null;
 function closePop() { pop.classList.remove("show"); popFor = null; }
@@ -8569,40 +9015,43 @@ var PULSE_RATE = (Math.PI / 2) / 0.6; /* 90 deg in 0.6 s of display time */
 
 var STAGES = [
   { short: "小さな磁石", title: "核は小さな磁石？",
-    q: "水素の原子核（陽子）は、磁気モーメントを持つ小さな磁石です。ここでは1個だけ取り出して、矢印で表します。磁場がなければ矢印はその場に止まったまま。では、強い静磁場 B₀ をかけると何が起きるでしょう？",
-    try_: "試す：B₀ のスイッチを入れて、矢印の動きを見てください。",
-    insight: "磁場の中では、傾いた磁石は倒れ込まず、コマの首振りのように B₀ のまわりを回り続けます。これが歳差運動です。回る速さ（ラーモア周波数）は B₀ の強さで決まります。",
-    note: "単純化：矢印は古典ベクトルによる模式です。実際の核スピンは量子力学の対象で、向きを連続的に測ることはできません。ここでは「磁化の向き」という集団の量を考えるための絵として使います。" },
-  { short: "偏りと磁化", title: "たくさん集まると、縦の磁化ができる？",
-    q: "試料には水素核が膨大な数あります。B₀ の中では、上向き（低エネルギー）の核が下向きよりほんの少し多くなります。個々の核は歳差運動を続けていますが、横向きの成分は向きがばらばらで打ち消し合い、縦の成分だけが偏りの分だけ残ります。この合計が巨視的磁化 M です。",
-    try_: "試す：B₀ を強くすると、偏りと歳差の速さがどう変わるか見てください。",
-    insight: "個々の核（細い矢印）と、その合計である巨視的磁化 M（太い矢印）は別のものです。熱平衡では M は B₀ と平行な縦磁化 Mz だけを持ちます。B₀ が強いほど偏りが増えて Mz が大きくなり、歳差も速くなります。",
-    note: "誇張：実際の偏りは室温・400 MHz で数万個に1個程度しかありません。ここでは見えるように大きく誇張し、矢印の傾きも模式的に描いています。" },
+    q: "水素の原子核は、陽子1個です。この陽子は、小さな磁石のような性質を持っています。その磁石の向きを、ここでは矢印1本で表します。矢印は、少し傾けて描いています。磁場がないとき、矢印は止まったままです。では、装置が作る強い磁場 B₀ をかけると、矢印はどう動くでしょうか？",
+    try_: "試す：「磁場 B₀ をかける」を押してください。矢印の先が、破線の円の上をどう動くか見てください。",
+    insight: "磁場 B₀ の中では、傾いた矢印は倒れ込みません。矢印は、コマの首振りのように、B₀ のまわりを回り続けます。この回り方を「歳差運動」と呼びます。矢印が回る速さは、B₀ の強さで決まります。この速さを「ラーモア周波数」と呼びます。400 MHzのNMRでは、水素の矢印が回る速さも400 MHzです。ここでは、回る様子が見えるように、矢印の回転を極端にゆっくりにしています。",
+    note: "単純化の話です。矢印は、本物の核の姿ではありません。矢印は、磁石の向きを考えるための模式図です。本物の核スピンは、量子力学の対象です。そのため、本物の核の向きを、この矢印のように連続的に測ることはできません。" },
+  { short: "数が少し偏る", title: "たくさん集まると、縦向きの磁化ができる？",
+    q: "試料の中には、水素の原子核が膨大な数だけあります。磁場の中に入れると、水素の核は2つのエネルギー状態に分かれます。1つは、エネルギーの低い「上向き」の状態です。もう1つは、エネルギーの高い「下向き」の状態です。上向きの核の方が、下向きの核よりほんの少しだけ多くなります。左の格子は、個々の核を表す矢印です。個々の矢印は、回るタイミングがバラバラです。この回るタイミングを「位相」と呼びます。位相がバラバラなので、個々の矢印の横向きの成分は、互いに打ち消し合います。個々の矢印の縦向きの成分は、数の偏りの分だけ残ります。残った縦向きの成分の合計が、右の太い矢印です。この合計を「巨視的磁化 M」と呼びます。平たく言えば、巨視的磁化 M は「試料全体としての磁化」です。",
+    try_: "試す：磁場 B₀ の強さを変えてください。エネルギー状態の分かれ方を見てください。次に、上向きと下向きの数の偏りを見てください。最後に、右の太い矢印の長さを見てください。",
+    insight: "左の格子の矢印は、個々の核を表しています。右の太い矢印は、個々の核の合計です。この2つは、別のものです。磁場に入れただけの状態では、合計の矢印は縦向きで止まっています。この状態を「熱平衡」と呼びます。熱平衡では、合計の磁化には縦向きの成分だけがあります。縦向きの成分を「縦磁化 Mz」と呼びます。磁場 B₀ が強いほど、2つのエネルギー状態は大きく分かれます。状態が大きく分かれるほど、上向きと下向きの数の偏りは大きくなります。数の偏りが大きいほど、縦磁化 Mz も大きくなります。",
+    note: "誇張の話です。上向きと下向きの数の差は、ここでは大きく誇張しています。実際の400 MHz・室温では、100万個の水素の核に対して、数の差は約32個しかありません。個々の矢印の傾きも、模式的に描いています。" },
   { short: "測れない", title: "回っているのに、なぜ測れない？",
-    q: "核は歳差運動をしているのに、熱平衡のままでは信号が出ません。受信コイルが見ているのは、コイルを通る磁束の「時間変化」です。横磁化が打ち消し合ってゼロなら、磁束は変化せず、出力はゼロのままです。",
-    try_: "試す：思考実験として、個々の核の横向き成分の位相（回るタイミング）を手でそろえてみてください。コイル信号はどうなりますか？",
-    insight: "動いていることと、測れることは別です。位相がばらばらだと横磁化は消え、コイルには何も届きません。位相のそろった横磁化 Mxy があって初めて、回転する磁束の変化が信号になります。",
-    note: "単純化：位相を手でそろえる操作は思考実験です。実際に位相のそろった横磁化を作るのが、次の段階のRFパルスです。" },
-  { short: "パルスで倒す", title: "RFパルスで、縦磁化を測れる横磁化に変える",
-    q: "ラーモア周波数と同じ周波数の電波（RFパルス）を短時間当てると、縦磁化 Mz が横へ倒れて、位相のそろった横磁化 Mxy になります。90°倒すのが90°パルスです。照射している間は検出せず、照射が終わってからコイルで信号を受けます。",
-    try_: "試す：90°パルスを当てて、照射中／検出中の切り替わりとコイル信号を見てください。フリップ角を変えると信号の大きさはどうなりますか？",
-    insight: "パルスは磁化を「倒す」役割で、倒れたあとの回転の速さはパルスでは決まりません。回転は核自身のラーモア周波数で続き、その回転がコイル信号になります。90°で横磁化が最大、180°では真逆向きになって信号はゼロです。",
-    note: "単純化：ここでは緩和を止めたモデルです（信号が減衰しない）。実際の減衰は段階6で扱います。パルスの長さも表示用に長くしています（実際はマイクロ秒オーダー）。" },
-  { short: "共鳴", title: "RFの周波数がずれると、なぜ効かない？",
-    q: "パルスが効くのは、RFの周波数が核のラーモア周波数に合っているときだけです（共鳴）。ここで初めて「回転座標系」を導入します。歳差と同じ速さで回る視点に立つと、共鳴したRF磁場 B₁ は止まって見え、磁化はそのまわりをきれいに倒れます。",
-    try_: "試す：RFのずれを大きくしてから90°パルスを当て、倒れ方と信号の大きさを見てください。視点も切り替えてみてください。",
-    insight: "周波数がずれると、回転座標系では縦方向の余分な磁場が残り、磁化は傾いた軸のまわりを回るため、きれいに横へ倒れません。大きく外れるとほとんど励起されません。なお、倒れたあとの信号の周波数はRFではなく核自身の周波数です。",
-    note: "単純化：緩和なしモデルです。実際の装置では、化学シフトの違い（ppmオーダー）に対してパルスは十分に広い周波数範囲を励起できるよう設計されます。" },
-  { short: "緩和", title: "倒れた磁化は、どう戻る？（T1とT2）",
-    q: "まず緩和のないモデルでは、横磁化は回り続け、縦磁化は戻りません。実際には2つの戻り方があります。T1（縦緩和）は Mz が熱平衡へ回復する過程、T2（横緩和）は位相がばらけて Mxy が消える過程です。成分ごとに別々に進み、磁化ベクトルの長さ自体も変わります。",
-    try_: "試す：緩和なし→T1だけ→T2だけ→両方、と切り替えて、成分グラフとベクトルの長さを見てください。最後に磁場の不均一さを上げてみてください。",
-    insight: "T1だけなら Mz は戻りますが Mxy は残り、T2だけなら Mxy は消えますが Mz は戻りません。信号の減衰を決めるのは横の消え方です。磁場の不均一さで位相が余分にばらける分まで含めた見かけの減衰が T2* で、これはスピンエコーで取り戻せる部分を含みます（T2そのものは取り戻せません）。",
-    note: "単純化：T1・T2の数値は表示スケールです。実際の¹HではT1は秒オーダー、T2はそれ以下が典型で、試料によって大きく変わります。" },
-  { short: "ピークになる", title: "コイル信号が、ピークになるまで",
-    q: "最後に全部つなぎます。まず1種類の水素だけ：回転する横磁化→コイル信号（FID）→フーリエ変換→1本のピーク。次に周波数の違う水素を増やすと、FIDは波の重ね合わせになり、変換すると種類ごとにピークが分かれます。",
-    try_: "試す：種類を2つ・3つに増やし、周波数の離れ具合・量の比・減衰の速さを1つずつ変えて、ピークの位置・面積・線幅のどれが動くか確かめてください。",
-    insight: "対応は3つです。回転の周波数→ピークの位置、最初の横磁化の大きさ（量）→ピークの面積、減衰の速さ→線幅（速く減衰するほど太い）。化学シフト・積分・線幅は、FIDの中に最初から入っていた情報です。",
-    note: "前提：面積が量に比例するのは、十分に待ってMzが回復してから測る、励起が均一、といった条件がそろったときです。条件を外すと積分の定量性は崩れます。周波数の離れ具合も表示用に大きくしています。" }
+    q: "個々の核は、磁場の中で回っています。それでも、磁場に入れただけでは、信号は出ません。理由は、個々の核の回るタイミングがバラバラだからです。タイミングがバラバラだと、個々の矢印の横向きの成分は打ち消し合います。そのため、合計の磁化には、横向きの成分がありません。受信コイルは、磁石の向きそのものを見ているのではありません。受信コイルの軸は横向きです。受信コイルは、横向きの軸を貫く磁場の変化を、電気の波として受け取ります。合計の磁化に横向きの成分がないと、軸を貫く磁場は変化しません。磁場が変化しないので、受信コイルの出力はゼロのままです。",
+    try_: "試す：これは思考実験です。スライダーで、個々の核の回るタイミングを手でそろえてみてください。タイミングをそろえると、受信コイルの波はどうなるか見てください。",
+    insight: "個々の核が動いていることと、信号が測れることは、別のことです。回るタイミングがバラバラだと、横向きの成分は打ち消し合います。横向きの成分が打ち消し合うと、受信コイルには波が届きません。回るタイミングがそろうと、合計の磁化に横向きの成分が残ります。横向きの成分を「横磁化 Mxy」と呼びます。横磁化 Mxy が回ると、横向きの軸を貫く磁場が変化します。その変化が、受信コイルの波になります。",
+    note: "単純化の話です。回るタイミングを手でそろえる操作は、思考実験です。実際の装置で回るタイミングをそろえるのは、次の段階で出てくる電波のパルスです。" },
+  { short: "電波で倒す", title: "電波で倒すと、測れるようになる？",
+    q: "合計の磁化は、最初は縦を向いています。縦向きの磁化は、そのままでは受信コイルで測れません。そこで、短い時間だけ電波を当てます。この電波を「RFパルス」と呼びます。RFパルスは、水素が回る速さと同じ速さで振動する電波です。400 MHzの装置では、RFパルスも400 MHz付近で振動します。RFパルスを当てると、縦向きの磁化は横へ倒れます。倒れた磁化は、横向きの成分を持ちます。横向きの成分は、回るタイミングがそろっています。磁化を90°倒すパルスを「90°パルス」と呼びます。電波を当てている間は、信号を測りません。電波を止めてから、受信コイルで信号を測ります。",
+    try_: "試す：「90°パルス」を押してください。電波を当てている時間と、波を測っている時間の切り替わりを見てください。次に、倒す角度を変えてください。倒す角度を変えると、受信コイルの波の大きさがどう変わるか見てください。",
+    insight: "RFパルスの役目は、合計の磁化を倒すことです。RFパルスは、倒れたあとの回る速さを決めません。倒れたあとの磁化は、水素自身の回る速さで回り続けます。横に倒れた磁化が回ると、受信コイルに波が出ます。90°倒すと、横向きの成分が一番大きくなります。そのため、90°パルスでは波も一番大きくなります。180°倒すと、合計の磁化は真逆の縦向きになります。180°パルスの直後は、横向きの成分がありません。そのため、180°パルスの直後は波が出ません。波が出る理由は、磁化が元に戻ることではありません。波が出る理由は、横に倒れた磁化が回ることです。",
+    note: "単純化の話です。この段階では、磁化が元に戻る動きを止めています。そのため、この段階では波は小さくなりません。磁化が元に戻る動きは、段階6で扱います。電波を当てる時間も、見やすいように長くしています。実際の電波を当てる時間は、マイクロ秒のオーダーです。" },
+  { short: "速さを合わせる", title: "2つの速さが合うと、よく倒れる？",
+    q: "比べるのは、2つの速さです。1つ目の速さは、水素の磁化が回る速さです。400 MHzの装置では、水素の磁化は400 MHzで回ります。2つ目の速さは、磁化を倒す電波が振動する速さです。ブランコを押す場面を思い浮かべてください。ブランコの揺れのリズムに合わせて押すと、小さな力でもブランコは大きく揺れます。押すタイミングがずれると、ブランコはあまり揺れません。磁化を倒す電波も、同じです。水素の回る速さと電波の振動の速さが合うと、磁化はよく倒れます。2つの速さが合っていることを「共鳴」と呼びます。",
+    try_: "試す：操作の比較図で、2つの数字と2つの波を見てください。スライダーで、電波の振動の速さだけを変えてください。2つの速さが合ったときは、「倒してみる」を押してください。2つの速さがずれたときも、「倒してみる」を押してください。磁化の倒れ方と、受信コイルの波の大きさを見比べてください。",
+    insight: "水素の回る速さと電波の振動の速さが合うと、磁化は横へ大きく倒れます。磁化が横へ大きく倒れると、受信コイルの波も大きくなります。2つの速さがずれるほど、磁化は倒れにくくなります。磁化が倒れにくいほど、受信コイルの波は小さくなります。倒れたあとに磁化が回る速さは、水素自身の回る速さです。倒れたあとの回る速さは、電波の振動の速さでは決まりません。",
+    note: "誇張の話です。数字は、400 MHzの装置の例です。2つの速さのずれは、見やすいように大きく誇張しています。波の絵の違いも、大きく誇張しています。実際には、化学シフトによる速さの違いは、数kHz程度しかありません。そのため、ふだんの電波のパルスは、化学シフトの範囲をまとめて倒せます。",
+    why: "専門的には、「回転座標系」という考え方があります。回転座標系は、水素の磁化と一緒に回る視点です。その視点から見ると、水素の回る速さに合った電波は、止まって見えます。電波が止まって見えるので、電波は磁化を同じ向きに押し続けられます。電波が同じ向きに押し続けるので、磁化はきれいに倒れます。電波の振動の速さが水素の回る速さからずれると、電波が押す向きは少しずつ回ります。押す向きが回ると、磁化を倒す力は弱まります。この画面では、回転座標系の視点は使いません。この画面では、「2つの速さが合うかどうか」だけを見ています。" },
+  { short: "戻り方", title: "横に倒れた成分は小さくなり、縦向きの成分は戻る？",
+    q: "横に倒れた磁化は、ずっと横向きのままではいません。実際の試料では、2つの変化が同時に起きます。1つ目の変化は、横に倒れた成分がだんだん小さくなることです。2つ目の変化は、縦向きの成分が元の大きさへ戻っていくことです。この2つの変化をまとめて「緩和」と呼びます。",
+    try_: "試す：「倒して、戻る様子を見る」を押してください。横に倒れた成分（橙の線）が下がるのを見てください。縦向きの成分（青の線）が上がるのも見てください。受信コイルの波が小さくなるのも見てください。",
+    insight: "波が出る理由は、磁化が元に戻ることではありません。波が出る理由は、横に倒れた磁化が回ることです。実際の試料では、横に倒れた成分はだんだん小さくなります。横に倒れた成分が小さくなるにつれて、受信コイルの波も小さくなります。縦向きの成分は、元の大きさへ戻っていきます。縦向きの成分が戻ると、次の測定の準備が整います。次の測定では、また磁化を倒せます。",
+    note: "単純化の話です。磁化が戻る速さは、見やすいように調整しています。実際の磁化が戻る速さは、試料によって大きく違います。縦向きの成分が戻るまでに、秒くらいかかることも珍しくありません。",
+    why: "縦向きの成分が戻る速さを「T1」と呼びます。横に倒れた成分が小さくなる速さを「T2」と呼びます。T1とT2は、別々の変化です。そのため、T1の速さとT2の速さは、同じとは限りません。磁場にむらがあると、場所ごとに磁化の回る速さが少しずれます。回る速さがずれると、横に倒れた成分は、余分に早く消えて見えます。その見かけの消え方を「T2*」と呼びます。" },
+  { short: "ピークになる", title: "波の中から、回る速さを取り出す？",
+    q: "受信コイルで測ったものは、波です。波のままでは、まだピークではありません。ただし、波の中には、磁化の回る速さが入っています。波の中から回る速さを取り出すと、その速さのところにピークが立ちます。水素の種類が増えると、回る速さも種類の数だけあります。その場合、受信コイルの波は、種類ごとの波が重なった形になります。重なった波から回る速さを取り出すと、ピークは水素の種類ごとに分かれます。波そのものは、段階6で見た緩和で、だんだん小さくなっていきます。",
+    try_: "試す：まず「① 倒して、波を測る」を押してください。受信コイルの波が出て、緩和でだんだん小さくなるのを見てください。少し待ってから、モニターの「② 波の中から周波数を取り出す」を押してください。ピークが現れることを見てください。次に、水素を「2種類」に切り替えてください。①から測り直してください。波が重なった形になることを見てください。②を押して、ピークが2本現れることを見てください。最後に、水素を「3種類」に切り替えて、同じことを確かめてください。ピークは3本に分かれます。",
+    insight: "磁化の回る速さは、ピークの位置になります。波の速さを変えて測り直すと、ピークの位置も変わります。波が速いほど、ピークは右へ動きます。波が遅いほど、ピークは左へ動きます。スペクトルで読んでいるピークの位置は、受信コイルの波の速さそのものです。水素の種類が増えると、受信コイルの波は重なります。重なった波でも、回る速さを取り出すと、ピークは水素の種類ごとに分かれます。受信コイルの波は、緩和でだんだん小さくなります。その消え方が、ピークの太さになります。",
+    note: "誇張の話です。水素の種類ごとの回る速さの違いは、見やすいように大きく誇張しています。実際の装置では、400 MHzそのものを表示しません。実際の装置では、基準の速さとの差を取り出します。その差をppmに換算して、スペクトルに表示します。",
+    why: "受信コイルの波そのものを「FID」と呼びます。波から回る速さを取り出す計算を「フーリエ変換」と呼びます。この画面の「波の中から周波数を取り出す」ボタンは、その計算をしています。実際の装置でも、同じ計算を装置が行います。水素の種類が増えると、波は重なります。波が重なっても、回る速さを取り出すと、水素の種類ごとにピークが分かれます。波を長く測るほど、近い速さ同士を取り分けやすくなります。" }
 ];
 
 var stage = 1;
@@ -8613,8 +9062,8 @@ var pulse = null;           /* {remaining, rate, offsetHz} */
 var detecting = false;      /* after a pulse, coil records */
 var recordT = 0;
 var params = { B0: 1.0, b0on: false, align: 0, flip: 90, rfOffset: 0,
-               relaxMode: "none", T1: 3.0, T2: 1.5, inhom: 0,
-               species: 1, sep: 0.55, ratio: 0.6, decayT2: 2.2 };
+               T1: 3.0, T2: 1.5, inhom: 0,
+               species: 1, sep: 0.55, ratio: 0.6, decayT2: 2.2, waveFreq: 0.85 };
 var spins = [];             /* {x,y,z,dw,phase0,tilt} in rotating frame */
 var species = [];           /* stage 7: {x,y,z,f,amt,color} */
 var M = { x: 0, y: 0, z: 0 };
@@ -8655,8 +9104,12 @@ function coilSignal() {
 function coneSpins(n, upFrac, tiltDeg) {
   spins = [];
   var up = Math.round(n * upFrac), tilt = tiltDeg * Math.PI / 180;
+  /* spread the minority (down) spins across the grid instead of
+     clustering them at the end, so the still diagram reads evenly */
+  var downSet = {}, down = n - up;
+  for (var k = 0; k < down; k++) downSet[Math.floor((k + 0.5) * n / down) % n] = true;
   for (var i = 0; i < n; i++) {
-    var isUp = i < up;
+    var isUp = !downSet[i];
     var th = isUp ? tilt : Math.PI - tilt;
     var ph = i * 2.399963; /* golden angle: phases look random, stay fixed */
     spins.push({ x: Math.sin(th) * Math.cos(ph), y: Math.sin(th) * Math.sin(ph),
@@ -8674,16 +9127,19 @@ function equilibriumSpins(n) {
 function setupSpecies() {
   var cols = [0x2563eb, 0xea580c, 0x0d9488];
   var defs = [];
-  if (params.species === 1) defs = [{ df: 0, amt: 1 }];
-  else if (params.species === 2) defs = [{ df: -params.sep / 2, amt: 1 }, { df: params.sep / 2, amt: params.ratio }];
-  else defs = [{ df: -params.sep, amt: 1 }, { df: 0, amt: params.ratio }, { df: params.sep, amt: 0.45 }];
+  if (params.species === 1) defs = [{ df: params.waveFreq - 0.85, amt: 1 }];
+  else if (params.species === 2) defs = [{ df: params.waveFreq - 0.85 - params.sep / 2, amt: 1 },
+                                          { df: params.waveFreq - 0.85 + params.sep / 2, amt: params.ratio }];
+  else defs = [{ df: params.waveFreq - 0.85 - params.sep, amt: 1 },
+                                          { df: params.waveFreq - 0.85, amt: params.ratio },
+                                          { df: params.waveFreq - 0.85 + params.sep, amt: 0.45 }];
   species = defs.map(function (d, i) {
     return { x: 0, y: 0, z: 1, f: 0.85 + d.df, amt: d.amt, color: cols[i] };
   });
 }
 function resetStage() {
   pulse = null; detecting = false; recordT = 0;
-  coilScroll = []; specBuf = []; compHist = []; clearTrail();
+  coilScroll = []; specBuf = []; compHist = []; sampleAcc = 0; clearTrail();
   snapshots = []; snapIndex = -1; scrubbing = false;
   labTarget = 1; /* every stage starts in the lab frame */
   params.b0on = stage !== 1;
@@ -8692,24 +9148,35 @@ function resetStage() {
     spins = [{ x: Math.sin(th), y: 0, z: Math.cos(th), dw: 0, phase0: 0, tilt: th, up: true }];
     mScale = 1;
   } else if (stage === 2) {
-    coneSpins(24, biasFrac(), 35); mScale = 2.4;
+    coneSpins(8, biasFrac(), 35); mScale = 2.4;
   } else if (stage === 3) {
     params.align = 0;
-    coneSpins(24, 0.72, 35); mScale = 2.4;
+    coneSpins(8, 0.75, 35); mScale = 2.4;
+  } else if (stage === 5) {
+    params.rfOffset = 0;
+    equilibriumSpins(12); mScale = 1;
+  } else if (stage === 6) {
+    params.inhom = 0;
+    equilibriumSpins(12); mScale = 1;
   } else if (stage === 7) {
+    params.species = 1; params.waveFreq = 0.85;
     setupSpecies(); mScale = 1;
+    /* starts at equilibrium: tip it over to record the coil wave,
+       then press the convert button and the peak appears */
   } else {
-    equilibriumSpins(16); mScale = 1;
+    equilibriumSpins(12); mScale = 1;
   }
   computeM();
   updateStageUI();
 }
-function biasFrac() { return 0.5 + 0.15 * params.B0; } /* 0.56 .. 0.80, exaggerated */
+function biasFrac() { return Math.min(0.85, 0.5 + 0.22 * params.B0); } /* exaggerated; 8-spin grid shows 5/3 -> 6/2 -> 7/1 */
 
 function startPulse(deg, offsetHz) {
   if (deg <= 0 || pulse) return;
   pulse = { remaining: deg * Math.PI / 180, offsetHz: offsetHz || 0 };
-  detecting = false; recordT = 0; specBuf = []; compHist = [];
+  /* each measurement starts with a clean coil trace: no leftover
+     idle zeros or previous wave under the new one */
+  detecting = false; recordT = 0; specBuf = []; compHist = []; coilScroll = []; sampleAcc = 0;
   clearTrail();
   setPhaseChip("tx");
 }
@@ -8722,9 +9189,13 @@ function onPulseEnd() {
 function step(h) {
   simTime += h;
   var b0Active = stage !== 1 || params.b0on;
-  if (b0Active) phase += omega0() * h;
+  /* stages 2-3 use the still-diagram grammar: phases drift slowly
+     so the grid stays readable, and the coil trace in stage 3
+     follows the same slowed rotation */
+  var rate = (stage === 2 || stage === 3) ? 0.12 : 1;
+  if (b0Active) phase += omega0() * rate * h;
   labWeight += (labTarget - labWeight) * (1 - Math.exp(-h / 0.45));
-  if (b0Active) thetaD += omega0() * h * labWeight;
+  if (b0Active) thetaD += omega0() * rate * h * labWeight;
 
   var targets = stage === 7 ? species : spins;
   if (pulse) {
@@ -8746,16 +9217,22 @@ function step(h) {
     });
   } else if (stage === 7) {
     if (detecting) {
-      var e2 = Math.exp(-h / params.decayT2);
+      /* relaxation (stage 6) is in this wave too: the transverse
+         component shrinks, so the coil wave decays, while the
+         longitudinal component recovers toward equilibrium */
+      var eT2s = Math.exp(-h / params.decayT2);
+      var eT1s = 1 - Math.exp(-h / params.T1);
       species.forEach(function (s) {
         rotZ(s, 2 * Math.PI * (s.f - 0.85) * h);
-        s.x *= e2; s.y *= e2;
+        s.x *= eT2s; s.y *= eT2s;
+        s.z += (1 - s.z) * eT1s;
       });
     }
   } else if (stage >= 4) {
-    var relax = stage === 6 ? params.relaxMode : "none";
-    var eT2 = (relax === "t2" || relax === "both") ? Math.exp(-h / params.T2) : 1;
-    var eT1 = (relax === "t1" || relax === "both") ? 1 - Math.exp(-h / params.T1) : 0;
+    /* stage 6 is the actual sample: transverse component decays
+       and longitudinal component recovers, at the same time */
+    var eT2 = stage === 6 ? Math.exp(-h / params.T2) : 1;
+    var eT1 = stage === 6 ? 1 - Math.exp(-h / params.T1) : 0;
     spins.forEach(function (s) {
       if (stage === 6 && params.inhom > 0) rotZ(s, s.dw * params.inhom * h);
       s.x *= eT2; s.y *= eT2;
@@ -8880,7 +9357,7 @@ var mLabel = makeLabel("M", "#1d4ed8", 0.62); sys.add(mLabel);
 var mxyArrow = makeArrow(0xf97316, 0.027, 0.088, 0.27); sys.add(mxyArrow);
 var b1Arrow = makeArrow(0xef4444, 0.03, 0.1, 0.3);
 b1Arrow.userData.set({ x: 1, y: 0, z: 0 }, 1.75); b1Arrow.visible = false; sys.add(b1Arrow);
-var b1Label = makeLabel("B₁", "#ef4444", 0.66); b1Label.position.set(2.0, 0, 0.1); b1Label.visible = false; sys.add(b1Label);
+var b1Label = makeLabel("電波", "#ef4444", 1.05); b1Label.position.set(2.0, 0, 0.1); b1Label.visible = false; sys.add(b1Label);
 
 var trailPts = [], TRAIL_MAX = 1400, trailDirty = false;
 var trailGeo = new THREE.BufferGeometry();
@@ -8895,6 +9372,22 @@ function pushTrail() {
   trailDirty = true;
 }
 function clearTrail() { trailPts = []; trailDirty = true; }
+
+/* dashed precession circle: the still-diagram grammar (one arrow +
+   dashed circle) carried into the 3D stages. Unit circle in the xy
+   plane, scaled per frame to the tip orbit of M. */
+var prePts = [];
+for (var pi = 0; pi <= 72; pi++) {
+  var pa = pi / 72 * Math.PI * 2;
+  prePts.push(new THREE.Vector3(Math.cos(pa), Math.sin(pa), 0));
+}
+var preCircle = new THREE.Line(
+  new THREE.BufferGeometry().setFromPoints(prePts),
+  new THREE.LineDashedMaterial({ color: 0x64748b, transparent: true, opacity: 0.6, dashSize: 0.09, gapSize: 0.07 })
+);
+preCircle.computeLineDistances();
+preCircle.visible = false;
+sys.add(preCircle);
 function syncTrail() {
   for (var i = 0; i < trailPts.length; i++) trailAttr.array[i] = trailPts[i];
   trailAttr.needsUpdate = true;
@@ -8954,7 +9447,7 @@ function resize() {
   renderer.setSize(w, h);
   camera.aspect = w / h; camera.updateProjectionMatrix();
   [fidCanvas, compCanvas, specCanvas].forEach(sizeGraph);
-  drawCoil(); drawComp(); drawSpecPlaceholder();
+  drawCoil(); drawComp(); if (specData) drawSpectrum(); else drawSpecPlaceholder();
 }
 window.addEventListener("resize", resize);
 window.__basicResize = resize;
@@ -8974,14 +9467,18 @@ function drawCoil() {
   var pen = false;
   for (var i = 0; i < n; i++) {
     if (!isFinite(data[i])) { pen = false; continue; }
-    var x = W * (i - (span - n)) / span; if (x < 0) x = W * i / span;
+    /* left-origin strip chart: the trace grows rightward from the
+       start of the measurement and scrolls once the window is full.
+       (The old right-aligned formula folded early points back over
+       later ones while the record was still short.) */
+    var x = W * i / span;
     var y = Hh / 2 - data[i] * Hh * 0.44;
     if (!pen) { ctx.moveTo(x, y); pen = true; } else ctx.lineTo(x, y);
   }
   ctx.stroke();
   if (pulse) {
     ctx.fillStyle = "#b91c1c"; ctx.font = "700 11px 'Noto Sans JP', sans-serif";
-    ctx.textAlign = "right"; ctx.fillText("照射中（検出しない）", W - 8, 15);
+    ctx.textAlign = "right"; ctx.fillText("電波を当てている間は測りません", W - 8, 15);
   }
 }
 function drawComp() {
@@ -8993,11 +9490,11 @@ function drawComp() {
   ctx.strokeStyle = "#c3d0df"; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(8, base); ctx.lineTo(W - 8, base); ctx.stroke();
   ctx.fillStyle = "#8fa1b5"; ctx.font = "500 10px 'IBM Plex Mono', monospace"; ctx.textAlign = "right";
-  ctx.fillText("パルス後 →", W - 8, Hh - 5);
+  ctx.fillText("電波を止めたあと →", W - 8, Hh - 5);
   if (compHist.length < 2) {
     ctx.textAlign = "center"; ctx.fillStyle = "#a7b8cc";
     ctx.font = "500 12px 'Noto Sans JP', sans-serif";
-    ctx.fillText("90°パルスを当てると記録が始まります", W / 2, Hh / 2);
+    ctx.fillText("磁化を倒すと、記録が始まります", W / 2, Hh / 2);
     return;
   }
   function line(key, color) {
@@ -9021,7 +9518,7 @@ function drawSpecPlaceholder() {
   ctx.beginPath(); ctx.moveTo(10, Hh - 20); ctx.lineTo(W - 10, Hh - 20); ctx.stroke();
   ctx.fillStyle = "#a7b8cc"; ctx.font = "500 12.5px 'Noto Sans JP', sans-serif";
   ctx.textAlign = "center"; ctx.textBaseline = "middle";
-  ctx.fillText("スペクトル（未変換）", W / 2, Hh / 2 - 4);
+  ctx.fillText("ボタンを押すと、ここにピークが現れます", W / 2, (Hh - 20) / 2);
 }
 function drawSpectrum() {
   if (!specCanvas.width || !specData) return;
@@ -9041,7 +9538,7 @@ function drawSpectrum() {
     ctx.beginPath(); ctx.moveTo(X(f), top); ctx.lineTo(X(f), base); ctx.stroke();
     if (Math.abs(f * 2 - Math.round(f * 2)) < 1e-6) ctx.fillText(f.toFixed(1), X(f), Hh - 6);
   }
-  ctx.textAlign = "right"; ctx.fillText("周波数（表示Hz）→", right, top - 3);
+  ctx.textAlign = "right"; ctx.fillText("回る速さ（表示Hz）→", right, top - 3);
   ctx.strokeStyle = "#c3d0df";
   ctx.beginPath(); ctx.moveTo(left, base); ctx.lineTo(right, base); ctx.stroke();
   /* shade peak areas */
@@ -9096,7 +9593,11 @@ function fftMag(re, im) {
 function convertSpectrum(silent) {
   var data = specBuf;
   if (data.length < FS * 0.8) {
-    if (!silent) $("specMsg").textContent = "FIDがまだ短すぎます。パルスを当てて、少し溜まってから変換してください。";
+    if (!silent) $("specMsg").textContent = "受信コイルの波が、まだ短すぎます。測って少し待ってから、回る速さを取り出してください。";
+    return;
+  }
+  if (params.species >= 2 && data.length < FS * 2) {
+    if (!silent) $("specMsg").textContent = "種類ごとの速さを取り分けるには、波をもう少し長く測る必要があります。少し待ってから、もう一度「② 波の中から周波数を取り出す」を押してください。";
     return;
   }
   var N = 1024; while (N < data.length) N <<= 1; if (N > 8192) N = 8192;
@@ -9107,9 +9608,178 @@ function convertSpectrum(silent) {
   for (var q = 0; q < mags.length; q++) freqs[q] = q * df;
   specData = { freqs: freqs, mags: mags };
   drawSpectrum();
-  if (!silent) $("specMsg").textContent = "ピークの位置＝回転の周波数、面積＝最初の横磁化（量）、太さ＝減衰の速さ。条件を1つずつ変えて、もう一度パルスから測り直してください。";
+  if (!silent) $("specMsg").textContent = params.species >= 2
+    ? "重なっていた波から、" + params.species + "つの回る速さが取り出せました。ピークは" + params.species + "本に分かれました。ピークの位置は、それぞれの水素の回る速さです。条件を変えたら、測り直してください。"
+    : "磁化の回る速さは、ピークの位置になりました。水素の量は、ピークの面積になりました。緩和による波の消え方は、ピークの太さになりました。条件を変えたら、測り直してください。";
 }
-$("btnSpectrum").addEventListener("click", function () { convertSpectrum(false); });
+
+
+/* ---------- still diagram (stages 2-3) ----------
+   GPT-style grammar: individual moments separated in a grid, each
+   one tilted arrow on a dashed precession ellipse with scattered
+   phase; the total M is one thick arrow placed apart. Phases drift
+   slowly (see step()) so it reads as a still, not a whirl. */
+var diagRefs = null;
+function svgEl(tag, attrs) {
+  var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (var k in attrs) el.setAttribute(k, attrs[k]);
+  return el;
+}
+function svgText(x, y, str, size, fill, weight, anchor) {
+  var t = svgEl("text", { x: x, y: y, "font-size": size, fill: fill,
+    "font-weight": weight || 400, "text-anchor": anchor || "middle" });
+  t.textContent = str;
+  return t;
+}
+function buildDiagram() {
+  var svg = $("prDiagramSvg");
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+  var mOx = stage === 3 ? 448 : 472, mOy = 298;
+  svg.appendChild(svgText(183, 36, "個々の核を表す矢印（模式図）", 17, "#334155", 700));
+  svg.appendChild(svgText(mOx, 36, "合計の磁化を表す太い矢印", 17, "#1d4ed8", 700));
+  var arrows = [];
+  spins.forEach(function (s, i) {
+    var cx = 72 + (i % 4) * 74, cy = i < 4 ? 148 : 272;
+    var col = s.up ? "#2563eb" : "#ea580c";
+    svg.appendChild(svgEl("line", { x1: cx, y1: cy - 54, x2: cx, y2: cy + 54,
+      stroke: "#cbd5e1", "stroke-width": 1.4 }));
+    svg.appendChild(svgEl("ellipse", { cx: cx, cy: cy + (s.up ? -34 : 34), rx: 24, ry: 8,
+      fill: "none", stroke: "#94a3b8", "stroke-width": 1.3, "stroke-dasharray": "4 4" }));
+    var line = svgEl("line", { x1: cx, y1: cy, x2: cx, y2: cy - 34,
+      stroke: col, "stroke-width": 3.6, "stroke-linecap": "round" });
+    var dot = svgEl("circle", { cx: cx, cy: cy - 34, r: 4.6, fill: col });
+    svg.appendChild(line); svg.appendChild(dot);
+    arrows.push({ line: line, dot: dot, cx: cx, cy: cy, phase0: s.phase0, tilt: s.tilt });
+  });
+  svg.appendChild(svgText(352, 222, "→", 27, "#64748b", 700));
+  /* total M : B0 axis, tip-orbit ellipse, one thick arrow */
+  svg.appendChild(svgEl("line", { x1: mOx, y1: 58, x2: mOx, y2: 342,
+    stroke: "#cbd5e1", "stroke-width": 1.4, "stroke-dasharray": "5 5" }));
+  svg.appendChild(svgText(mOx + 24, 66, "B₀", 16, "#64748b", 700, "start"));
+  svg.appendChild(svgEl("ellipse", { cx: mOx, cy: mOy, rx: 58, ry: 15, fill: "none",
+    stroke: "#c3d0df", "stroke-width": 1.3, "stroke-dasharray": "5 5" }));
+  var mEllipse = svgEl("ellipse", { cx: mOx, cy: mOy, rx: 4, ry: 2, fill: "none",
+    stroke: "#94a3b8", "stroke-width": 1.4, "stroke-dasharray": "5 5" });
+  svg.appendChild(mEllipse);
+  var mLine = svgEl("line", { x1: mOx, y1: mOy, x2: mOx, y2: mOy - 90,
+    stroke: "#1d4ed8", "stroke-width": 7, "stroke-linecap": "round" });
+  var mHead = svgEl("polygon", { points: "", fill: "#1d4ed8" });
+  svg.appendChild(mLine); svg.appendChild(mHead);
+  if (stage === 3) {
+    /* receiver coil, same grammar as the device chapter: tall narrow
+       turns offset sideways, dashed axis horizontal (at right angles
+       to the vertical B0 axis on the left of this diagram) */
+    for (var ci = 0; ci < 4; ci++) {
+      svg.appendChild(svgEl("ellipse", { cx: 556 + ci * 8, cy: 208, rx: 15, ry: 54,
+        fill: "none", stroke: "#b45309", "stroke-width": 2.4 }));
+    }
+    svg.appendChild(svgEl("line", { x1: 530, y1: 208, x2: 606, y2: 208,
+      stroke: "#92400e", "stroke-width": 1.8, "stroke-dasharray": "6 5" }));
+    svg.appendChild(svgEl("polygon", { points: "530,208 540,203 540,213", fill: "#92400e" }));
+    svg.appendChild(svgEl("polygon", { points: "606,208 596,203 596,213", fill: "#92400e" }));
+    svg.appendChild(svgText(568, 288, "受信コイル", 15, "#92400e", 700));
+    svg.appendChild(svgText(560, 310, "軸は横向き（B₀と直角）", 12.5, "#92400e", 700));
+  }
+  var gridCap = svgText(183, 366, "", 15.5, "#334155", 700);
+  var mCap = svgText(mOx, 366, "", 13.5, "#1d4ed8", 700);
+  svg.appendChild(gridCap); svg.appendChild(mCap);
+  svg.appendChild(svgText(183, 392, "青＝上向きの核／橙＝下向きの核", 12.5, "#64748b"));
+  diagRefs = { arrows: arrows, mOx: mOx, mOy: mOy, mLine: mLine, mHead: mHead,
+               mEllipse: mEllipse, gridCap: gridCap, mCap: mCap, capKey: "" };
+  updateDiagram();
+}
+function updateDiagram() {
+  if (!diagRefs) return;
+  var A = phase, alignF = stage === 3 ? params.align : 0;
+  diagRefs.arrows.forEach(function (a) {
+    var ph = a.phase0 * (1 - alignF) + A;
+    var dx = 42 * Math.sin(a.tilt) * Math.cos(ph);
+    var dy = -42 * Math.cos(a.tilt) + 42 * Math.sin(a.tilt) * Math.sin(ph) * 0.32;
+    a.line.setAttribute("x2", a.cx + dx);
+    a.line.setAttribute("y2", a.cy + dy);
+    a.dot.setAttribute("cx", a.cx + dx);
+    a.dot.setAttribute("cy", a.cy + dy);
+  });
+  var rx = M.x * Math.cos(A) - M.y * Math.sin(A);
+  var ry = M.x * Math.sin(A) + M.y * Math.cos(A);
+  var tipX = diagRefs.mOx + 110 * rx;
+  var tipY = diagRefs.mOy - 230 * M.z + 110 * 0.32 * ry;
+  diagRefs.mLine.setAttribute("x2", tipX);
+  diagRefs.mLine.setAttribute("y2", tipY);
+  var vx = tipX - diagRefs.mOx, vy = tipY - diagRefs.mOy;
+  var vl = Math.hypot(vx, vy) || 1, ux = vx / vl, uy = vy / vl;
+  var bx = tipX - ux * 21, by = tipY - uy * 21;
+  diagRefs.mHead.setAttribute("points",
+    tipX + "," + tipY + " " + (bx - uy * 9.5) + "," + (by + ux * 9.5) + " " +
+    (bx + uy * 9.5) + "," + (by - ux * 9.5));
+  var erx = 110 * Math.hypot(M.x, M.y);
+  diagRefs.mEllipse.setAttribute("cy", diagRefs.mOy - 230 * M.z);
+  diagRefs.mEllipse.setAttribute("rx", Math.max(erx, 0.1));
+  diagRefs.mEllipse.setAttribute("ry", Math.max(erx * 0.32, 0.1));
+  diagRefs.mEllipse.style.display = erx < 4 ? "none" : "";
+  var gCap, mCap;
+  if (stage === 2) {
+    gCap = "回るタイミングがバラバラ";
+    mCap = "合計の磁化は縦向きです";
+  } else if (alignF < 0.05) {
+    gCap = "回るタイミングがバラバラ";
+    mCap = "横向きの成分がないので波は出ません";
+  } else if (alignF < 0.95) {
+    gCap = "回るタイミングがそろいつつあります";
+    mCap = "横向きの成分が残り始めます";
+  } else {
+    gCap = "回るタイミングがそろいました";
+    mCap = "横向きの成分が回るので波が出ます";
+  }
+  var key = gCap + "|" + mCap;
+  if (key !== diagRefs.capKey) {
+    diagRefs.capKey = key;
+    diagRefs.gridCap.textContent = gCap;
+    diagRefs.mCap.textContent = mCap;
+  }
+}
+
+/* ---------- energy-level diagram (stage 2 monitor) ---------- */
+function buildEnergy() {
+  var svg = $("prEnergySvg");
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+  var up = spins.filter(function (s) { return s.up; }).length;
+  var down = spins.length - up;
+  var gap = 44 + 34 * params.B0;
+  var yHigh = 102 - gap / 2, yLow = 102 + gap / 2;
+  svg.appendChild(svgText(62, 24, "磁場なし", 13, "#334155", 700));
+  svg.appendChild(svgText(225, 24, "磁場あり", 13, "#334155", 700));
+  svg.appendChild(svgEl("line", { x1: 20, y1: 102, x2: 105, y2: 102,
+    stroke: "#334155", "stroke-width": 2.6 }));
+  [[yHigh], [yLow]].forEach(function (yy) {
+    svg.appendChild(svgEl("line", { x1: 105, y1: 102, x2: 150, y2: yy[0],
+      stroke: "#94a3b8", "stroke-width": 1.2, "stroke-dasharray": "4 4" }));
+  });
+  svg.appendChild(svgText(225, yHigh - 9, "エネルギーが高い状態", 12.5, "#c2410c", 700));
+  svg.appendChild(svgEl("line", { x1: 150, y1: yHigh, x2: 300, y2: yHigh,
+    stroke: "#ea580c", "stroke-width": 2.6 }));
+  svg.appendChild(svgEl("line", { x1: 150, y1: yLow, x2: 300, y2: yLow,
+    stroke: "#1d4ed8", "stroke-width": 2.6 }));
+  svg.appendChild(svgText(225, yLow + 36, "エネルギーが低い状態", 12.5, "#1d4ed8", 700));
+  function popArrows(count, yFrom, dir, col) {
+    for (var i = 0; i < count; i++) {
+      var x = count === 1 ? 225 : 168 + i * (114 / (count - 1));
+      var yTo = yFrom + dir * 19;
+      svg.appendChild(svgEl("line", { x1: x, y1: yFrom, x2: x, y2: yTo,
+        stroke: col, "stroke-width": 2.4, "stroke-linecap": "round" }));
+      svg.appendChild(svgEl("polygon", {
+        points: x + "," + (yTo + dir * 6) + " " + (x - 4.5) + "," + yTo + " " + (x + 4.5) + "," + yTo,
+        fill: col }));
+    }
+  }
+  popArrows(down, yHigh + 5, 1, "#ea580c");
+  popArrows(up, yLow - 5, -1, "#2563eb");
+  svg.appendChild(svgEl("line", { x1: 314, y1: yHigh, x2: 314, y2: yLow,
+    stroke: "#64748b", "stroke-width": 1.3 }));
+  svg.appendChild(svgEl("polygon", { points: "314," + (yHigh - 5) + " 310," + yHigh + " 318," + yHigh, fill: "#64748b" }));
+  svg.appendChild(svgEl("polygon", { points: "314," + (yLow + 5) + " 310," + yLow + " 318," + yLow, fill: "#64748b" }));
+  svg.appendChild(svgText(170, 204, "上向きと下向きの数の差は、大きく誇張しています", 11.5, "#64748b"));
+}
 
 /* ---------- UI ---------- */
 var stepsNav = $("prSteps");
@@ -9132,82 +9802,139 @@ function sliderRow(id, label, min, max, stepV, val, valText) {
     "<input type=\"range\" id=\"" + id + "\" min=\"" + min + "\" max=\"" + max + "\" step=\"" + stepV +
     "\" value=\"" + val + "\" aria-label=\"" + label + "\" /></div>";
 }
+function rfWord(v) {
+  var a = Math.abs(v);
+  return a < 0.03 ? "合っている" : a < 0.45 ? "少しずれている" : a < 0.95 ? "ずれている" : "大きくずれている";
+}
+/* stage 5 compares two speeds, shown as 400 MHz numbers:
+   the hydrogen's precession (fixed) vs the RF pulse (slider).
+   The slider offset is exaggerated for visibility (see the note). */
+function rfMHz() { return 400 + params.rfOffset; }
+function wavePath(cycles) {
+  var d = "";
+  for (var x = 0; x <= 300; x += 3) {
+    var y = 18 - 13 * Math.sin(2 * Math.PI * cycles * x / 300);
+    d += (x === 0 ? "M" : "L") + x + "," + y.toFixed(1);
+  }
+  return d;
+}
+function updateFreqCmp() {
+  var rfVal = $("freqRfVal"), rfWave = $("freqWaveRf"),
+      nucWave = $("freqWaveNuc"), verdict = $("freqVerdict"),
+      sliderVal = $("cRfVal");
+  if (!rfVal || !rfWave || !verdict) return;
+  var rfText = rfMHz().toFixed(2) + " MHz";
+  rfVal.textContent = rfText;
+  if (sliderVal) sliderVal.textContent = rfText;
+  if (nucWave) nucWave.setAttribute("d", wavePath(4));
+  /* wave cycles exaggerate the speed difference so it can be seen */
+  rfWave.setAttribute("d", wavePath(4 + params.rfOffset * 1.6));
+  var a = Math.abs(params.rfOffset);
+  if (a < 0.03) {
+    verdict.className = "freq-verdict ok";
+    verdict.textContent = "2つの速さが合っている（共鳴）";
+  } else {
+    verdict.className = "freq-verdict " + (a < 0.45 ? "slight" : "off");
+    verdict.textContent = (params.rfOffset > 0 ? "電波の方が速い" : "電波の方が遅い") +
+      " ― 水素の速さから" + rfWord(params.rfOffset);
+  }
+}
+function decayWord(t2) {
+  return t2 < 1.1 ? "波がすぐ消える" : t2 < 2.6 ? "ふつう" : "波が長く残る";
+}
 function setPhaseChip(kind) {
   var el = $("prPhaseChip");
   if (!el) return;
   el.className = "phase-chip" + (kind === "tx" ? " tx" : kind === "rx" ? " rx" : "");
-  el.textContent = kind === "tx" ? "照射中 ― 検出していない" : kind === "rx" ? "検出中 ― コイル信号を記録中" : "待機中 ― 熱平衡";
+  el.textContent = kind === "tx" ? "電波を当てている ― まだ測っていない" : kind === "rx" ? "波を測っている" : "待機中";
 }
 function buildControls() {
   var c = $("prControls"), html = "";
   if (stage === 1) {
-    html = "<div class=\"btn-row\"><button class=\"btn primary\" id=\"cB0\" type=\"button\">B₀をかける</button></div>" +
-      "<p class=\"mini-note\">核1個だけの絵です。磁場をかけると、傾いた矢印がどう動くか見てください。</p>";
+    html = "<div class=\"btn-row\"><button class=\"btn primary\" id=\"cB0\" type=\"button\">磁場 B₀ をかける</button></div>" +
+      "<p class=\"mini-note\">この絵には、水素の核が1個だけあります。磁場をかけると、傾いた矢印がどう動くか見てください。</p>";
   } else if (stage === 2) {
-    html = sliderRow("cB0s", "B₀の強さ", 0.4, 2, 0.05, params.B0, "×" + params.B0.toFixed(2)) +
-      "<p class=\"mini-note\">ラーモア周波数（表示）：<span class=\"mono\" id=\"cLarmor\"></span>。強いほど偏りが増え、歳差も速くなります。</p>";
+    html = sliderRow("cB0s", "磁場 B₀ の強さ", 0.4, 2, 0.05, params.B0, "×" + params.B0.toFixed(2)) +
+      "<p class=\"mini-note\">水素が回る速さ（ラーモア周波数、表示用）は、<span class=\"mono\" id=\"cLarmor\"></span>です。磁場 B₀ が強いほど、2つのエネルギー状態は大きく分かれます。状態が大きく分かれるほど、上向きと下向きの数の偏りは大きくなります。数の偏りが大きいほど、合計の磁化の矢印も長くなります。左の格子の矢印は、回るタイミングがバラバラなままです。</p>";
   } else if (stage === 3) {
-    html = sliderRow("cAlign", "位相のそろい具合（思考実験）", 0, 100, 1, 0, "0%（ばらばら）") +
-      "<p class=\"mini-note\">熱平衡では0%です。手でそろえたら、横磁化とコイル信号がどうなるか確かめてください。</p>";
+    html = sliderRow("cAlign", "回るタイミングのそろい具合（思考実験）", 0, 100, 1, 0, "0%（バラバラ）") +
+      "<p class=\"mini-note\">磁場に入れただけの状態（熱平衡）では、回るタイミングは0%しかそろっていません。スライダーでタイミングをそろえると、横向きの成分と受信コイルの波がどうなるか確かめてください。</p>";
   } else if (stage === 4) {
-    html = "<span class=\"phase-chip\" id=\"prPhaseChip\">待機中 ― 熱平衡</span>" +
+    html = "<span class=\"phase-chip\" id=\"prPhaseChip\">待機中</span>" +
       "<div class=\"btn-row\"><button class=\"btn primary\" id=\"c90\" type=\"button\">90°パルス</button>" +
       "<button class=\"btn\" id=\"c180\" type=\"button\">180°パルス</button></div>" +
-      sliderRow("cFlip", "フリップ角", 0, 180, 1, params.flip, params.flip + "°") +
-      "<div class=\"flip-apply\"><button class=\"btn\" id=\"cFlipBtn\" type=\"button\">その角度でパルス</button></div>" +
-      "<p class=\"mini-note\">照射時間と検出時間は別です。赤いB₁が出ている間が照射、消えてからが検出です。</p>";
+      sliderRow("cFlip", "倒す角度（フリップ角）", 0, 180, 1, params.flip, params.flip + "°") +
+      "<div class=\"flip-apply\"><button class=\"btn\" id=\"cFlipBtn\" type=\"button\">その角度で倒す</button></div>" +
+      "<p class=\"mini-note\">電波を当てる時間と、波を測る時間は別です。赤い「電波」が出ている間は、電波を当てています。赤い「電波」が消えてから、受信コイルで波を測ります。</p>";
   } else if (stage === 5) {
-    html = "<span class=\"phase-chip\" id=\"prPhaseChip\">待機中 ― 熱平衡</span>" +
-      sliderRow("cRf", "RFのずれ（共鳴からの外れ）", -1.5, 1.5, 0.05, params.rfOffset, params.rfOffset.toFixed(2) + " Hz") +
-      "<div class=\"btn-row\"><button class=\"btn primary\" id=\"c90\" type=\"button\">90°パルス（公称）</button>" +
-      "<button class=\"btn\" id=\"cRf0\" type=\"button\">共鳴に戻す</button></div>" +
-      "<p class=\"sect-title\" style=\"margin-top:13px\">視点</p>" +
-      "<div class=\"segmented\" role=\"group\" aria-label=\"座標系の切替\">" +
-      "<button id=\"cLab\" type=\"button\" class=\"on\">実験室系</button>" +
-      "<button id=\"cRot\" type=\"button\">回転座標系</button></div>" +
-      "<p class=\"mini-note\">回転座標系は歳差と同じ速さで回る視点です。共鳴したB₁は止まって見えます。ずれると、倒れ方が崩れます。</p>";
+    html = "<span class=\"phase-chip\" id=\"prPhaseChip\">待機中</span>" +
+      "<div class=\"freq-cmp\" aria-label=\"比べる2つの速さ\">" +
+      "<p class=\"freq-cmp-title\">比べるのは、この2つの速さ</p>" +
+      "<div class=\"freq-row\"><div class=\"freq-head\">" +
+      "<span class=\"freq-lab nuc\">水素の磁化が回る速さ</span>" +
+      "<span class=\"freq-val mono\">400.00 MHz</span></div>" +
+      "<svg viewBox=\"0 0 300 36\" preserveAspectRatio=\"none\" aria-hidden=\"true\">" +
+      "<line x1=\"0\" y1=\"18\" x2=\"300\" y2=\"18\" stroke=\"#dde5ee\" stroke-width=\"1\"/>" +
+      "<path id=\"freqWaveNuc\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg></div>" +
+      "<div class=\"freq-row\"><div class=\"freq-head\">" +
+      "<span class=\"freq-lab rf\">電波が振動する速さ（RFパルス）</span>" +
+      "<span class=\"freq-val mono\" id=\"freqRfVal\">400.00 MHz</span></div>" +
+      "<svg viewBox=\"0 0 300 36\" preserveAspectRatio=\"none\" aria-hidden=\"true\">" +
+      "<line x1=\"0\" y1=\"18\" x2=\"300\" y2=\"18\" stroke=\"#dde5ee\" stroke-width=\"1\"/>" +
+      "<path id=\"freqWaveRf\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg></div>" +
+      "<p class=\"freq-verdict ok\" id=\"freqVerdict\">2つの速さが合っている（共鳴）</p>" +
+      "<p class=\"freq-cmp-cap\">波の絵では、速さの違いが見えるように、違いを大きく誇張しています。数字は、400 MHzの装置の例です。</p>" +
+      "</div>" +
+      "<div class=\"slider-row\"><div class=\"slider-head\">" +
+      "<span class=\"lab\">電波の振動の速さだけを変える</span>" +
+      "<span class=\"val mono\" id=\"cRfVal\" style=\"color:#dc2626\">400.00 MHz</span></div>" +
+      "<input type=\"range\" id=\"cRf\" min=\"-1.5\" max=\"1.5\" step=\"0.05\" value=\"" + params.rfOffset +
+      "\" aria-label=\"電波の振動の速さ（水素の回る速さ400MHzと比べる）\" />" +
+      "<div class=\"freq-scale\"><span>← 電波が遅い</span><span>水素の速さと合う</span><span>電波が速い →</span></div></div>" +
+      "<p class=\"mini-note\">水素の磁化が回る速さ（400.00 MHz）は、固定です。スライダーが真ん中のとき、2つの速さは合います。スライダーが端に寄るほど、2つの速さは大きくずれます。速さをずらしたら、「倒してみる」を押して倒し直してください。</p>" +
+      "<div class=\"btn-row\" style=\"margin-top:11px\"><button class=\"btn primary\" id=\"c90\" type=\"button\">倒してみる（90°パルス）</button></div>";
   } else if (stage === 6) {
-    html = "<span class=\"phase-chip\" id=\"prPhaseChip\">待機中 ― 熱平衡</span>" +
-      "<div class=\"btn-row\"><button class=\"btn primary\" id=\"c90\" type=\"button\">90°パルスで倒す</button></div>" +
-      "<p class=\"sect-title\" style=\"margin-top:13px\">緩和のモデル</p>" +
-      "<div class=\"segmented\" role=\"group\" aria-label=\"緩和のモデル\">" +
-      "<button data-relax=\"none\" type=\"button\">緩和なし</button>" +
-      "<button data-relax=\"t1\" type=\"button\">T1だけ</button>" +
-      "<button data-relax=\"t2\" type=\"button\">T2だけ</button>" +
-      "<button data-relax=\"both\" type=\"button\">両方</button></div>" +
-      sliderRow("cT1", "T1（縦緩和の速さ）", 0.5, 6, 0.1, params.T1, params.T1.toFixed(1) + " s") +
-      sliderRow("cT2", "T2（横緩和の速さ）", 0.2, 4, 0.1, params.T2, params.T2.toFixed(1) + " s") +
-      sliderRow("cInhom", "磁場の不均一さ（T2*の上乗せ）", 0, 1, 0.05, params.inhom, params.inhom.toFixed(2)) +
-      "<p class=\"mini-note\">不均一さを上げると、細い矢印が扇状に広がって横磁化が余分に速く消えます。これがT2*です。</p>";
+    /* actual sample only: tip it over and watch the transverse
+       component shrink while the longitudinal one recovers */
+    html = "<span class=\"phase-chip\" id=\"prPhaseChip\">待機中</span>" +
+      "<div class=\"btn-row\"><button class=\"btn primary\" id=\"c90\" type=\"button\">倒して、戻る様子を見る</button></div>" +
+      "<p class=\"mini-note\">横に倒れた成分（橙の線）は、小さくなります。横に倒れた成分が小さくなると、受信コイルの波も小さくなります。縦向きの成分（青の線）は、元の大きさへ戻っていきます。縦向きの成分が戻ると、次の測定の準備が整います。もう一度見たいときは、同じボタンを押してください。</p>";
   } else if (stage === 7) {
-    html = "<span class=\"phase-chip\" id=\"prPhaseChip\">待機中 ― 熱平衡</span>" +
-      "<p class=\"sect-title\">水素の種類</p>" +
-      "<div class=\"segmented\" role=\"group\" aria-label=\"水素の種類の数\">" +
-      "<button data-sp=\"1\" type=\"button\">1種類</button>" +
-      "<button data-sp=\"2\" type=\"button\">2種類</button>" +
-      "<button data-sp=\"3\" type=\"button\">3種類</button></div>" +
-      sliderRow("cSep", "周波数の離れ具合", 0.15, 0.8, 0.01, params.sep, params.sep.toFixed(2) + " Hz") +
-      sliderRow("cRatio", "2番目の量の比", 0.2, 1.5, 0.05, params.ratio, "×" + params.ratio.toFixed(2)) +
-      sliderRow("cDecay", "減衰の速さ（T2）", 0.5, 5, 0.1, params.decayT2, params.decayT2.toFixed(1) + " s") +
-      "<div class=\"btn-row\" style=\"margin-top:4px\"><button class=\"btn primary\" id=\"c90\" type=\"button\">90°パルスで測る</button></div>" +
-      "<p class=\"mini-note\">条件を変えたら、パルスから測り直してください。FIDが溜まるとスペクトルも更新されます。</p>";
+    html = "<span class=\"phase-chip\" id=\"prPhaseChip\">待機中</span>" +
+      "<div class=\"sect\"><p class=\"sect-title\">水素の種類</p>" +
+      "<div class=\"segmented\" role=\"group\" aria-label=\"水素の種類\">" +
+      "<button id=\"cSpecies1\" type=\"button\" class=\"" + (params.species === 1 ? "on" : "") +
+      "\" aria-pressed=\"" + (params.species === 1) + "\">1種類</button>" +
+      "<button id=\"cSpecies2\" type=\"button\" class=\"" + (params.species === 2 ? "on" : "") +
+      "\" aria-pressed=\"" + (params.species === 2) + "\">2種類</button>" +
+      "<button id=\"cSpecies3\" type=\"button\" class=\"" + (params.species === 3 ? "on" : "") +
+      "\" aria-pressed=\"" + (params.species === 3) + "\">3種類</button>" +
+      "</div></div>" +
+      "<div class=\"btn-row\"><button class=\"btn primary\" id=\"c90\" type=\"button\">① 倒して、波を測る</button></div>" +
+      sliderRow("cWaveFreq", params.species >= 2 ? params.species + "種類の真ん中の速さ" : "波の速さ（磁化の回る速さ）",
+        params.species >= 2 ? 0.6 : 0.35, params.species >= 2 ? 1.2 : 1.45,
+        0.01, params.waveFreq, params.waveFreq.toFixed(2) + " Hz（表示用）") +
+      "<div class=\"freq-scale\"><span>← 遅い</span><span>波の速さ</span><span>速い →</span></div>" +
+      "<p class=\"mini-note\">順番は2つです。まず水素の種類を選んでください。次に「① 倒して、波を測る」で受信コイルの波を出してください。波は緩和でだんだん小さくなります。波が出たら少し待って、モニターの「② 波の中から周波数を取り出す」を押してください。1種類では、ピークは1本です。2種類・3種類では、速さの違う波が重なります。取り出すと、ピークは種類の数だけ分かれます。種類や速さを変えたら、①から測り直してください。</p>";
   }
   c.innerHTML = html;
 
   function on(id, ev, fn) { var el = $(id); if (el) el.addEventListener(ev, fn); }
   on("cB0", "click", function () {
     params.b0on = !params.b0on;
-    this.textContent = params.b0on ? "B₀を切る" : "B₀をかける";
+    this.textContent = params.b0on ? "磁場 B₀ を切る" : "磁場 B₀ をかける";
     b0Arrow.visible = params.b0on; b0Label.visible = params.b0on;
   });
   on("cB0s", "input", function () {
     params.B0 = parseFloat(this.value);
     $("cB0sVal").textContent = "×" + params.B0.toFixed(2);
-    coneSpins(24, biasFrac(), 35); computeM();
+    coneSpins(8, biasFrac(), 35); computeM();
+    snapshots = []; snapIndex = -1; scrubbing = false;
+    buildDiagram(); buildEnergy();
   });
   on("cAlign", "input", function () {
     params.align = parseFloat(this.value) / 100;
-    $("cAlignVal").textContent = this.value + "%" + (params.align === 0 ? "（ばらばら）" : params.align === 1 ? "（そろった）" : "");
+    $("cAlignVal").textContent = this.value + "%" + (params.align === 0 ? "（バラバラ）" : params.align === 1 ? "（そろった）" : "");
   });
   on("c90", "click", function () {
     if (stage === 5) { resetExcitation(); startPulse(90, params.rfOffset); }
@@ -9222,65 +9949,75 @@ function buildControls() {
   on("cFlipBtn", "click", function () { startPulse(params.flip, 0); });
   on("cRf", "input", function () {
     params.rfOffset = parseFloat(this.value);
-    $("cRfVal").textContent = params.rfOffset.toFixed(2) + " Hz";
+    updateFreqCmp();
+    resetExcitation();
   });
-  on("cRf0", "click", function () {
-    params.rfOffset = 0;
-    $("cRf").value = 0; $("cRfVal").textContent = "0.00 Hz";
+  if (stage === 5) updateFreqCmp();
+  function setSpecies(n) {
+    if (params.species === n) return;
+    params.species = n;
+    /* keep both peaks inside the spectrum axis */
+    if (n >= 2) params.waveFreq = Math.max(0.6, Math.min(1.2, params.waveFreq));
+    /* a different sample needs a new measurement: clear wave and peak */
+    resetExcitation();
+    buildControls();
+    updateLegend();
+    $("specMsg").textContent = "水素を" + n + "種類にしました。「① 倒して、波を測る」から測り直してください。";
+  }
+  on("cSpecies1", "click", function () { setSpecies(1); });
+  on("cSpecies2", "click", function () { setSpecies(2); });
+  on("cSpecies3", "click", function () { setSpecies(3); });
+  on("cWaveFreq", "input", function () {
+    params.waveFreq = parseFloat(this.value);
+    $("cWaveFreqVal").textContent = params.waveFreq.toFixed(2) + " Hz（表示用）";
+    /* a new speed needs a new measurement: clear the old wave and peak */
+    resetExcitation();
+    $("specMsg").textContent = "速さを変えました。「① 倒して、波を測る」から測り直してください。";
   });
-  on("cLab", "click", function () { setFrame(false); });
-  on("cRot", "click", function () { setFrame(true); });
-  c.querySelectorAll("[data-relax]").forEach(function (b) {
-    b.classList.toggle("on", b.getAttribute("data-relax") === params.relaxMode);
-    b.addEventListener("click", function () {
-      params.relaxMode = b.getAttribute("data-relax");
-      c.querySelectorAll("[data-relax]").forEach(function (x) { x.classList.toggle("on", x === b); });
-    });
-  });
-  on("cT1", "input", function () { params.T1 = parseFloat(this.value); $("cT1Val").textContent = params.T1.toFixed(1) + " s"; });
-  on("cT2", "input", function () { params.T2 = parseFloat(this.value); $("cT2Val").textContent = params.T2.toFixed(1) + " s"; });
-  on("cInhom", "input", function () { params.inhom = parseFloat(this.value); $("cInhomVal").textContent = params.inhom.toFixed(2); });
-  c.querySelectorAll("[data-sp]").forEach(function (b) {
-    b.classList.toggle("on", parseInt(b.getAttribute("data-sp"), 10) === params.species);
-    b.addEventListener("click", function () {
-      params.species = parseInt(b.getAttribute("data-sp"), 10);
-      c.querySelectorAll("[data-sp]").forEach(function (x) { x.classList.toggle("on", x === b); });
-      resetExcitation();
-    });
-  });
-  on("cSep", "input", function () { params.sep = parseFloat(this.value); $("cSepVal").textContent = params.sep.toFixed(2) + " Hz"; resetExcitation(); });
-  on("cRatio", "input", function () { params.ratio = parseFloat(this.value); $("cRatioVal").textContent = "×" + params.ratio.toFixed(2); resetExcitation(); });
-  on("cDecay", "input", function () { params.decayT2 = parseFloat(this.value); $("cDecayVal").textContent = params.decayT2.toFixed(1) + " s"; });
 }
 function resetExcitation() {
   /* back to thermal equilibrium so each measurement starts clean */
   pulse = null; detecting = false; recordT = 0;
-  specBuf = []; compHist = []; clearTrail();
+  specBuf = []; compHist = []; coilScroll = []; sampleAcc = 0; clearTrail();
   snapshots = []; snapIndex = -1; scrubbing = false;
   if (stage === 7) setupSpecies();
-  else if (stage >= 4) equilibriumSpins(16);
+  else if (stage >= 4) equilibriumSpins(12);
   computeM();
   setPhaseChip("idle");
-  if (stage === 7) { specData = null; drawSpecPlaceholder(); }
-}
-function setFrame(rot) {
-  labTarget = rot ? 0 : 1;
-  var lab = $("cLab"), r = $("cRot");
-  if (lab) lab.classList.toggle("on", !rot);
-  if (r) r.classList.toggle("on", rot);
-  $("frameChip").textContent = rot ? "回転座標系（歳差と一緒に回る視点）" : "実験室系（装置から見た視点）";
-  clearTrail();
+  if (stage === 7) {
+    specData = null; drawSpecPlaceholder();
+    $("specMsg").textContent = "まだピークはありません。波を測ってから、「波の中から周波数を取り出す」を押してください。";
+  }
 }
 
 var LEGENDS = {
-  1: [["#7fb0ee", "核スピン1個（小さな磁石）"], ["#6b7280", "B₀ 静磁場"]],
-  2: [["#7fb0ee", "個々の核スピン"], ["#1d4ed8", "M 巨視的磁化（合計）"], ["#6b7280", "B₀ 静磁場"]],
-  3: [["#7fb0ee", "個々の核スピン"], ["#1d4ed8", "M 巨視的磁化"], ["#f97316", "横磁化 Mxy"], ["#b45309", "受信コイル"]],
-  4: [["#1d4ed8", "M 磁化"], ["#f97316", "横磁化の軌跡"], ["#ef4444", "B₁ RF磁場（照射中のみ）"], ["#b45309", "受信コイル"]],
-  5: [["#1d4ed8", "M 磁化"], ["#ef4444", "B₁ RF磁場（照射中のみ）"], ["#b45309", "受信コイル"]],
-  6: [["#7fb0ee", "個々の核スピン"], ["#1d4ed8", "M 磁化"], ["#f97316", "横磁化の軌跡"], ["#b45309", "受信コイル"]],
-  7: [["#2563eb", "水素の種類1"], ["#ea580c", "種類2"], ["#0d9488", "種類3"], ["#1d4ed8", "合計の磁化 M"], ["#b45309", "受信コイル"]]
+  1: [["#7fb0ee", "水素の核1個（小さな磁石）"], ["#94a3b8", "破線の円（矢印の先の通り道）"], ["#6b7280", "B₀（装置が作る強い磁場）"]],
+  2: [["#2563eb", "上向きの核"], ["#ea580c", "下向きの核"], ["#1d4ed8", "合計の磁化の太い矢印"]],
+  3: [["#2563eb", "上向きの核"], ["#ea580c", "下向きの核"], ["#1d4ed8", "合計の磁化の太い矢印"], ["#b45309", "受信コイル"]],
+  4: [["#1d4ed8", "合計の磁化の矢印"], ["#94a3b8", "破線の円（矢印の先の通り道）"], ["#f97316", "横向きの成分の通り道"], ["#ef4444", "電波（当てている間だけ）"], ["#b45309", "受信コイル"]],
+  5: [["#1d4ed8", "合計の磁化の矢印"], ["#94a3b8", "破線の円（矢印の先の通り道）"], ["#ef4444", "電波（当てている間だけ）"], ["#b45309", "受信コイル"]],
+  6: [["#1d4ed8", "合計の磁化の矢印"], ["#94a3b8", "破線の円（矢印の先の通り道）"], ["#b45309", "受信コイル"]],
+  7: [["#2563eb", "磁化の矢印"], ["#b45309", "受信コイル"]]
 };
+function updateLegend() {
+  var rows = LEGENDS[stage];
+  if (stage === 7 && params.species === 2) {
+    rows = [["#2563eb", "水素Aの磁化の矢印（遅い方）"],
+            ["#ea580c", "水素Bの磁化の矢印（速い方）"],
+            ["#1d4ed8", "合計の磁化の矢印（M）"],
+            ["#b45309", "受信コイル"]];
+  }
+  if (stage === 7 && params.species === 3) {
+    rows = [["#2563eb", "水素Aの磁化の矢印（一番遅い）"],
+            ["#ea580c", "水素Bの磁化の矢印（真ん中）"],
+            ["#0d9488", "水素Cの磁化の矢印（一番速い）"],
+            ["#1d4ed8", "合計の磁化の矢印（M）"],
+            ["#b45309", "受信コイル"]];
+  }
+  $("prLegend").innerHTML = rows.map(function (r) {
+    return "<div class=\"row\"><span class=\"dot\" style=\"background:" + r[0] + "\"></span>" + r[1] + "</div>";
+  }).join("");
+}
 function updateStageUI() {
   var s = STAGES[stage - 1];
   Array.prototype.forEach.call(stepsNav.children, function (b, i) {
@@ -9293,18 +10030,37 @@ function updateStageUI() {
   $("prTry").textContent = s.try_;
   $("prInsight").textContent = s.insight;
   $("prNote").textContent = s.note;
-  $("prLegend").innerHTML = LEGENDS[stage].map(function (r) {
-    return "<div class=\"row\"><span class=\"dot\" style=\"background:" + r[0] + "\"></span>" + r[1] + "</div>";
-  }).join("");
+  $("prWhy").hidden = !s.why;
+  $("prWhy").open = false;
+  $("prWhyBody").textContent = s.why || "";
+  updateLegend();
   $("prReadouts").hidden = stage === 1;
   $("roMxy").hidden = stage < 3;
   $("roMmag").hidden = stage < 6;
-  $("prPop").hidden = stage !== 2;
+  $("prEnergy").hidden = stage !== 2;
+  /* stages 2-3 : still diagram instead of the 3D whirl */
+  var diag = stage === 2 || stage === 3;
+  $("prDiagram").hidden = !diag;
+  renderer.domElement.style.display = diag ? "none" : "";
+  $("prLegend").style.display = diag ? "none" : "";
+  $("frameChip").style.display = diag ? "none" : "";
+  document.querySelector("#basicMode .slow-note").style.display = diag ? "none" : "";
+  if (diag) buildDiagram();
+  if (stage === 2) buildEnergy();
   $("prCoilBox").hidden = stage < 3;
   $("prCompBox").hidden = stage !== 6;
   $("prSpecBox").hidden = stage !== 7;
-  $("prCoilLab").textContent = stage === 7 ? "受信コイルの出力信号（FID）" : "受信コイルの出力信号";
-  $("frameChip").textContent = "実験室系（装置から見た視点）";
+  if (stage === 7) $("specMsg").textContent = "まだピークはありません。波を測ってから、「波の中から周波数を取り出す」を押してください。";
+  $("prCoilLab").textContent = "受信コイルの波";
+  $("prCoilHint").textContent = stage === 7 ? "この波の中に、磁化の回る速さが入っています"
+    : stage >= 4 ? "横に倒れた磁化が回ると、受信コイルに波が出ます"
+    : "受信コイルの軸は横向きです。軸を貫く磁場の変化だけを受け取ります";
+  document.querySelector("#roMz .name").textContent = "縦向きの成分";
+  document.querySelector("#roMxy .name").textContent = "横向きの成分";
+  document.querySelector("#roMmag .name").textContent = "合計の矢印の長さ";
+  $("frameChip").textContent = "装置から見た図";
+  document.querySelector("#basicMode .slow-note").textContent =
+    "※ この図では、矢印の回転を極端にゆっくりにしています。実際の水素の回転は400 MHz級で、目には見えません。矢印は、磁石の向きを考えるための模式図です。";
   b0Arrow.visible = stage !== 1; b0Label.visible = stage !== 1;
   coilGroup.visible = stage >= 3;
   $("prPrev").disabled = stage === 1;
@@ -9317,6 +10073,7 @@ function updateStageUI() {
 $("prPrev").addEventListener("click", function () { setStage(stage - 1); });
 $("prNext").addEventListener("click", function () { setStage(stage + 1); });
 $("prReset").addEventListener("click", function () { specData = null; resetStage(); resize(); });
+$("cConvert").addEventListener("click", function () { convertSpectrum(false); });
 $("prPause").addEventListener("click", function () {
   paused = !paused;
   if (!paused && scrubbing) {
@@ -9349,7 +10106,7 @@ $("prSpeed").addEventListener("input", function () {
 
 /* ---------- readouts & status ---------- */
 var lastStatus = "";
-function fmt2(v) { return v.toFixed(2).replace("-", "−"); }
+function fmt2(v) { var s = v.toFixed(2); if (s === "-0.00") s = "0.00"; return s.replace("-", "−"); }
 function updateReadouts() {
   var mxy = Math.hypot(M.x, M.y);
   var mmag = Math.hypot(M.x, M.y, M.z);
@@ -9361,29 +10118,56 @@ function updateReadouts() {
   $("barMmag").style.width = Math.min(100, mmag * 100) + "%";
   var ro = "";
   if (stage === 2) {
-    var up = spins.filter(function (s) { return s.up; }).length;
-    $("popUpBar").style.width = (up / spins.length * 100) + "%";
-    $("popDownBar").style.width = ((spins.length - up) / spins.length * 100) + "%";
-    $("popUpVal").textContent = up + " / " + spins.length;
-    $("popDownVal").textContent = (spins.length - up) + " / " + spins.length;
     var lam = $("cLarmor");
     if (lam) lam.textContent = (0.85 * params.B0).toFixed(2) + " Hz";
-    ro = "横成分は打ち消し合い、Mzだけが偏りの分だけ残ります（Mの矢印は誇張表示）。";
+    ro = "個々の核の回るタイミングは、バラバラです。そのため、横向きの成分は打ち消し合います。縦向きの成分だけが、数の偏りの分だけ残ります。合計の磁化の太い矢印は、長さを誇張して描いています。";
   } else if (stage === 3) {
     ro = params.align < 0.05
-      ? "個々は回っているのに、横磁化はほぼゼロ。コイル信号もゼロです。"
-      : "位相がそろうほど横磁化が残り、コイル信号が現れます。";
+      ? "個々の核は回っています。ただし、横向きの成分は打ち消し合っています。そのため、受信コイルの波はゼロです。"
+      : "回るタイミングがそろうほど、横向きの成分が残ります。横向きの成分が残るほど、受信コイルの波が現れます。";
   } else if (stage === 5) {
-    ro = "RFのずれ " + params.rfOffset.toFixed(2) + " Hz ／ 核の周波数（表示）" + (0.85 * params.B0).toFixed(2) +
-      " Hz。信号の周波数は核の周波数で、RFでは決まりません。";
+    ro = Math.abs(params.rfOffset) < 0.03
+      ? "水素の磁化が回る速さは400.00 MHzです。電波が振動する速さも400.00 MHzです。2つの速さが合っているので、磁化は横へ大きく倒れます。磁化が大きく倒れるので、受信コイルの波も大きくなります。"
+      : "水素の磁化が回る速さは400.00 MHzです。電波が振動する速さは" + rfMHz().toFixed(2) + " MHzです。電波の方が" +
+        (params.rfOffset > 0 ? "速く" : "遅く") + "、水素の回る速さから" + rfWord(params.rfOffset) +
+        "状態です。2つの速さがずれているので、磁化は倒れにくくなります。磁化が倒れにくいので、受信コイルの波は小さくなります。";
   } else if (stage === 6) {
-    ro = "いまのモデル：" + { none: "緩和なし", t1: "T1だけ", t2: "T2だけ", both: "T1とT2の両方" }[params.relaxMode] +
-      (params.inhom > 0 ? "＋磁場の不均一さ " + params.inhom.toFixed(2) + "（T2*）" : "") +
-      "。|M|が変わることに注目してください。";
+    ro = "実際の試料では、横に倒れた成分（橙の線）は小さくなります。横に倒れた成分が小さくなると、受信コイルの波も小さくなります。縦向きの成分（青の線）は、元の大きさへ戻ります。縦向きの成分が戻ると、次の測定の準備が整います。";
   } else if (stage === 7) {
-    ro = species.map(function (s, i) {
-      return "種類" + (i + 1) + "：" + s.f.toFixed(2) + " Hz・量×" + s.amt.toFixed(2);
-    }).join("　／　");
+    var fA = (params.waveFreq - params.sep / 2).toFixed(2);
+    var fB = (params.waveFreq + params.sep / 2).toFixed(2);
+    if (pulse) {
+      ro = "電波を当てています。電波が止まると、受信コイルの波の測定が始まります。";
+    } else if (params.species === 3) {
+      var fC = (params.waveFreq + params.sep).toFixed(2);
+      var fA3 = (params.waveFreq - params.sep).toFixed(2);
+      ro = specData
+        ? "3種類の水素の速さは、表示用に " + fA3 + " Hz と " + params.waveFreq.toFixed(2) + " Hz と " + fC +
+          " Hz です。取り出したピークは、その3つの位置に3本立っています。"
+        : detecting
+          ? "波を測っています。3種類の水素の速さは、表示用に " + fA3 + " Hz と " + params.waveFreq.toFixed(2) +
+            " Hz と " + fC + " Hz です。受信コイルの波は、3つの波が重なった形です。波は緩和でだんだん小さくなります。少し待ってから、「② 波の中から周波数を取り出す」を押してください。"
+          : "3種類の水素の速さは、表示用に " + fA3 + " Hz と " + params.waveFreq.toFixed(2) + " Hz と " + fC +
+            " Hz です。まず「① 倒して、波を測る」を押してください。";
+    } else if (params.species === 2) {
+      ro = specData
+        ? "2種類の水素の速さは、表示用に " + fA + " Hz と " + fB + " Hz です。取り出したピークは、" +
+          fA + " と " + fB + " の位置に2本立っています。"
+        : detecting
+          ? "波を測っています。2種類の水素の速さは、表示用に " + fA + " Hz と " + fB +
+            " Hz です。受信コイルの波は、2つの波が重なった形です。少し待ってから、「② 波の中から周波数を取り出す」を押してください。"
+          : "2種類の水素の速さは、表示用に " + fA + " Hz と " + fB +
+            " Hz です。まず「① 倒して、波を測る」を押してください。";
+    } else {
+      ro = specData
+        ? "波の速さは、表示用に " + params.waveFreq.toFixed(2) + " Hz です。取り出したピークは、" +
+          params.waveFreq.toFixed(2) + " の位置に立っています。"
+        : detecting
+          ? "波を測っています。波の速さは、表示用に " + params.waveFreq.toFixed(2) +
+            " Hz です。少し待ってから、「② 波の中から周波数を取り出す」を押してください。"
+          : "波の速さは、表示用に " + params.waveFreq.toFixed(2) +
+            " Hz です。まず「① 倒して、波を測る」を押してください。";
+    }
   }
   if ($("prReadout").textContent !== ro) $("prReadout").textContent = ro;
   var timeSlider = $("prTime");
@@ -9393,15 +10177,13 @@ function updateReadouts() {
   $("prTimeVal").textContent = (simTime - t0).toFixed(1) + " s" + (scrubbing ? "（記録を見ています）" : "");
 
   var st;
-  if (pulse) st = "照射中：B₁のまわりを磁化が倒れています。この間、コイルでは検出していません。";
-  else if (stage === 1) st = params.b0on ? "歳差運動中：矢印はB₀のまわりを回り続けます（倒れ込みません）。" : "磁場なし：矢印は止まったままです。B₀をかけてみてください。";
-  else if (stage === 2) st = "熱平衡：個々は歳差していますが、合計のMは縦向きで静止しています。";
-  else if (stage === 3) st = mxy > 0.05 ? "横磁化が回り、コイルを通る磁束が変化して信号が出ています。" : "横磁化が打ち消し合い、コイル信号はゼロです。";
-  else if (detecting && mxy > 0.03) st = labTarget === 0
-    ? "回転座標系：歳差は止まって見えます。コイル信号は実験室系の回転から生まれています。"
-    : "検出中：横磁化が回り、コイル信号が出ています。";
-  else if (stage >= 4 && Math.abs(M.z - 1) > 0.05 && mxy <= 0.03) st = "横磁化はほぼありません。信号は出ません（180°パルスの直後など）。";
-  else st = "熱平衡：MはB₀と平行で静止しています。パルスを当ててみてください。";
+  if (pulse) st = "電波を当てています。磁化が倒れている間、受信コイルではまだ波を測っていません。";
+  else if (stage === 1) st = params.b0on ? "矢印は、磁場 B₀ のまわりを回り続けています。矢印は、倒れ込みません。" : "磁場がありません。矢印は止まったままです。「磁場 B₀ をかける」を押してみてください。";
+  else if (stage === 2) st = "個々の核は回っています。ただし、回るタイミングはバラバラです。そのため、合計の磁化の矢印は縦向きで止まっています。";
+  else if (stage === 3) st = mxy > 0.05 ? "横向きの成分が回っています。そのため、受信コイルに波が出ています。" : "横向きの成分は打ち消し合っています。そのため、受信コイルの波はゼロです。";
+  else if (detecting && mxy > 0.03) st = "横に倒れた磁化が回っています。そのため、受信コイルに波が出ています。";
+  else if (stage >= 4 && Math.abs(M.z - 1) > 0.05 && mxy <= 0.03) st = "横向きの成分がほぼありません。そのため、受信コイルに波は出ていません。";
+  else st = stage >= 5 ? "合計の磁化の矢印は、縦を向いて止まっています。磁化を倒してみてください。" : "合計の磁化の矢印は、縦を向いて止まっています。電波のパルスを当ててみてください。";
   if (st !== lastStatus) { $("statusPill").textContent = st; lastStatus = st; }
 }
 
@@ -9418,7 +10200,7 @@ function animate(now) {
     if (guard >= 400) acc = 0;
   }
   sys.rotation.z = thetaD;
-  var showSpins = stage !== 7 && stage !== 4 && stage !== 5;
+  var showSpins = stage === 1;
   spinArrows.forEach(function (a, i) {
     if (!showSpins || i >= spins.length) { a.visible = false; return; }
     var s = spins[i];
@@ -9437,9 +10219,23 @@ function animate(now) {
     mLabel.visible = mLen > 0.1;
     mLabel.position.set(M.x * SCALE * mScale + 0.3, M.y * SCALE * mScale, M.z * SCALE * mScale + 0.18);
     mxyArrow.userData.set({ x: M.x, y: M.y, z: 0 }, Math.hypot(M.x, M.y) * SCALE * mScale);
+    if (stage >= 5) mxyArrow.visible = false;
   }
   b1Arrow.visible = !!pulse; b1Label.visible = !!pulse;
   coilMat.opacity = pulse ? 0.35 : 0.85;
+  if (stage === 2 || stage === 3) updateDiagram();
+  /* dashed tip-orbit circle; hidden in the rotating frame (the tip
+     does not traverse it there) and when it would coincide with
+     the projected trail in the xy plane */
+  var cRad = Math.hypot(M.x, M.y) * SCALE * mScale;
+  var cZ = M.z * SCALE * mScale;
+  preCircle.visible = stage !== 2 && stage !== 3 && cRad > 0.12 &&
+    Math.abs(cZ) > 0.16 && labWeight > 0.5;
+  if (preCircle.visible) {
+    preCircle.scale.set(cRad, cRad, 1);
+    preCircle.position.z = cZ;
+  }
+  trailLine.visible = stage === 4;
   if (trailDirty) { syncTrail(); trailDirty = false; }
   var blend = 1 - labWeight;
   var r = camR - 0.55 * blend, el = camEl + 0.06 * blend;
@@ -9448,7 +10244,6 @@ function animate(now) {
   renderer.render(scene, camera);
   frameCount++;
   if (frameCount % 3 === 0) { updateReadouts(); drawCoil(); if (stage === 6) drawComp(); }
-  if (stage === 7 && detecting && frameCount % 24 === 0 && specBuf.length > FS) convertSpectrum(true);
 }
 resetStage();
 resize();
