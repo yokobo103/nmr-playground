@@ -113,7 +113,7 @@
       .ro-step .ro-d{ font-size:12.5px; color:var(--sub); line-height:1.6; }
       .ro-arrow{ align-self:center; color:#8fa9c9; font-weight:700; }
       @media (max-width:760px){ .ro-arrow{ display:none; } }
-      /* chapter 1 : CH2 is the only protagonist. X sits on two
+      /* chapter 1 : CH2 peak position only. X sits on two
          shelves -- electron-pulling vs field-changing -- so the
          same CH2 peak can be moved for two different reasons. */
       .deriv-shelf{ margin-top:12px; }
@@ -125,12 +125,12 @@
       .deriv-shelf-lab.elec{ background:#1d4ed8; }
       .deriv-shelf-lab.mag{ background:#334155; }
       .deriv-shelf-lab .lab-dot{ display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:4px; vertical-align:1px; }
-      /* colour legend for chapter 1: colour = meaning, selection = frame */
+      /* chapter 1 legend: only the blue-density encoding stays;
+         orange CH2, purple/green and the selection check are
+         labelled where they appear */
       .deriv-legend{ display:flex; flex-wrap:wrap; gap:5px 14px; margin:10px 0 0; font-size:11.5px; color:var(--sub); line-height:1.5; }
       .deriv-legend .lg{ display:inline-flex; align-items:center; gap:5px; white-space:nowrap; }
-      .deriv-legend .lg-dot{ width:11px; height:11px; border-radius:50%; flex:none; }
       .deriv-legend .lg-grad{ width:24px; height:11px; border-radius:6px; flex:none; background:linear-gradient(90deg,#1d4ed8,#60a5fa); }
-      .deriv-legend .lg-sel{ display:inline-block; border:2.5px solid #1e293b; border-radius:5px; padding:0 4px; font-size:10px; font-weight:700; color:#1e293b; background:#fff; line-height:1.5; }
       .deriv-shelf-note{ font-size:12px; color:var(--sub); line-height:1.55; }
       .deriv-row{ display:grid; gap:8px; margin-top:13px; }
       .deriv-row-elec{ grid-template-columns:repeat(6,1fr); }
@@ -449,11 +449,6 @@
         border:1.5px solid #fdba74; background:#fff7ed; color:#7c2d12;
         border-radius:10px; padding:7px 11px; margin:2px 0 6px;
         font-size:12.5px; line-height:1.55;
-      }
-      .pos-only-note .pon-lab{
-        display:inline-block; background:#ea580c; color:#fff; font-weight:700;
-        font-size:11.5px; border-radius:999px; padding:1px 9px; margin-right:8px;
-        white-space:nowrap;
       }
       /* console grid */
       .console-grid{
@@ -1843,53 +1838,16 @@
       .ex-sel-btn .ex-sel-name{ font-size:12.5px; white-space:nowrap; }
       .ex-card{ padding:12px 14px; }
 
-      /* explanation overlay over the whole molecule card */
-      .mol-card{ position:relative; scroll-margin-top:196px; }
-      .why-overlay{
-        position:absolute; inset:0; z-index:6; border-radius:12px;
-        background:#fff; display:flex; flex-direction:column; overflow:hidden;
-      }
-      .why-overlay-head{
-        flex:none; display:flex; align-items:center; gap:8px;
-        padding:9px 12px; border-bottom:1px solid var(--line); background:#f4f8fd;
-      }
-      .why-overlay-title{ font-size:14px; font-weight:700; color:var(--blue); }
-      .why-overlay-group{ font-size:12px; font-weight:700; color:var(--sub); min-width:0;
-        white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-      .why-close-btn{
-        margin-left:auto; flex:none; appearance:none; cursor:pointer; font:inherit;
-        border:1.5px solid #c3d2e4; background:#fff; color:var(--blue);
-        border-radius:9px; padding:5px 12px; font-size:12.5px; font-weight:700; min-height:34px;
-      }
-      .why-overlay-body{ flex:1 1 auto; min-height:0; overflow-y:auto; padding:4px 14px 12px;
-        overscroll-behavior:contain; }
-      .why-overlay-body .meter-row:first-child{ margin-top:10px; }
-      /* phone: the card-face overlay sat partly under the sticky
-         spectrum (close button hidden) and its inner scroll
-         trapped the page scroll, so the text could neither be
-         read to the end nor closed. On a phone it becomes a
-         full-screen sheet instead: head with the close button
-         always on screen, body scrolls inside, page behind it
-         locked. Wider screens keep the card-face overlay. */
+      /* explanation + breakdown open inside the detail card,
+         under the button: beside the model on wide screens,
+         below it on a phone. The model is never covered, so
+         the cloud / arrows stay readable while reading. */
+      .mol-card{ scroll-margin-top:196px; }
+      #whyPanel{ border-top:1px dashed var(--line); margin-top:10px; }
+      #whyPanel .meter-row:first-child{ margin-top:10px; }
       @media (max-width:760px){
-        body.why-open{ overflow:hidden; }
-        .why-overlay{
-          position:fixed; z-index:70; border-radius:14px;
-          top:max(8px, env(safe-area-inset-top, 0px));
-          left:8px; right:8px;
-          bottom:calc(8px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-          border:1px solid #c9d6e6;
-          box-shadow:0 18px 44px rgba(23,43,72,.32);
-        }
-        .why-overlay-head{ padding:8px 10px 8px 14px; }
-        .why-close-btn{ min-height:44px; padding:8px 16px; font-size:13.5px; }
-        .why-overlay-body{
-          overflow-y:auto; touch-action:pan-y;
-          -webkit-overflow-scrolling:touch;
-          padding:6px 16px 20px;
-        }
-        .why-overlay-body .dt-desc{ font-size:14px; line-height:1.8; }
-        .why-overlay-body .note{ font-size:12.5px; line-height:1.75; }
+        #whyPanel .dt-desc{ font-size:14px; line-height:1.8; }
+        #whyPanel .note{ font-size:12.5px; line-height:1.75; }
       }
 
       /* block-lab shelves: names never wrap */
@@ -2110,7 +2068,6 @@
         .shelf-side .bchip .bname{ font-size:10px; letter-spacing:-.3px; }
         .shelf-side .shelf-group{ font-size:9px; letter-spacing:-.4px; }
         .shelf-side .bchip .bmini{ width:20px; height:17px; }
-        .why-overlay-body{ padding:4px 12px 10px; }
       }
     </style>
     <style>
@@ -3217,7 +3174,7 @@
           <span class="spec-title" id="specTitle">¹H NMRスペクトル ― エタノール</span>
           <span class="spec-hint">ピークのまとまりをタップすると、分子の対応する水素が光ります</span>
         </div>
-        <p class="pos-only-note" id="posOnlyNote"><span class="pon-lab">主役は真ん中のCH₂だけ</span>スペクトルに出すのは橙の<b>CH₂ピーク1本だけ</b>です。他の水素のピークは出しません。実際の<b>割れ方（多重度）と面積（積分）は描かず</b>、横の位置だけを見ます。</p>
+        <p class="pos-only-note" id="posOnlyNote">スペクトルに出すのは橙の<b>CH₂ピーク1本だけ</b>です。他の水素のピークは出しません。実際の<b>割れ方（多重度）と面積（積分）は描かず</b>、横の位置だけを見ます。</p>
         <canvas id="specMain"></canvas>
         <canvas id="insetStrip" aria-label="芳香族領域の拡大図"></canvas>
         <div class="gchips" id="gchips" role="group" aria-label="水素の基を選ぶ"></div>
@@ -3544,19 +3501,15 @@
         </div>
       </section>
 
-      <!-- chapter 1 : CH2 is the only protagonist, X on two shelves -->
+      <!-- chapter 1 : X on two shelves, CH2 peak position only -->
       <section class="card block-card" id="derivCard" aria-label="官能基Xの差し替え">
         <div class="block-head">
-          <span class="block-title">主役は真ん中のCH₂だけ ― Xを替えて、ピークの左右を見る</span>
+          <span class="block-title">Xを替えて、ピークの左右を見る</span>
           <span class="block-formula mono" id="derivFormula">CH₃–CH₂–OH</span>
         </div>
         <p class="note" style="margin:0">骨格は CH₃–<b>CH₂</b>–X で固定し、Xだけを替えます。理由は2つあります。<b>①電子を引っ張る</b>とCH₂の電子雲が薄くなって左へ。<b>②周りの磁場を変える</b>と、CH₂が感じる磁場が強まれば左、弱まれば右へ押し戻されます。同じCH₂が、理由違いで同じ向きにも逆向きにも動きます。</p>
         <p class="deriv-legend" aria-label="第1章の色の意味">
-          <span class="lg"><span class="lg-dot" style="background:#ea580c"></span>橙＝主役のCH₂とそのピーク</span>
           <span class="lg"><span class="lg-grad"></span>青の濃さ＝電子雲の密度（濃い＝厚い）</span>
-          <span class="lg"><span class="lg-dot" style="background:#7c3aed"></span>紫＝誘起磁場が強める</span>
-          <span class="lg"><span class="lg-dot" style="background:#059669"></span>緑＝誘起磁場が弱める</span>
-          <span class="lg"><span class="lg-sel">✓</span>黒枠＋✓＝選択中のX</span>
         </p>
         <div class="deriv-shelf">
           <p class="deriv-shelf-head"><span class="deriv-shelf-lab elec">棚① 電子を引っ張る</span><span class="deriv-shelf-note">引くほど電子雲が薄く淡い青になり、CH₂ピークは左（低磁場）へ</span></p>
@@ -4118,16 +4071,6 @@
           </div>
           <p class="mol-cloud-note" id="cloudNote">水色の雲が、選んだ水素のまわりの電子雲です。酸素に引っ張られて薄くなると、遮蔽が弱まります。</p>
           <p class="note">光り方：選択中の基は濃く、<button class="term" data-term="coupling">スピン結合</button>の相手（隣の基）は淡く光ります。</p>
-          <!-- explanation overlay: covers the whole molecule card while
-               the spectrum stays visible; long text scrolls inside -->
-          <div class="why-overlay" id="whyOverlay" hidden>
-            <div class="why-overlay-head">
-              <span class="why-overlay-title">解説と内訳</span>
-              <span class="why-overlay-group" id="whyOverlayGroup"></span>
-              <button class="why-close-btn" id="whyCloseBtn" type="button">閉じる ×</button>
-            </div>
-            <div class="why-overlay-body" id="whyOverlayBody"></div>
-          </div>
         </section>
 
         <!-- block lab : right shelf, right of the molecule -->
@@ -5005,11 +4948,11 @@ var MOLECULES = {
     groups: {}
   },
   deriv: {
-    name: "CH₂主役の骨格", formula: "CH₃–CH₂–OH", ppmMax: 5,
+    name: "CH₃–CH₂–X", formula: "CH₃–CH₂–OH", ppmMax: 5,
     order: ["ch2"], chipOrder: ["ch2"], def: "ch2",
     cloudNote: "光っているのは真ん中のCH₂だけです。雲はCH₂の水素の電子雲で、薄く淡い青なほど電子が引かれています（棚①）。棚②では雲の厚さとピーク位置がずれるのが見どころです。",
     foot: "橙のCH₂ピークだけを単一ピークで示しています（他の水素のピーク・割れ方・面積は省略）。位置は文献の代表値で、溶媒や濃度で少し動きます。右端の灰色のピークが基準（TMS・0 ppm）です。",
-    legend: "<div class=\"row\"><span class=\"dot\" style=\"background:#ea580c\"></span>主役のCH₂（光る）</div>" +
+    legend: "<div class=\"row\"><span class=\"dot\" style=\"background:#ea580c\"></span>CH₂</div>" +
             "<div class=\"row\"><span class=\"dot\" style=\"background:#3b4756\"></span>炭素 C</div>" +
             "<div class=\"row\"><span class=\"dot\" style=\"background:#e8edf3;border:1px solid #b6c2d2\"></span>他の水素 H（ピークは省略）</div>" +
             "<div class=\"row\"><span class=\"dot\" style=\"background:#2563eb\"></span>電子雲（青の濃さ＝密度）</div>",
@@ -6180,10 +6123,6 @@ function renderDetail() {
   var dv = (trans && curMol === "lab" && selGroup === "ch2") ? displayValues(performance.now()) : null;
   var shiftDisp = dv ? dv.shift : liveShift(g);
   $("whyPanel").hidden = !whyOpen;
-  $("whyOverlay").hidden = !whyOpen;
-  /* phone sheet locks the page behind it (CSS, <=760px only) */
-  document.body.classList.toggle("why-open", whyOpen);
-  $("whyOverlayGroup").textContent = g.label + "（" + fmtShift(g, shiftDisp) + " ppm）";
   $("whyBtn").setAttribute("aria-expanded", whyOpen ? "true" : "false");
   $("whyBtn").textContent = whyOpen ? "解説と内訳を閉じる" : "なぜ？ ― 解説と内訳を開く";
   $("dtBadge").style.background = g.color;
@@ -6299,31 +6238,15 @@ $("envReset").addEventListener("click", function () {
   selSub = -1;
   refreshLive();
 });
-/* the explanation lives on the molecule card's face, not in the
-   detail column: opening it covers the model, the spectrum stays */
-$("whyOverlayBody").appendChild($("whyPanel"));
+/* the explanation opens in place in the detail card (beside the
+   model on wide screens, below it on a phone); nothing covers
+   the model and the page does not jump */
 function setWhyOpen(open) {
   whyOpen = open;
   renderDetail();
   drawSpectrum();
-  if (whyOpen) {
-    /* always start reading from the top */
-    $("whyOverlayBody").scrollTop = 0;
-    /* phone: full-screen sheet, no need to scroll the card
-       into view behind it */
-    if (window.innerWidth <= 760) return;
-    var r = $("molCard").getBoundingClientRect();
-    var spec = document.querySelector(".spec-card");
-    var sr = spec.getBoundingClientRect();
-    var occluded = getComputedStyle(spec).position === "sticky" &&
-      sr.bottom > r.top && sr.top < r.bottom && sr.right > r.left && sr.left < r.right;
-    if (r.top < 0 || r.bottom > window.innerHeight || occluded) {
-      $("molCard").scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }
 }
 $("whyBtn").addEventListener("click", function () { setWhyOpen(!whyOpen); });
-$("whyCloseBtn").addEventListener("click", function () { setWhyOpen(false); });
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape" && whyOpen) setWhyOpen(false);
 });
@@ -7719,7 +7642,7 @@ function buildLabVis() {
 
 
 /* ============================================================
-   CHAPTER 1 : CH2 is the only protagonist
+   CHAPTER 1 : CH2 peak position only
    Skeleton CH3-CH2-X fixed, only X changes, and only the central
    CH2 peak is drawn (other hydrogens' peaks are omitted; in the
    model only CH2 lights up). X sits on two shelves:
@@ -7738,7 +7661,7 @@ var DERIV_X = [
   { key: "H", shelf: "elec", formula: "CH₃–CH₃", name: "エタン", xLabel: "–H",
     trait: "エタン<br />引っ張り：なし（基準）",
     ch2: 0.86, elec: 0.00, curr: 0.00,
-    desc: "X = H、つまりエタンです。引っ張る相手がいないので、主役の炭素（実際はもう一方のCH₃と等価）の電子雲は厚く濃い青いまま残り、遮蔽が強く、ピークは高磁場側の 0.86 ppm にあります。これが「引っ張られていない」基準の位置です。棚①を右へ進むほど、雲が薄く淡い青になってピークが左へ動くのを見てください。" },
+    desc: "X = H、つまりエタンです。引っ張る相手がいないので、真ん中の炭素（実際はもう一方のCH₃と等価）の電子雲は厚く濃い青いまま残り、遮蔽が強く、ピークは高磁場側の 0.86 ppm にあります。これが「引っ張られていない」基準の位置です。棚①を右へ進むほど、雲が薄く淡い青になってピークが左へ動くのを見てください。" },
   { key: "NH2", shelf: "elec", formula: "CH₃–CH₂–NH₂", name: "エチルアミン", xLabel: "–NH₂",
     trait: "エチルアミン<br />引っ張り：中くらい（窒素）",
     ch2: 2.65, elec: 1.79, curr: 0.00,
@@ -7788,8 +7711,8 @@ function buildDerivGroups() {
   var elecShift = 0.86 + d.elec;
   var gs = {
     ch2: {
-      id: "ch2", label: "CH₂（主役）", specLabel: "CH₂",
-      sub: d.key === "H" ? "主役の炭素（X = H ではCH₃で、左と等価）"
+      id: "ch2", label: "CH₂", specLabel: "CH₂",
+      sub: d.key === "H" ? "真ん中の炭素（X = H ではCH₃で、左と等価）"
         : "真ん中のメチレン基（Xの隣の炭素についた水素）",
       shift: d.ch2, dec: 2, integral: 2, color: "#ea580c",
       neighbor: null, neighbors: [], neighborCount: 0, countEditable: false,
@@ -7828,8 +7751,8 @@ function buildDerivVis() {
   var d = derivDef();
   var Ca = POS.Ca, Cb = POS.Cb, Xp = POS.O;
   vis.oPos = Xp;
-  /* only CH2 is a selectable / glowing group; everything else is
-     drawn muted so the protagonist stays unambiguous */
+  /* only CH2 is a selectable / glowing group; everything else
+     is drawn muted */
   vis.groupMeshes = { ch2: [] };
   vis.hMeshes = { ch2: [] };
   function regAtom(vis2, pos, r, color, gid, isH) {
@@ -8128,7 +8051,7 @@ function buildDerivButtons() {
   });
   var isMag = cur.shelf === "mag";
   $("derivFormula").textContent = cur.formula;
-  $("derivName").textContent = cur.name + " ― 主役のCH₂ピークは " +
+  $("derivName").textContent = cur.name + " ― CH₂ピークは " +
     cur.ch2.toFixed(2) + " ppm（代表値）です。" +
     (cur.key === "PH" ? "棚①のNH₂と同じ位置ですが、雲は厚いままです。"
       : cur.key === "CCH" ? "雲は薄いのに、磁場が弱まる分だけ右に押し戻されています。"
@@ -8828,7 +8751,7 @@ function setMolecule(mid) {
 var ROOMS = {
   ch1: {
     title: "第1章　なぜ移動する？ ― 化学シフト",
-    takeaway: "主役は真ん中の<b>CH₂だけ</b>。ピークの<b>横の位置</b>は、電子密度と、周りの磁場の2つで決まります。",
+    takeaway: "ピークの<b>横の位置</b>は、電子密度と、周りの磁場の2つで決まります。",
     feature: "骨格 CH₃–CH₂–X は固定して、官能基Xだけを替えます。棚①は電子を引っ張るXで、引くほどCH₂の電子雲が薄くなってピークは左へ。棚②は磁場を変えるXで、感じる磁場が強まれば左、弱まれば右へ押し戻されます。同じCH₂が理由違いで同じ向きにも逆向きにも動くのが見どころです。",
     canSay: "位置で環境が分かる ― 電子を引く官能基の隣ほど左へ、誘起磁場が強める場所でも左へ、弱める場所では右へ押し戻される。",
     nextQ: "でも、水素が何個あるかは位置だけでは分からない。",
