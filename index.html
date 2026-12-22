@@ -2985,7 +2985,7 @@
         #deviceMode .dev-flow-item{ flex-basis:calc(50% - 4px); }
       }
     </style>
-    <meta property="og:title" content="NMRって何を見てる？｜イメージで感じるNMR">
+  <meta property="og:title" content="NMRって何を見てる？｜イメージで感じるNMR">
 <meta property="og:description" content="なぜ移動する？面積は何を表す？なぜ分かれる？スペクトル1枚から分子を読むための順路。">
 <meta property="og:image" content="https://yokobo103.github.io/nmr-playground/ogp.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -3161,9 +3161,9 @@
         <p class="cr-bridge">隣が1個なら2本。では隣の水素が2個・3個なら、各核スピンの向きの組み合わせで何本？ ― 下のスペクトルと組み合わせの絵で数え、<b>カップリング棚</b>で隣の数を替えて確かめます。</p>
         <button class="why-btn" id="crWhyBtn" aria-expanded="false" aria-controls="crWhyPanel">なぜ？ ― 電子が伝令をする仕組みと、「直接ではない」理由を開く</button>
         <div class="cr-why" id="crWhyPanel" hidden>
-          <p><b>伝わり方。</b>隣の水素それぞれの核スピンが上向きだと、その水素と炭素をつなぐ結合の電子スピンに偏りができ、核スピンの向きが電子側へ伝わります。同じ炭素につながる次の結合では偏りが逆向きに、という具合に、偏りは結合ごとに交互に反転しながら、炭素―炭素の結合を越えて、見ている水素まで届きます。届いた偏りで見ている水素が感じる磁場がわずかに変わり、ピークの位置がずれます。隣の向きが逆なら、偏りも全部逆になって、ずれも反対側になります。</p>
+          <p><b>伝わり方。</b>隣の水素それぞれの核スピンが上向きだと、その水素と炭素をつなぐ結合の電子スピンに偏りができ、核スピンの向きが電子側へ伝わります。この模式図では、偏りの向きが結合ごとに交互に変わる形で、炭素―炭素の結合を越えて見ている水素まで届く様子を表しています。実際の電子の応答はもっと複雑です。届いた偏りで見ている水素が感じる磁場がわずかに変わり、ピークの位置がずれます。隣の向きが逆なら、偏りも全部逆になって、ずれも反対側になります。</p>
           <p><b>矢印の意味。</b>電子は各結合で対になっていて、図の矢印は「どちらの向きがわずかに多いか」という偏りを、2対1に誇張した模式図です。実際の偏りはごく小さいものです。電子そのものが隣から移動してくるわけではありません。「伝令」は、偏りの伝わり方のたとえです。</p>
-          <p><b>磁石同士が直接引き合っているのではありません。</b>水素同士は小さな磁石ですが、液体中では分子が絶えず回転し、空間越しの磁石同士の影響は平均化されて消えます。残るのは結合の電子を通る影響で、だから結合を何本たどるかで強さが決まります。隣は3本で強く、1つ飛ばしは4本で弱く、向かいは5本でほぼゼロです（第6章の図につながります）。芳香環では電子が環全体に広がっているので、離れた相手にも影響が届きやすくなります。</p>
+          <p><b>磁石同士が直接引き合っているのではありません。</b>水素同士は小さな磁石ですが、液体中では分子が絶えず回転し、空間越しの磁石同士の影響は平均化されて消えます。残るのは結合の電子を通る影響で、たどる結合が多いほど弱くなる傾向があり、立体構造でも変わります。芳香環では隣（3本）が強く、1つ飛ばし（4本）は弱く、向かい（5本）はほぼゼロです（第6章の図につながります）。芳香環では電子が環全体に広がっているので、離れた相手にも影響が届きやすくなります。</p>
           <p><b>二重線とJ。</b>試料の中には、隣が上向きの分子と下向きの分子がほぼ半分ずつあります。だから見ている水素のピークは2つの位置に、同じ高さで出て二重線になります。2本の間隔が結合定数 J（Hz）で、装置の磁場の強さによらず一定です。どちらが左になるかはJの符号で決まります。隣同士の水素のJ（³J）はふつう正なので、この図では上向きが右、下向きが左です。大事なのは、向きによって位置が2つに分かれることです。</p>
         </div>
       </section>
@@ -3178,7 +3178,7 @@
         <canvas id="specMain"></canvas>
         <canvas id="insetStrip" aria-label="芳香族領域の拡大図"></canvas>
         <div class="gchips" id="gchips" role="group" aria-label="水素の基を選ぶ"></div>
-        <p class="spec-foot" id="specFoot">ピークの分裂間隔は J ≈ 7 Hz（見やすいよう間隔は広げて表示）。OH は分子同士の水素の交換のため、通常はシングレットとして現れます。ピーク下の数字は<button class="term" data-term="integral">積分値</button>（面積比 ＝ 水素の個数比 3 : 2 : 1）です。</p>
+        <p class="spec-foot" id="specFoot">ピークの分裂間隔は J ≈ 7 Hz（見やすいよう間隔は広げて表示）。OH は分子同士の水素の交換のため、通常はシングレットとして現れます。ピーク下の数字は<button class="term" data-term="integral">積分値</button>（きれいに測れた場合の面積比 ＝ 水素の個数比 3 : 2 : 1）です。</p>
       </section>
 
       <!-- chapter 4 : ring-current field lines (always visible) -->
@@ -3187,7 +3187,7 @@
           <span class="ring-title"><button class="term" data-term="ringcurrent">環電流</button>が作る磁場 ― 向きで見る</span>
           <span class="spec-hint">ベンゼン環を横から見た断面です</span>
         </div>
-        <p class="ring-lead">図は、<b>B₀が環の面に垂直な向き</b>（環電流が最大になる向き）で描いています。環の外側では、環電流の作る誘起磁場が B₀ と<b>同じ向きに重なって</b>、水素が感じる磁場が強くなります。感じる磁場が強いほど共鳴周波数は高く、ppm は大きくなって、軸の左に出ます。</p>
+        <p class="ring-lead">図は、<b>B₀が環の面に垂直な向き</b>（環電流が最大になる向き）で描いています。環の外側では、環電流の作る誘起磁場が B₀ と<b>同じ向きに重なって</b>、水素が感じる磁場を強めます。感じる磁場が強いほど共鳴周波数は高く、ppm は大きくなって、軸の左に出ます。</p>
         <figure class="ring-fig">
             <svg viewBox="0 0 560 348" role="img" aria-label="環電流の誘起磁場の磁力線。外部磁場B0がベンゼン環の面に垂直な向きで描かれており、この向きで環電流が最大になる。環の外側では誘起磁場が外部磁場と同じ向きに重なって強くなり、環の内側と上下では逆向きに弱くなる図">
               <defs>
@@ -3383,7 +3383,7 @@
       <section class="card subst-card" id="substCard" aria-label="なぜo位・m位・p位で位置が違うのか" hidden>
         <div class="subst-sect">
           <span class="subst-title">供与基と吸引基で、o/p が逆向きに寄る ― ベンゼン（破線）が基準</span>
-          <p class="subst-lead">環についた基が電子を<b>押し込む（供与基）</b>か<b>引き抜く（吸引基）</b>かで、o位・m位・p位の並びが変わります。効く先は <b>o位と p位</b>で、m位にはほとんど届きません。だから<b>供与基は o/p を高磁場側（右）へ、吸引基は o/p を低磁場側（左）へ</b>寄せます。</p>
+          <p class="subst-lead">環についた基が電子を<b>押し込む（供与基）</b>か<b>引き抜く（吸引基）</b>かで、o位・m位・p位の並びが変わります。効く先は主に <b>o位と p位</b>で、m位では小さいです。だから<b>供与基は o/p を高磁場側（右）へ、吸引基は o/p を低磁場側（左）へ</b>寄せます。</p>
           <div class="subst-fig" role="img" aria-label="トルエンとニトロベンゼンのo位・m位・p位の位置の対比。ベンゼンの約7.36ppmを破線で示す。トルエンは低磁場側からm位約7.25、o位約7.18、p位約7.11ppmで全てベンゼンより高磁場側。ニトロベンゼンはo位約8.22、p位約7.71、m位約7.55ppmで全てベンゼンより低磁場側">
             <div class="subst-plot">
               <div class="subst-benz" style="left:69.3%"><span>ベンゼン 約 7.36</span></div>
@@ -3416,7 +3416,7 @@
           <div class="subst-res">
             <figure class="res-panel" style="margin:0">
               <h3>トルエン <span class="res-kind">CH₃ が電子を押し込む</span></h3>
-              <svg viewBox="0 0 320 248" role="img" aria-label="トルエンの共鳴の模式図。メチル基から環へ電子が押し込まれ、負の偏りはオルト位とパラ位に現れ、メタ位には現れない">
+              <svg viewBox="0 0 320 248" role="img" aria-label="トルエンの共鳴の模式図。メチル基から環へ電子が押し込まれ、負の偏りは主にオルト位とパラ位に現れ、メタ位では小さい">
                 <defs>
                   <marker id="resArrowDonor" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"></path></marker>
                 </defs>
@@ -3449,11 +3449,11 @@
                   <text x="244" y="192">電荷なし</text><text x="34" y="192">電荷なし</text>
                 </g>
               </svg>
-              <figcaption class="res-read">曲がった矢印の先、<b class="donor">負の偏り（δ−）は o位と p位</b>に来ます。m位には来ません。電子が増えた o・p は遮蔽が強く、上の図で<b>右（高磁場側）</b>へ寄ります。</figcaption>
+              <figcaption class="res-read">曲がった矢印の先、<b class="donor">負の偏り（δ−）は o位と p位</b>に来ます。m位では小さいです。電子が増えた o・p は遮蔽が強く、上の図で<b>右（高磁場側）</b>へ寄ります。</figcaption>
             </figure>
             <figure class="res-panel" style="margin:0">
               <h3>ニトロベンゼン <span class="res-kind">NO₂ が電子を引き抜く</span></h3>
-              <svg viewBox="0 0 320 248" role="img" aria-label="ニトロベンゼンの共鳴の模式図。環からニトロ基へ電子が引かれ、正の偏りはオルト位とパラ位に現れ、メタ位には現れない">
+              <svg viewBox="0 0 320 248" role="img" aria-label="ニトロベンゼンの共鳴の模式図。環からニトロ基へ電子が引かれ、正の偏りは主にオルト位とパラ位に現れ、メタ位では小さい">
                 <defs>
                   <marker id="resArrowAcceptor" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"></path></marker>
                 </defs>
@@ -3486,18 +3486,18 @@
                   <text x="244" y="192">電荷なし</text><text x="34" y="192">電荷なし</text>
                 </g>
               </svg>
-              <figcaption class="res-read">矢印は逆向きで、<b class="acceptor">正の偏り（δ+）が o位と p位</b>に残ります。やはり m位には来ません。電子が減った o・p は遮蔽が弱く、上の図で<b>左（低磁場側）</b>へ寄ります。</figcaption>
+              <figcaption class="res-read">矢印は逆向きで、<b class="acceptor">正の偏り（δ+）が o位と p位</b>に残ります。m位ではやはり小さいです。電子が減った o・p は遮蔽が弱く、上の図で<b>左（低磁場側）</b>へ寄ります。</figcaption>
             </figure>
           </div>
-          <p class="subst-cap">共鳴構造式で電荷が現れる位置を、1枚にまとめた模式図です（実際の共鳴形では、電荷は1か所ずつ現れて環を回ります）。矢印をたどると、どちらの基でも行き先は o位と p位だけで、m位を飛び越えることが分かります。</p>
+          <p class="subst-cap">共鳴形を重ねて、電荷が現れる位置を1枚にまとめた模式図です。矢印をたどると、偏りは主に o位と p位に現れ、m位では小さいことが分かります。</p>
           <div class="subst-why">
             <div class="contrast cool">
               <div class="c-where">供与基（トルエンの CH₃）― o・p が高磁場へ</div>
-              <div class="c-why">CH₃が押し込んだ電子の偏りは、環の中を伝わる仕組み（共鳴）で <b>o位と p位</b>に現れます。電子が増えた分だけ遮蔽が強くなり、o・p はベンゼンより右（高磁場側）へ寄ります。偏りが現れない m位は一番左に残るので、並びは低磁場側から <b>m・o・p</b> の順になります。</div>
+              <div class="c-why">CH₃が押し込んだ電子の偏りは、環の中を伝わる仕組み（共鳴）で <b>o位と p位</b>に現れます。電子が増えた分だけ遮蔽が強くなり、o・p はベンゼンより右（高磁場側）へ寄ります。m位の偏りは小さいので、この例では並びは低磁場側から <b>m・o・p</b> の順になります。</div>
             </div>
             <div class="contrast hot">
               <div class="c-where">吸引基（ニトロベンゼンの NO₂）― o・p が低磁場へ</div>
-              <div class="c-why">NO₂が引き抜く電子の偏りも、伝わる先は同じ <b>o位と p位</b>です。今度は電子が減って遮蔽が弱くなるので、o・p はベンゼンより左（低磁場側）へ寄ります。基に一番近い o位が一番左の約 8.2 ppm で、並びは低磁場側から <b>o・p・m</b> の順、トルエンと逆向きです。</div>
+              <div class="c-why">NO₂が引き抜く電子の偏りも、伝わる先は同じ <b>o位と p位</b>です。今度は電子が減って遮蔽が弱くなるので、o・p はベンゼンより左（低磁場側）へ寄ります。基に一番近い o位が一番左の約 8.2 ppm で、この例では並びは低磁場側から <b>o・p・m</b> の順で、トルエンと逆向きです。</div>
             </div>
           </div>
         </div>
@@ -3728,7 +3728,7 @@
                 </svg>
               </div>
               <canvas id="cmpPara"></canvas>
-              <p class="cmp-trait">水素は<b>A位2個・B位2個</b>の2種類。相手は1種類だけなので二重線が2つ――ただし<b>お互いの方へ寄りかかって</b>傾きます（読み方は最後に）。</p>
+              <p class="cmp-trait">水素は<b>A位2個・B位2個</b>の2種類。見かけは二重線2組（厳密にはもう少し複雑です）――ただし<b>お互いの方へ寄りかかって</b>傾きます（読み方は最後に）。</p>
             </div>
             <div class="cmp-cell">
               <span class="cmp-step">④ 全部違うが、離れていて読める</span>
@@ -3937,7 +3937,7 @@
               <button class="field-btn" data-field="900">900 MHz</button>
             </div>
           </div>
-          <p class="roof-feature">para-二置換の絵に戻ります。カップリングする2つのピークは<b>お互いの方に寄りかかって</b>、<b>内側が高く、外側が低く</b>なります。だから<b>傾いている方向を見れば、相手がどっちにいるか</b>分かります。磁場を替えると、寄りかかりの強さが変わります。ただし<b>なぜ内側が高くなるのか</b>は難しい話で、下の「なぜ？」に正直に書いてあります。</p>
+          <p class="roof-feature">para-二置換の絵に戻ります。カップリングする2つのピークは<b>お互いの方に寄りかかって</b>、<b>内側が高く、外側が低く</b>なります。だから<b>傾きは、相手のいる側を読む手がかり</b>になります。磁場を替えると、寄りかかりの強さが変わります。ただし<b>なぜ内側が高くなるのか</b>は難しい話で、下の「なぜ？」に正直に書いてあります。</p>
           <div class="roof-grid" style="grid-template-columns:1fr">
             <div class="roof-cell">
               <h3>相手同士が近い2組の二重線（AB系）― para-二置換ベンゼン p-X–C₆H₄–Y（A位 2H・B位 2H、割れ幅 J = 8.5 Hz の代表例）</h3>
@@ -3951,7 +3951,7 @@
             <p>ピークの位置の差 Δδ（ppm）と割れ幅 J（Hz）は、装置の磁場で変わりません。変わるのは、位置の差を Hz で測った <b>Δν（ピーク同士の離れ具合）＝ Δδ × 磁場（MHz）</b> です。寄りかかりの強さは、この離れ具合 Δν と割れ幅 J の比 <b>Δν/J</b> で決まります。相手が近い（Δν/J が小さい）ほど強く寄りかかり、磁場を強くして Δν（Hz）が広がると、同じ分子でも傾きは寝て、ふつうの二重線に近づきます。</p>
             <p id="roofWhyNums"></p>
             <p><b>では、なぜ内側の線が高くなるのか。</b>正直に言うと、ここは難しいところです。言えるのはここまでです。相手同士の位置の差 Δν が割れ幅 J に近づくと、2つの水素のスピンの状態は「こちらが上、相手が下」という独立した組み合わせでは表せなくなり、互いに<b>混ざり合い</b>ます。その混ざり合いの結果、内側の遷移（ピークの線に対応する、スピンの状態の変化）が強くなり、外側の遷移が弱くなります。差が J よりずっと大きいときは混ざらないので、きれいな二重線が2つ並びます。</p>
-            <p>なぜ混ざると内側だけ強くなるのかを、直感の言葉だけで正確に言い切ることはできません。ここから先は量子力学の計算が要ります。このページでは、無理に分かった気にさせる説明はしません。<b>読み方だけは確かです</b>：傾いている方向に相手がいて、磁場を強くして Δν（Hz）が広がれば屋根は寝ます。仕組みの奥は難しい、というのが正直なところです。</p>
+            <p>なぜ混ざると内側だけ強くなるのかを、直感の言葉だけで正確に言い切ることはできません。ここから先は量子力学の計算が要ります。このページでは、無理に分かった気にさせる説明はしません。<b>読み方だけは確かです</b>：傾きは相手のいる側の手がかりで、磁場を強くして Δν（Hz）が広がれば屋根は寝ます。仕組みの奥は難しい、というのが正直なところです。</p>
           </div>
           <p class="fluoro-strip">相手が水素以外だと、さらに複雑になります。たとえば<b>フルオロベンゼン</b>では、フッ素も小さな磁石のような性質（スピン）を持っていて、位置ごとに違う大きさで水素に影響して割ります（カップリングします）。o/m/p の分かれ方にフッ素との割れが重なるため、トルエンより一段読みにくくなります。</p>
         </div>
@@ -3979,7 +3979,7 @@
           <span class="block-title">疑問 ― 酸素に直接ついたOHより、CH₂の方が低磁場？</span>
           <span class="block-formula mono">CH₃–CH₂–OH</span>
         </div>
-        <p class="adv-q">電気陰性度だけなら、酸素に直接ついた<b>OHの水素</b>がいちばん低磁場（左）に出るはずです。ところが実際は、CH₂（約3.6 ppm）より高磁場側に出ることが多い。鍵は<b>水素結合</b>です。水素結合すると、OHの水素の電子が相手の酸素・窒素側へ引かれて遮蔽が弱くなり、ピークは低磁場（左）へ寄ります。逆に水素結合が弱いと高磁場側に戻ります。濃度と溶媒を替えて、OHピーク（緑）だけがどう動くか見てください。CH₂（橙）はほぼ動きません。</p>
+        <p class="adv-q">電気陰性度だけなら、酸素に直接ついた<b>OHの水素</b>がいちばん低磁場（左）に出るはずです。ところが実際は、CH₂（約3.6 ppm）より高磁場側に出ることが多い。鍵は<b>水素結合</b>です。水素結合すると、OHの水素の電子が相手の酸素・窒素側へ引かれて遮蔽が弱くなり、ピークは低磁場（左）へ寄ります。逆に水素結合が弱いと高磁場側に戻ります。濃度と溶媒を替えて、OHピーク（緑）だけがどう動くか見てください。CH₂（橙）は大きくは動きません。</p>
         <div class="adv-controls">
           <div>
             <div class="env-head"><span class="env-lab">試料の濃度</span><span class="env-val" id="advConcVal"></span></div>
@@ -4003,7 +4003,7 @@
           </div>
           <div class="adv-solv-panel" data-solv-panel="dmso">
             <h3>DMSO-d₆<span class="solv-kind">酸素が強く受ける</span></h3>
-            <p>OHの水素がDMSOの酸素に捕まり、電子が引かれて遮蔽が弱くなります。<b>約4.3 ppmの低磁場側</b>に出て、交換が遅いため隣のCH₂と<b>三重線</b>に割れます。</p>
+            <p>OHの水素がDMSOの酸素に捕まり、電子が引かれて遮蔽が弱くなります。<b>約4.3 ppmの低磁場側</b>に出て、交換が遅いため隣のCH₂と割れて、この例では<b>三重線</b>が見えます。</p>
           </div>
           <div class="adv-solv-panel">
             <h3>CD₃OD・D₂O<span class="solv-kind">交換して消える</span></h3>
@@ -4023,7 +4023,7 @@
         <div class="adv-why" id="advWhyPanel" hidden>
           <p>OHやNHの水素は、炭素についた水素と違って<b>分子の間を行き来</b>しています（<button class="term" data-term="exchange">化学交換</button>）。ピークの位置は、自由な状態と、<button class="term" data-term="hbond">水素結合</button>した状態との<b>平均</b>で決まります。水素結合すると水素の電子が相手側へ引かれて遮蔽が弱まり、低磁場へ動きます。濃い試料ほど分子同士が出会って水素結合する割合が増えるため、OHは低磁場へ。薄めると水素結合がほどけて高磁場へ戻ります。CH₂の水素は交換も水素結合もしないので、位置はほぼ一定です。</p>
           <p>だから電気陰性度の話が素直に効くのは、<b>炭素についた水素同士の比較</b>です（第1章のCH₂の移動）。OH・NHでは「どの原子についているか」よりも「どれだけ水素結合しているか」が位置を支配します。フェノール、アミド、カルボン酸で出る場所が大きく違うのも、水素結合の強さや酸性度の違いを映しています。</p>
-          <p>溶媒でも変わります。<b>CDCl₃（クロロホルム-d）</b>は水素結合を受けにくい溶媒なので、OHは相手を見つけにくく、薄いほど高磁場側に出ます。交換も速いため、割れ方は平均化されてシングレットになります。一方<b>DMSO-d₆</b>は、分子中の酸素が水素結合を強く受ける溶媒です。OHの水素がその酸素に捕まると電子が引かれて遮蔽が弱くなり、約4.3 ppmと低磁場側に出ます。捕まっている間は交換が遅くなるため、隣のCH₂（水素2個）とのカップリングが見えて<b>三重線に割れます</b>（上の溶媒切替）。重水（D₂O）を加えるとOH・NHのピークが消えるのも、この交換のためで、実務ではOH・NHを見分ける手がかりに使われます。</p>
+          <p>溶媒でも変わります。<b>CDCl₃（クロロホルム-d）</b>は水素結合を受けにくい溶媒なので、OHは相手を見つけにくく、薄いほど高磁場側に出ます。交換も速いため、通常はシングレットです。一方<b>DMSO-d₆</b>は、分子中の酸素が水素結合を強く受ける溶媒です。OHの水素がその酸素に捕まると電子が引かれて遮蔽が弱くなり、約4.3 ppmと低磁場側に出ます。捕まっている間は交換が遅くなるため、隣のCH₂（水素2個）とのカップリングが見えて、この例では<b>三重線が見えます</b>（上の溶媒切替）。交換が中間の速さだとピークは太くなります。重水（D₂O）を加えるとOH・NHのピークは消え、見分ける手がかりになります。</p>
           <p>つまりOH・NHの位置は当てになりませんが、そのふらつき自体が<b>水素結合の情報</b>です。濃度や温度でどれだけ動くかを見れば、分子同士がどれだけ引き合っているかが読み取れます。</p>
         </div>
       </section>
@@ -4104,7 +4104,7 @@
               <span class="int-bar"><i style="width:33.3%;background:#0f9488"></i></span>
               <span class="int-val mono">1H</span>
             </button>
-            <p class="note">読むのは高さではなく<b>面積</b>です。割れたピークは、割れた分を全部合計した面積がその基の分になります。面積の比がそのまま水素の個数の比です。</p>
+            <p class="note">読むのは高さではなく<b>面積</b>です。割れたピークは、割れた分を全部合計した面積がその基の分になります。きれいに測れた場合、面積の比が水素の個数の比です。</p>
             <p class="note">ただしOHだけは、濃度や溶媒で<b>位置がふらふら</b>します。詳しくは<button class="adv-link" type="button">アドバンス編「OHとNHはなぜふらふらする？」</button>へ。</p>
           </section>
           <section class="card" id="shiftCard" aria-label="化学シフトと遮蔽">
@@ -4164,7 +4164,7 @@
             </div>
             <div class="env-foot">
               <span class="env-status" id="envStatus"></span>
-              <button class="env-reset" id="envReset">実測に戻す</button>
+              <button class="env-reset" id="envReset">代表値に戻す</button>
             </div>
           </section>
 
@@ -4563,7 +4563,7 @@
 
         <div class="dev-grid">
           <section class="dev-card dev-fig" aria-label="400 MHz NMR装置の断面図">
-            <svg class="dev-svg" viewBox="0 0 760 760" role="img" aria-label="400 MHz NMR装置を縦に切った断面図。中心に縦の穴であるボアがあり、試料管が上から縦に差し込まれています。磁場B0も縦向きです。試料のところにあるプローブのコイルは、軸が横向きで、磁場B0と直角です。その外側にシムコイル、超伝導磁石のコイル、液体ヘリウムの容器、液体窒素の容器、真空のすき間、外側の壁が層になっています">
+            <svg class="dev-svg" viewBox="0 0 760 760" role="img" aria-label="400 MHz NMR装置（液体窒素層のある従来型の一例）を縦に切った断面図。中心に縦の穴であるボアがあり、試料管が上から縦に差し込まれています。磁場B0も縦向きです。試料のところにあるプローブのコイルは、軸が横向きで、磁場B0と直角です。その外側にシムコイル、超伝導磁石のコイル、液体ヘリウムの容器、液体窒素の容器、真空のすき間、外側の壁が層になっています">
               <defs>
                 <marker id="devArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                   <path d="M0,0 L10,5 L0,10 z" fill="#64748b"></path>
@@ -4689,7 +4689,7 @@
                 </g>
               </g>
             </svg>
-            <p class="dev-cap">縦に切った断面の模式図です。大きさの比は、見やすいように変えています。中心の縦の穴を「ボア」と呼びます。試料管はボアの上から、プローブはボアの下から差し込みます。茶色の輪がプローブのコイルで、破線の軸は横向きです。輪の形は、軸の向きが分かるように描いています。</p>
+            <p class="dev-cap">液体窒素層のある従来型の一例を、縦に切った断面の模式図です。大きさの比は、見やすいように変えています。中心の縦の穴を「ボア」と呼びます。試料管はボアの上から、プローブはボアの下から差し込みます。茶色の輪がプローブのコイルで、破線の軸は横向きです。輪の形は、軸の向きが分かるように描いています。</p>
           </section>
 
           <div class="dev-side">
@@ -4732,7 +4732,7 @@
             <h2>なぜ試料は上から入れる？</h2>
             <p>ボアは、磁石を縦に貫く穴です。試料管は、その穴の上から入れます。試料管はスピナーに取り付けられます。スピナーは、空気の力で試料管を支えます。</p>
             <p>試料管は、空気に支えられてゆっくり下りていきます。試料管は、プローブの中で止まります。プローブは、ボアの下から差し込まれています。</p>
-            <p>測定中、スピナーは試料管を回し続けます。回す速さは、毎秒10〜20回ほどです。試料管を回すと、横方向の磁場のムラが平均化されます。</p>
+            <p>測定中、試料管を回しながら測る場合があります（毎秒10〜20回ほど）。回すと、横方向の磁場のムラが平均化されます。</p>
           </section>
 
           <section class="dev-card" aria-label="コイルの向きと横磁化">
@@ -4747,7 +4747,7 @@
             <h2>シムコイルは、磁場のムラを直します</h2>
             <p>磁石の磁場には、場所による小さなムラがあります。磁場が場所で違うと、水素の回る速さも場所で違います。回る速さがばらつくと、ピークは太くなります。</p>
             <p>シムコイルは、小さなコイルの集まりです。シムコイルは、弱い磁場を足してムラを打ち消します。ムラが減ると、ピークは細くなります。</p>
-            <p>ピークの細さは、磁場のそろい具合で決まります。装置の調整で「シムを合わせる」と言うのは、このムラ消しのことです。</p>
+            <p>ピークの細さは、磁場のそろい具合に大きく左右されます。装置の調整で「シムを合わせる」と言うのは、このムラ消しのことです。</p>
           </section>
         </div>
 
@@ -4785,7 +4785,7 @@
           <span class="ro-arrow">→</span>
           <div class="ro-step"><span class="ro-n">3　割れ方</span><span class="ro-t">本数を数える</span><span class="ro-d">割れた本数で、隣の水素の数が分かる（等価な隣が n 個なら n+1 本。相手が別々の組なら、組ごとに掛け算）。</span></div>
           <span class="ro-arrow">→</span>
-          <div class="ro-step"><span class="ro-n">4　相手と傾き</span><span class="ro-t">相手を数える</span><span class="ro-d">複雑な割れ方では、相手が誰で何個いるかで最大本数が決まり、Jが近いと線が重なって見かけの本数が減る。傾きの方向で相手のいる側が分かる。</span></div>
+          <div class="ro-step"><span class="ro-n">4　相手と傾き</span><span class="ro-t">相手を数える</span><span class="ro-d">複雑な割れ方では、相手が誰で何個いるかで最大本数が決まり、Jが近いと線が重なって見かけの本数が減る。傾きは相手のいる側を読む手がかりになる。</span></div>
         </div>
       </div>
     </section>
@@ -4829,7 +4829,7 @@ var MOLECULES = {
     name: "エタノール", formula: "CH₃–CH₂–OH", ppmMax: 5,
     order: ["ch2", "oh", "ch3"], chipOrder: ["ch3", "oh", "ch2"], def: "ch2",
     cloudNote: "水色の雲が、選んだ水素のまわりの電子雲です。酸素に引っ張られて薄くなると、遮蔽が弱まります。",
-    foot: "ピークの分裂間隔は J ≈ 7 Hz（見やすいよう間隔は広げて表示）。OH は分子同士の水素の交換のため、通常はシングレットとして現れます。ピーク下の数字は<button class=\"term\" data-term=\"integral\">積分値</button>（面積比 ＝ 水素の個数比 3 : 2 : 1）です。",
+    foot: "ピークの分裂間隔は J ≈ 7 Hz（見やすいよう間隔は広げて表示）。OH は分子同士の水素の交換のため、通常はシングレットとして現れます。ピーク下の数字は<button class=\"term\" data-term=\"integral\">積分値</button>（きれいに測れた場合の面積比 ＝ 水素の個数比 3 : 2 : 1）です。",
     legend: "<div class=\"row\"><span class=\"dot\" style=\"background:#3b4756\"></span>炭素 C</div>" +
             "<div class=\"row\"><span class=\"dot\" style=\"background:#e23b3b\"></span>酸素 O</div>" +
             "<div class=\"row\"><span class=\"dot\" style=\"background:#e8edf3;border:1px solid #b6c2d2\"></span>水素 H</div>" +
@@ -4855,7 +4855,7 @@ var MOLECULES = {
         shiftRange: [1.0, 5.5], pullLabel: "酸素の引っ張りの強さ",
         cloud: { r: 0.36, op: 0.20, pull: 0.18, elong: 1.4 },
         cBase: 1.0, cElec: 1.6, cCurr: 0.0, pullKind: "elec", cNote: "",
-        desc: "酸素に直接ついた水素で、電子雲は酸素側へ強く引っ張られます（遮蔽はやや弱い）。化学シフトは溶媒や濃度で動きやすく、ここでは 2.6 ppm としています。隣はCH₂ですが、OHの水素は分子同士で交換されるため、隣のスピンの影響は平均化されて消え、シングレットになります。"
+        desc: "酸素に直接ついた水素で、電子雲は酸素側へ強く引っ張られます（遮蔽はやや弱い）。化学シフトは溶媒や濃度で動きやすく、ここでは 2.6 ppm としています。隣はCH₂ですが、OHの水素は分子同士で交換されるため、隣のスピンの影響は平均化されて消え、通常はシングレットです。"
       },
       ch2: {
         id: "ch2", label: "CH₂", specLabel: "CH₂", sub: "メチレン基（酸素の隣の炭素についた水素）",
@@ -4900,10 +4900,10 @@ var MOLECULES = {
         shield: 0.12, eff: 0.93, shieldSlope: 0.10, effSlope: 0.08,
         shiftRange: [5.68, 8.68], pullLabel: "環電流の強さ",
         cloud: { r: 0.34, op: 0.18, pull: 0.05, elong: 1.0 },
-        cBase: 5.4, cElec: 0.30, cCurr: 1.48, pullKind: "curr", cNote: "環の水素は環の平面内・外側にあり、誘起磁場が B₀ と同じ向きに重なって感じる磁場が強くなります。共鳴周波数が高くなるぶん、電流効果が ppm を大きく（左へ）押します。o/m/p の小さな位置の差は①電子密度側に入れています。CH₃の電子の押し込みは環の中を伝わる仕組み（共鳴）で o位と p位に届き、m位には届かないため、m位が一番低磁場側（左）、p位が一番高磁場側（右）になります（代表値で、溶媒で少し動きます）。",
+        cBase: 5.4, cElec: 0.30, cCurr: 1.48, pullKind: "curr", cNote: "環の水素は環の平面内・外側にあり、誘起磁場が B₀ と同じ向きに重なって感じる磁場を強めます。共鳴周波数が高くなるぶん、電流効果が ppm を大きく（左へ）押します。o/m/p の小さな位置の差は①電子密度側に入れています。CH₃の電子の押し込みは環の中を伝わる仕組み（共鳴）で主に o位と p位に現れ、m位では小さいため、この例では m位が一番低磁場側（左）、p位が一番高磁場側（右）になります（代表値で、溶媒で少し動きます）。",
         arom: { pos: "o", couplings: [[7.5, 1], [1.5, 1]],
                 partners: [{ label: "m位", J: 7.5, shift: 7.25 }, { label: "p位", J: 1.5, shift: 7.11 }] },
-        desc: "環電流の主役です。磁場の中で π 電子が環に沿って回ると誘起磁場が生まれ、環の外側ではその向きが B₀ と同じになるため、水素が感じる磁場は B₀ より強くなります。感じる磁場が強いほど共鳴周波数は高く、ppm は大きくなります。だからピークは約 7.18 ppm と軸の左に出ます（「低磁場側」は、外部磁場を弱いところまで下げたときに共鳴するという測定の言葉で、感じる磁場自体は強いのです）。ベンゼン（約 7.36 ppm）より少し右なのは、CH₃が押し込んだ電子の偏りが o位に届いて遮蔽が少し強くなるためです。割れ方については、o位は隣の m位と強くカップリングし（J ≈ 7.5 Hz）、屋根は m位のある左側へ傾きます。シフト差 Δν が J に近いほど屋根は強く、磁場を強くして Δν（Hz）が広がると屋根は寝ていきます。"
+        desc: "環電流の主役です。磁場の中で π 電子が環に沿って回ると誘起磁場が生まれ、環の外側ではその向きが B₀ と同じで、重なって水素が感じる磁場を強めます。感じる磁場が強いほど共鳴周波数は高く、ppm は大きくなります。だからピークは約 7.18 ppm と軸の左に出ます（「低磁場側」は、外部磁場を弱いところまで下げたときに共鳴するという測定の言葉で、感じる磁場自体は強いのです）。ベンゼン（約 7.36 ppm）より少し右なのは、CH₃が押し込んだ電子の偏りが o位に届いて遮蔽が少し強くなるためです。割れ方については、o位は隣の m位と強くカップリングし（J ≈ 7.5 Hz）、屋根は m位のある左側へ傾きます。シフト差 Δν が J に近いほど屋根は強く、磁場を強くして Δν（Hz）が広がると屋根は寝ていきます。"
       },
       t_m: {
         id: "t_m", label: "m位の水素", specLabel: "m位", sub: "ベンゼン環の、CH₃から2つ目の炭素についた水素 ×2（メタ位）",
@@ -4914,10 +4914,10 @@ var MOLECULES = {
         shield: 0.10, eff: 0.95, shieldSlope: 0.10, effSlope: 0.08,
         shiftRange: [5.75, 8.75], pullLabel: "環電流の強さ",
         cloud: { r: 0.34, op: 0.18, pull: 0.05, elong: 1.0 },
-        cBase: 5.4, cElec: 0.37, cCurr: 1.48, pullKind: "curr", cNote: "環の水素は環の平面内・外側にあり、誘起磁場が B₀ と同じ向きに重なって感じる磁場が強くなります。共鳴周波数が高くなるぶん、電流効果が ppm を大きく（左へ）押します。o/m/p の小さな位置の差は①電子密度側に入れています。CH₃の電子の押し込みは環の中を伝わる仕組み（共鳴）で o位と p位に届き、m位には届かないため、m位が一番低磁場側（左）、p位が一番高磁場側（右）になります（代表値で、溶媒で少し動きます）。",
+        cBase: 5.4, cElec: 0.37, cCurr: 1.48, pullKind: "curr", cNote: "環の水素は環の平面内・外側にあり、誘起磁場が B₀ と同じ向きに重なって感じる磁場を強めます。共鳴周波数が高くなるぶん、電流効果が ppm を大きく（左へ）押します。o/m/p の小さな位置の差は①電子密度側に入れています。CH₃の電子の押し込みは環の中を伝わる仕組み（共鳴）で主に o位と p位に現れ、m位では小さいため、この例では m位が一番低磁場側（左）、p位が一番高磁場側（右）になります（代表値で、溶媒で少し動きます）。",
         arom: { pos: "m", couplings: [[7.5, 2], [1.5, 1]],
                 partners: [{ label: "o位", J: 7.5, shift: 7.18 }, { label: "p位", J: 7.5, shift: 7.11 }] },
-        desc: "位置の理由は o位と同じで、環の外側では誘起磁場が B₀ と同じ向きに重なって感じる磁場が強くなり、共鳴周波数が高くなって約 7.25 ppm と左に出ます。3つの中で一番左（低磁場側）なのは、CH₃が押し込んだ電子の偏りが m位には届かず、o位・p位ほど遮蔽が強くならないためです。割れ方については、m位は両隣に o位と p位がいて、どちらとも J ≈ 7.5 Hz でカップリングするため、トリプレット様に割れた上にさらに細かく割れる td 様のマルチプレットになります。相手はどちらも右側にあるので、屋根は右へ傾きます。傾きの向きが相手を指す、という読み方はここでも同じです。"
+        desc: "位置の理由は o位と同じで、環の外側では誘起磁場が B₀ と同じ向きに重なって感じる磁場が強くなり、共鳴周波数が高くなって約 7.25 ppm と左に出ます。3つの中で一番左（低磁場側）なのは、CH₃が押し込んだ電子の偏りが m位では小さく、o位・p位ほど遮蔽が強くならないためです。割れ方については、m位は両隣に o位と p位がいて、どちらとも J ≈ 7.5 Hz でカップリングするため、トリプレット様に割れた上にさらに細かく割れる td 様のマルチプレットになります。相手はどちらも右側にあるので、屋根は右へ傾きます。傾きが相手の側の手がかりになる読み方は、ここでも同じです。"
       },
       t_p: {
         id: "t_p", label: "p位の水素", specLabel: "p位", sub: "ベンゼン環の、CH₃の反対側の炭素についた水素 ×1（パラ位）",
@@ -4928,7 +4928,7 @@ var MOLECULES = {
         shield: 0.16, eff: 0.89, shieldSlope: 0.10, effSlope: 0.08,
         shiftRange: [5.61, 8.61], pullLabel: "環電流の強さ",
         cloud: { r: 0.34, op: 0.18, pull: 0.05, elong: 1.0 },
-        cBase: 5.4, cElec: 0.23, cCurr: 1.48, pullKind: "curr", cNote: "環の水素は環の平面内・外側にあり、誘起磁場が B₀ と同じ向きに重なって感じる磁場が強くなります。共鳴周波数が高くなるぶん、電流効果が ppm を大きく（左へ）押します。o/m/p の小さな位置の差は①電子密度側に入れています。CH₃の電子の押し込みは環の中を伝わる仕組み（共鳴）で o位と p位に届き、m位には届かないため、m位が一番低磁場側（左）、p位が一番高磁場側（右）になります（代表値で、溶媒で少し動きます）。",
+        cBase: 5.4, cElec: 0.23, cCurr: 1.48, pullKind: "curr", cNote: "環の水素は環の平面内・外側にあり、誘起磁場が B₀ と同じ向きに重なって感じる磁場を強めます。共鳴周波数が高くなるぶん、電流効果が ppm を大きく（左へ）押します。o/m/p の小さな位置の差は①電子密度側に入れています。CH₃の電子の押し込みは環の中を伝わる仕組み（共鳴）で主に o位と p位に現れ、m位では小さいため、この例では m位が一番低磁場側（左）、p位が一番高磁場側（右）になります（代表値で、溶媒で少し動きます）。",
         arom: { pos: "p", couplings: [[7.5, 2], [1.5, 2]],
                 partners: [{ label: "m位", J: 7.5, shift: 7.25 }, { label: "o位", J: 1.5, shift: 7.18 }] },
         desc: "位置の理由は o位・m位と同じで、環の外側では感じる磁場が強くなり、共鳴周波数が高くなって約 7.11 ppm と左に出ます。3つの中で一番右（高磁場側）なのは、CH₃が押し込んだ電子の偏りが p位にも届き、遮蔽が一番強くなるためです。p位は環に1個だけの水素で、積分は1H分です。割れ方については、2つの m位と J ≈ 7.5 Hz、2つの o位と J ≈ 1.5 Hz でカップリングし、tt 様のマルチプレットになります。屋根は相手の m位・o位のある左側へ傾きます。"
@@ -5065,8 +5065,13 @@ function orderedSets(g) {
   });
 }
 function jForSet(g, set) {
-  var ord = orderedSets(g);
-  return ord[0] === set ? J_MODES[jMode].big : J_MODES[jMode].small;
+  if (set.j) return set.j; // fluorine: fixed, much larger than H-H
+  var hs = splitSetsOf(g).filter(function (st) { return !st.j; })
+    .sort(function (a, b) { return b.n - a.n; });
+  return hs[0] === set ? J_MODES[jMode].big : J_MODES[jMode].small;
+}
+function hasFixedSet(g) {
+  return splitSetsOf(g).some(function (st) { return !!st.j; });
 }
 function binom(n, k) {
   var r = 1;
@@ -5075,19 +5080,26 @@ function binom(n, k) {
 }
 function splitInfo(g) {
   var sets = splitSetsOf(g);
-  if (sets.length !== 2) return null;
-  var ord = orderedSets(g);
-  var js = [J_MODES[jMode].big, J_MODES[jMode].small];
-  var raw = [];
-  for (var a = 0; a <= ord[0].n; a++) {
-    for (var b = 0; b <= ord[1].n; b++) {
-      raw.push({
-        hz: (a - ord[0].n / 2) * js[0] + (b - ord[1].n / 2) * js[1],
-        ratio: binom(ord[0].n, a) * binom(ord[1].n, b),
-        parts: [{ set: ord[0], ups: a }, { set: ord[1], ups: b }]
-      });
-    }
-  }
+  if (sets.length < 2) return null;
+  /* tree order: largest J first (fluorine splits first, widest) */
+  var ord = sets.slice().sort(function (a, b) {
+    return jForSet(g, b) - jForSet(g, a) || b.n - a.n;
+  });
+  var js = ord.map(function (st) { return jForSet(g, st); });
+  var raw = [{ hz: 0, ratio: 1, parts: [] }];
+  ord.forEach(function (set, si) {
+    var next = [];
+    raw.forEach(function (st) {
+      for (var a = 0; a <= set.n; a++) {
+        next.push({
+          hz: st.hz + (a - set.n / 2) * js[si],
+          ratio: st.ratio * binom(set.n, a),
+          parts: st.parts.concat([{ set: set, ups: a }])
+        });
+      }
+    });
+    raw = next;
+  });
   raw.sort(function (x, y) { return y.hz - x.hz; });
   var sticks = [];
   raw.forEach(function (st) {
@@ -5110,12 +5122,13 @@ function splitInfo(g) {
       clusters.push({ sticks: [st], indices: [i], ways: st.ratio });
     }
   });
+  var max = 1, totalN = 0, spanHz = 0;
+  sets.forEach(function (st) {
+    max *= st.n + 1; totalN += st.n; spanHz += st.n * jForSet(g, st);
+  });
   return {
     sets: sets, ordered: ord, js: js, sticks: sticks, clusters: clusters,
-    max: (sets[0].n + 1) * (sets[1].n + 1),
-    apparent: clusters.length,
-    totalN: sets[0].n + sets[1].n,
-    spanHz: ord[0].n * js[0] + ord[1].n * js[1]
+    max: max, apparent: clusters.length, totalN: totalN, spanHz: spanHz
   };
 }
 function multTextOf(g) {
@@ -5206,12 +5219,28 @@ function linesOf(g, shiftOverride) {
   var n = liveCount(g), shift = shiftOverride !== undefined ? shiftOverride : liveShift(g);
   var info = splitInfo(g);
   if (info) {
-    /* keep the same overall footprint as the equal-J pattern; only the
-       internal arrangement changes with the J difference */
-    var scale = info.totalN * spacingFor(info.totalN) / info.spanHz;
+    /* H-H only: keep the same overall footprint as the equal-J pattern.
+       With fluorine the wide split must stay wide, so use a fixed
+       Hz-to-ppm scale (J 7 Hz -> 0.14 ppm, as elsewhere), capped so
+       the whole pattern stays on the axis. */
+    var scale = hasFixedSet(g)
+      ? Math.min(0.02, 1.05 / info.spanHz)
+      : info.totalN * spacingFor(info.totalN) / info.spanHz;
     return info.sticks.map(function (st) {
       return { ppm: shift + st.hz * scale, ratio: st.ratio, combos: [], hz: st.hz };
     });
+  }
+  var only = splitSetsOf(g);
+  if (only.length === 1 && only[0].j) {
+    /* fluorine alone (e.g. F-CH2-Cl, F-CH2-F): wide doublet/triplet */
+    var fn = only[0].n;
+    var fSpacing = Math.min(only[0].j * 0.02, 0.92 / fn);
+    var fLevels = levelsFor(fn), fout = [];
+    for (var fi = 0; fi < fLevels.length; fi++) {
+      fout.push({ ppm: shift + ((fLevels.length - 1) / 2 - fi) * fSpacing,
+                  ratio: fLevels[fi].length, combos: fLevels[fi] });
+    }
+    return fout;
   }
   if (n === 0) return [{ ppm: shift, ratio: 1, combos: [[]] }];
   var levels = levelsFor(n);
@@ -5883,16 +5912,20 @@ function renderComboDiagram(g, lines) {
    (overlapped) mountains, and the J-difference switch. */
 function renderSplitTwoSets(g, info) {
   var list = $("comboList");
-  var s0 = info.sets[0], s1 = info.sets[1];
-  $("nbLine").innerHTML = "相手は<b>別々の2組</b>です：" +
-    s0.label + " <b>" + s0.n + " 個</b>（J ≈ " + jForSet(g, s0).toFixed(1) + " Hz）／" +
-    s1.label + " <b>" + s1.n + " 個</b>（J ≈ " + jForSet(g, s1).toFixed(1) + " Hz）。" +
-    "合計 " + info.totalN + " 個で n+1 と数えるのは間違いで、組ごとに掛け算になります。";
+  var hasF = hasFixedSet(g);
+  $("nbLine").innerHTML = "相手は<b>別々の" + info.sets.length + "組</b>です：" +
+    info.sets.map(function (st) {
+      return st.label + " <b>" + st.n + " 個</b>（J ≈ " + jForSet(g, st).toFixed(1) + " Hz）";
+    }).join("／") + "。" +
+    (hasF ? "フッ素の割れ幅は水素同士よりずっと大きいので、まず大きく割れます。"
+          : "合計 " + info.totalN + " 個で n+1 と数えるのは間違いで、組ごとに掛け算になります。");
   document.querySelectorAll(".j-btn").forEach(function (b) {
     b.classList.toggle("on", b.getAttribute("data-jmode") === jMode);
   });
   $("jRead").textContent = "最大" + info.max + "本 ／ 見かけ約" + info.apparent + "本";
-  $("jNote").textContent = jMode === "same"
+  $("jNote").textContent = hasF
+    ? "フッ素とのJは固定です。切替は水素同士のJの差だけに効きます。"
+    : jMode === "same"
     ? "2つのJがぴったり同じ、という理想化です。重なった線が合体します。"
     : jMode === "near"
     ? "実測に近い設定です。アルキル同士のJはどちらも約7 Hzで近いため、近い線同士が重なります。"
@@ -5926,7 +5959,7 @@ function renderSplitTwoSets(g, info) {
     });
     return row;
   }
-  var A = info.ordered[0], B = info.ordered[1];
+  var A = info.ordered[0];
   var stage1 = [];
   for (var a = 0; a <= A.n; a++) {
     stage1.push({ hz: (a - A.n / 2) * info.js[0], ratio: binom(A.n, a) });
@@ -5939,7 +5972,7 @@ function renderSplitTwoSets(g, info) {
   tree.appendChild(stickRow(stage1, false));
   var lab2 = document.createElement("p");
   lab2.className = "tree-lab";
-  lab2.innerHTML = "② その1本ずつが" + B.label + " " + B.n + "個で " + (B.n + 1) + "本に割れる → 最大" + info.max + "本";
+  lab2.innerHTML = "② その1本ずつが残りの組でも割れる → 最大" + info.max + "本";
   tree.appendChild(lab2);
   tree.appendChild(stickRow(info.sticks, true));
   var axis = document.createElement("div");
@@ -5978,10 +6011,14 @@ function renderSplitTwoSets(g, info) {
     list.appendChild(d);
   }
   $("pascalBlock").style.display = "";
-  $("pascalRow").innerHTML = "<span class='split-formula mono'>(" + s0.n + "+1) × (" + s1.n + "+1) ＝ 最大" + info.max + "本</span>";
+  $("pascalRow").innerHTML = "<span class='split-formula mono'>" +
+    info.sets.map(function (st) { return "(" + st.n + "+1)"; }).join(" × ") +
+    " ＝ 最大" + info.max + "本</span>";
   var appName = (info.apparent < info.max && info.apparent >= 2 && info.apparent <= 9)
     ? "（" + MULT_NAMES[info.apparent - 1] + "様）" : "";
-  var modeSentence = jMode === "same"
+  var modeSentence = hasF
+    ? "フッ素の割れ幅が大きいため、大きく割れた山が離れて見えます。"
+    : jMode === "same"
     ? "いまはJがぴったり同じ理想化なので、重なった線が合体して<b>見かけ" + info.apparent + "本" + appName +
       "</b>になり、強さの比も合計" + info.totalN + "個のパスカルの比そのものになります。"
     : jMode === "near"
@@ -5992,8 +6029,10 @@ function renderSplitTwoSets(g, info) {
       "アルキル同士の実測ではJがどちらも約7 Hzで近いため、見かけは" + (info.totalN + 1) + "本に近づくことが多いです。";
   $("splitSummary").style.display = "";
   $("splitSummary").innerHTML = "「+1」は<b>組ごとに掛け算</b>です。" +
-    s0.label + s0.n + "個で" + (s0.n + 1) + "本、その1本ずつが" + s1.label + s1.n + "個で" + (s1.n + 1) +
-    "本に割れるので<b>最大" + info.max + "本</b>。" + modeSentence;
+    info.sets.map(function (st) {
+      return st.label + st.n + "個で" + (st.n + 1) + "本";
+    }).join("、その1本ずつが") +
+    "に割れるので<b>最大" + info.max + "本</b>。" + modeSentence;
   $("splitTapNote").hidden = false;
   $("splitTapNote").textContent = "見かけの山の行や分割木の線をタップすると、対応する線がスペクトル上で赤く光ります。";
 }
@@ -6005,7 +6044,8 @@ function renderSplitting(g) {
   var lines = linesOf(g);
   if (selSub >= lines.length) selSub = -1;
   var twoInfo = splitInfo(g);
-  $("jControl").hidden = !twoInfo;
+  $("jControl").hidden = !twoInfo ||
+    splitSetsOf(g).filter(function (st) { return !st.j; }).length < 2;
   $("splitTree").hidden = !twoInfo;
   if (twoInfo) {
     renderComboDiagram(g, lines);
@@ -6027,7 +6067,7 @@ function renderSplitting(g) {
     $("pascalBlock").style.display = "";
     $("pascalRow").innerHTML = "";
     $("splitSummary").style.display = "";
-    $("splitSummary").innerHTML = "ピークが<b>傾いている方向</b>を見れば、相手がどっちにいるか分かります（内側が高く、外側が低い）。寄りかかりの強さの理由は、第6章の「なぜ？」に畳んであります。";
+    $("splitSummary").innerHTML = "ピークの<b>傾きは、相手のいる側を読む手がかり</b>です（内側が高く、外側が低い）。寄りかかりの強さの理由は、第6章の「なぜ？」に畳んであります。";
     return;
   }
   if (n === 0) {
@@ -6084,8 +6124,12 @@ function renderSplitting(g) {
   });
   renderComboDiagram(g, lines);
   $("splitSummary").style.display = (whyOpen || (curRoom === "ch3" || curRoom === "app")) ? "" : "none";
-  $("splitSummary").innerHTML = "隣の水素 <b>" + n + " 個</b> → ピークは <b>" + lines.length + " 本（n+1）</b>に割れ、強さの比は組み合わせの数の比 " +
-    lines.map(function (ln) { return ln.ratio; }).join(" : ") + " ― パスカルの三角形の行、そのものです。「+1」は、向きの組み合わせの種類（上向きの個数 0〜n）の数です。";
+  var onlySet = splitSetsOf(g);
+  $("splitSummary").innerHTML = (onlySet.length === 1 && onlySet[0].j)
+    ? "フッ素 <b>" + n + " 個</b> → ピークは大きく <b>" + lines.length + " 本</b>に割れ、強さの比は " +
+      lines.map(function (ln) { return ln.ratio; }).join(" : ") + " です。"
+    : "隣の水素 <b>" + n + " 個</b> → ピークは <b>" + lines.length + " 本（n+1）</b>に割れ、強さの比は組み合わせの数の比 " +
+      lines.map(function (ln) { return ln.ratio; }).join(" : ") + " ― パスカルの三角形の行、そのものです。「+1」は、向きの組み合わせの種類（上向きの個数 0〜n）の数です。";
 }
 document.querySelectorAll(".j-btn").forEach(function (b) {
   b.addEventListener("click", function () {
@@ -6143,8 +6187,8 @@ function renderDetail() {
   $("effVal").textContent = levelLabel(ef, 1);
   $("dtDesc").textContent = (curRoom === "adv" && g.id === "oh")
     ? (advState.dmso
-      ? "DMSO-d₆中では、溶媒の酸素が水素結合を強く受けてOHの水素を捕まえます。水素の電子が酸素側へ引かれて遮蔽が弱くなるため低磁場側（代表値 約4.3 ppm）に出て、交換が遅いため隣のCH₂（水素2個）とカップリングして三重線に割れます。"
-      : "CDCl₃中では溶媒が水素結合を受けにくいため、OHの水素は主にエタノール同士で水素結合し、分子の間を交換しています。位置は水素結合した状態との平均で決まり、いまは約" + shiftDisp.toFixed(1) + " ppm。濃くして水素結合が増えると電子が引かれて低磁場（左）へ、薄くすると高磁場（右）へ動きます。CH₂（約3.6 ppm）はほぼ動きません。")
+      ? "DMSO-d₆中では、溶媒の酸素が水素結合を強く受けてOHの水素を捕まえます。水素の電子が酸素側へ引かれて遮蔽が弱くなるため低磁場側（代表値 約4.3 ppm）に出て、交換が遅いため隣のCH₂（水素2個）とカップリングし、この例では三重線が見えます。"
+      : "CDCl₃中では溶媒が水素結合を受けにくいため、OHの水素は主にエタノール同士で水素結合し、分子の間を交換しています。位置は水素結合した状態との平均で決まり、いまは約" + shiftDisp.toFixed(1) + " ppm。濃くして水素結合が増えると電子が引かれて低磁場（左）へ、薄くすると高磁場（右）へ動きます。CH₂（約3.6 ppm）は大きくは動きません。")
     : g.desc;
   var ct = contribOf(g);
   if (dv) ct = { base: ct.base, elec: dv.elec, curr: dv.curr, note: ct.note };
@@ -6910,7 +6954,7 @@ var BLOCKS = {
   TB:  { key: "TB", label: "–C(CH₃)₃", name: "tert-ブチル基（t-Bu）", shortL: "(CH₃)₃C", shortR: "C(CH₃)₃", color: "#0369a1", attach: 1.54, incE: 0.0, incC: 0.0, hC: 0,
          trait: "引っ張り：弱い（アルキル）<br />付け根のH：0個" },
   F:   { key: "F", label: "–F", name: "フッ素", shortL: "F", shortR: "F", color: "#65a30d", atomColor: 0x84cc16, atomR: 0.42, attach: 1.39, incE: 3.1, incC: 0.0, hC: 0,
-         trait: "引っ張り：最強<br />水素：なし" },
+         trait: "引っ張り：最強<br />水素：なし（スピンで大きく割る）" },
   Cl:  { key: "Cl", label: "–Cl", name: "塩素", shortL: "Cl", shortR: "Cl", color: "#16a34a", atomColor: 0x2fbf71, atomR: 0.52, attach: 1.77, incE: 2.2, incC: 0.0, hC: 0,
          trait: "引っ張り：強い<br />水素：なし" },
   Br:  { key: "Br", label: "–Br", name: "臭素", shortL: "Br", shortR: "Br", color: "#b91c1c", atomColor: 0xa62929, atomR: 0.56, attach: 1.94, incE: 2.1, incC: 0.0, hC: 0,
@@ -6983,15 +7027,19 @@ function partnerDefs(side, key, other, merged) {
   var where = merged ? "左右" : sideName;
   if (key === "CH3") {
     var oe = OTHER_EFFECT[other];
+    var ch3F = other === "F";
     return [{
       suffix: "", attached: true, neighborSuffix: "ch2",
       label: "CH₃（" + where + "）", specLabel: "CH₃",
       sub: merged ? "左右のメチル基" : sideName + "ブロックのメチル基",
       shift: 0.9 + oe.e + oe.c, integral: 3, neighborCount: 2, color: "#2563eb",
+      splitSets: ch3F ? [{ label: "中央CH₂", short: "中央", n: 2, key: "center" }, { label: "フッ素", short: "F", n: 1, key: "F", j: 25 }] : null,
       contrib: { base: 0.9, elec: oe.e, curr: oe.c, note: oe.c > 0 ? "反対側の芳香環からは離れていますが、脱遮蔽ゾーンの端にわずかにかかり、電流効果が少しだけ効いています。" : "" },
       currFrom: oe.c > 0 ? [{ side: side === "L" ? "R" : "L", kind: kindOf(other) }] : [],
-      splitNote: "隣の水素：中央CH₂の <b>2 個</b>",
-      desc: "メチル基の水素です。隣は中央の CH₂（水素2個）なので、ピークはトリプレットに割れます。位置は反対側のブロック（" + BLOCKS[other].name + "）の影響で決まります。"
+      splitNote: ch3F ? "相手は<b>別々の組</b>：中央CH₂の <b>2 個</b>とフッ素 <b>1 個</b>"
+                      : "隣の水素：中央CH₂の <b>2 個</b>",
+      desc: "メチル基の水素です。隣は中央の CH₂（水素2個）なので、ピークはトリプレットに割れます。位置は反対側のブロック（" + BLOCKS[other].name + "）の影響で決まります。" +
+            (ch3F ? "フッ素でも大きく二重に割れます（³J ≈ 25 Hz）。" : "")
     }];
   }
   if (key === "ET") {
@@ -7001,10 +7049,13 @@ function partnerDefs(side, key, other, merged) {
         sub: where + "のエチル基の、中央CH₂にくっついた炭素の水素",
         shift: 1.78, integral: 2, neighborCount: 5, color: "#0f766e",
         splitSets: [{ label: "中央CH₂", short: "中央", n: 2, key: "center" },
-                    { label: "末端CH₃", short: "末端", n: 3, key: "terminal" }],
+                    { label: "末端CH₃", short: "末端", n: 3, key: "terminal" }]
+                    .concat(other === "F" ? [{ label: "フッ素", short: "F", n: 1, key: "F", j: 25 }] : []),
         contrib: { base: 1.3, elec: 0.48, curr: 0, note: "" }, currFrom: [],
-        splitNote: "相手は別々の2組：中央CH₂の <b>2 個</b>と末端CH₃の <b>3 個</b>",
-        desc: "エチル基の付け根のCH₂です。隣は中央CH₂（2個）と末端CH₃（3個）の別々の組なので、割れ方は (2+1) × (3+1) で最大12本です。ただしアルキル同士では結合定数Jがどちらも約7 Hzで近いため、実測では線が重なって見かけ6本（セクステット様）に近づくことが多いです。下の「分裂」カードでJの差を替えて、重なりがほどける様子を確かめられます。" },
+        splitNote: other === "F" ? "相手は別々の組：中央CH₂・末端CH₃とフッ素"
+                                 : "相手は別々の2組：中央CH₂の <b>2 個</b>と末端CH₃の <b>3 個</b>",
+        desc: "エチル基の付け根のCH₂です。隣は中央CH₂（2個）と末端CH₃（3個）の別々の組なので、割れ方は (2+1) × (3+1) で最大12本です。ただしアルキル同士では結合定数Jがどちらも約7 Hzで近いため、実測では線が重なって見かけ6本（セクステット様）に近づくことが多いです。下の「分裂」カードでJの差を替えて、重なりがほどける様子を確かめられます。" +
+              (other === "F" ? "フッ素でも大きく割れます。" : "") },
       { suffix: "B", attached: false, neighborSuffix: "A",
         label: "末端CH₃（" + where + "）", specLabel: "末端CH₃",
         sub: where + "のエチル基の先端のメチル基",
@@ -7021,10 +7072,12 @@ function partnerDefs(side, key, other, merged) {
         sub: where + "のイソプロピル基の、中央CH₂にくっついた炭素の水素",
         shift: 1.95, integral: 1, neighborCount: 8, color: "#4f46e5",
         splitSets: [{ label: "2つのCH₃", short: "CH₃×2", n: 6, key: "methyls" },
-                    { label: "中央CH₂", short: "中央", n: 2, key: "center" }],
+                    { label: "中央CH₂", short: "中央", n: 2, key: "center" }]
+                    .concat(other === "F" ? [{ label: "フッ素", short: "F", n: 1, key: "F", j: 25 }] : []),
         contrib: { base: 1.5, elec: 0.45, curr: 0, note: "" }, currFrom: [],
-        splitNote: "相手は別々の2組：2つのCH₃の <b>6 個</b>と中央CH₂の <b>2 個</b>",
-        desc: "イソプロピル基の付け根のCH（水素1個）です。隣は等価な2つのCH₃（6個）と中央CH₂（2個）の別々の組なので、割れ方は (6+1) × (2+1) で最大21本です。ただし結合定数Jがどちらも約7 Hzで近いため、実測では線が重なって見かけ9本（ノネット様）に近づくことが多く、実際は数えにくいマルチプレットとして報告されることもあります。積分は1H分だけです。" },
+        splitNote: other === "F" ? "相手は別々の組：2つのCH₃・中央CH₂とフッ素"
+                                 : "相手は別々の2組：2つのCH₃の <b>6 個</b>と中央CH₂の <b>2 個</b>",
+        desc: "イソプロピル基の付け根のCH（水素1個）です。隣は等価な2つのCH₃（6個）と中央CH₂（2個）の別々の組なので、割れ方は (6+1) × (2+1) で最大21本です。ただし結合定数Jがどちらも約7 Hzで近いため、実測では線が重なって見かけ9本（ノネット様）に近づくことが多く、実際は数えにくいマルチプレットとして報告されることもあります。積分は1H分だけです。" + (other === "F" ? "フッ素でも大きく割れます。" : "") },
       { suffix: "B", attached: false, neighborSuffix: "A",
         label: "(CH₃)₂（" + where + "）", specLabel: "(CH₃)₂",
         sub: where + "のイソプロピル基の、等価な2つのメチル基",
@@ -7047,7 +7100,7 @@ function partnerDefs(side, key, other, merged) {
     }];
   }
   if (key === "PH") {
-    var phNote = "環の水素は環の平面内・外側にあり、誘起磁場が B₀ と同じ向きに重なって感じる磁場が強くなります。共鳴周波数が高くなるぶん、電流効果が ppm を大きく（左へ）押します。環の上下の青い円錐は、逆に感じる磁場を弱める遮蔽ゾーンです。o/m/p の小さな位置の差は①電子密度側に入れています。付け根の炭素側から押し込まれる電子の偏りは o位と p位に届き、m位には届かないため、m位が一番低磁場側（左）、p位が一番高磁場側（右）になります（代表値です）。";
+    var phNote = "環の水素は環の平面内・外側にあり、誘起磁場が B₀ と同じ向きに重なって感じる磁場を強めます。共鳴周波数が高くなるぶん、電流効果が ppm を大きく（左へ）押します。環の上下の青い円錐は、逆に感じる磁場を弱める遮蔽ゾーンです。o/m/p の小さな位置の差は①電子密度側に入れています。付け根の炭素側から押し込まれる電子の偏りは主に o位と p位に現れ、m位では小さいため、この例では m位が一番低磁場側（左）、p位が一番高磁場側（右）になります（代表値です）。";
     var phWhere = merged ? "左右のベンゼン環" : where + "のベンゼン環";
     return [
       { suffix: "O", attached: true, neighborSuffix: "M", neighborsSuffixes: ["M", "P"],
@@ -7115,7 +7168,15 @@ function buildLabGroups() {
     if (L.hC > 0) ch2Sets.push({ label: "左の付け根", short: "左", n: L.hC, key: LAB.L });
     if (R.hC > 0) ch2Sets.push({ label: "右の付け根", short: "右", n: R.hC, key: LAB.R });
   }
-  if (ch2Sets.length === 2) {
+  var fCount = (LAB.L === "F" ? 1 : 0) + (LAB.R === "F" ? 1 : 0);
+  if (fCount > 0) {
+    ch2Sets.push({ label: "フッ素", short: "F", n: fCount, key: "F", j: 47 });
+  }
+  if (fCount > 0 && ch2Sets.length >= 2) {
+    splitNote = "相手は<b>別々の組</b>です。フッ素はスピンを持ち、割れ幅が水素同士よりずっと大きい（²J ≈ 47 Hz）ため、まず大きく二重に割れます。";
+  } else if (fCount > 0) {
+    splitNote = "相手は<b>フッ素 " + fCount + " 個</b>だけです。フッ素もスピンを持ち、割れ幅が大きい（²J ≈ 47 Hz）ため、大きく割れます。";
+  } else if (ch2Sets.length === 2) {
     splitNote = "相手は左右<b>別々の組</b>：左 " + L.hC + " 個／右 " + R.hC + " 個（合計で n+1 とは数えません）";
   } else if (LAB.L === LAB.R && nH > 0) {
     splitNote = "左右は同じブロックで<b>等価な組</b>：付け根の水素は合わせて <b>" + nH + " 個</b>";
@@ -7132,7 +7193,9 @@ function buildLabGroups() {
   else pullText = "両隣ともアルキルで電子雲は厚く残り、遮蔽は強めです。ピークは高磁場側に寄ります。アルキル同士では引っ張りがほぼ同じなので、位置はほとんど動きません。変わるのは付け根の水素の数による割れ方です。";
   var cyNote = (LAB.L === "CY" || LAB.R === "CY")
     ? "シクロヘキシルは椅子型で、中央のCH₂への結合はエクアトリアル位（優勢な配座）に置いています。環の水素のピークは重なって複雑なため、スペクトルでは省略しています。" : "";
-  var jNote = ch2Sets.length === 2
+  var jNote = (fCount > 0 && ch2Sets.length >= 2)
+    ? "フッ素で大きく二重に割れた1本ずつが、さらに隣の水素で割れます。"
+    : ch2Sets.length === 2
     ? "割れ方は左右別々の組として (" + L.hC + "+1) × (" + R.hC + "+1) で最大" + ((L.hC + 1) * (R.hC + 1)) +
       "本です。アルキル同士では結合定数Jがどちらも約7 Hzで近いため、実測では線が重なって見かけ" + (nH + 1) +
       "本に近づくことが多いです。下の「分裂」カードでJの差を替えて確かめられます。"
@@ -7142,9 +7205,11 @@ function buildLabGroups() {
   gs.ch2 = {
     id: "ch2", label: "CH₂（中央）", specLabel: "CH₂", sub: "中央のメチレン基 ― 観測の主役",
     shift: shift, dec: 2, integral: 2, color: "#ea580c",
-    neighbor: null, neighbors: [], neighborCount: nH, countEditable: false,
+    neighbor: null, neighbors: [],
+    neighborCount: ch2Sets.length === 1 ? ch2Sets[0].n : nH, countEditable: false,
     splitSets: ch2Sets,
-    mult: multName(nH), multShort: MULT_NAMES[nH],
+    mult: multName(ch2Sets.length === 1 ? ch2Sets[0].n : nH),
+    multShort: MULT_NAMES[ch2Sets.length === 1 ? ch2Sets[0].n : nH],
     shield: labShield(1.3 + elec), eff: labEff(shift), shieldSlope: 0, effSlope: 0,
     cloudStatic: true, cloud: labCloudFor(1.3 + elec, 0.16),
     contrib: { base: 1.3, elec: elec, curr: curr, note: ch2note },
@@ -7211,9 +7276,16 @@ function updateBlockSplitLine() {
   var g = GROUPS.ch2;
   var info = splitInfo(g);
   if (info) {
-    el.innerHTML = "中央CH₂の割れ方：左" + BLOCKS[LAB.L].hC + "個で" + (BLOCKS[LAB.L].hC + 1) +
-      "本 × 右" + BLOCKS[LAB.R].hC + "個で" + (BLOCKS[LAB.R].hC + 1) + "本 ＝ <b>最大" + info.max +
-      "本</b>。いまのJの差では<b>見かけ約" + info.apparent + "本</b>です（Jの差は下の「分裂」カードで替えられます）。";
+    el.innerHTML = "中央CH₂の割れ方：" +
+      info.sets.map(function (st) {
+        return st.short + st.n + "個で" + (st.n + 1) + "本";
+      }).join(" × ") + " ＝ <b>最大" + info.max + "本</b>" +
+      (hasFixedSet(g) ? "。フッ素で大きく二重に割れます。"
+        : "。いまのJの差では<b>見かけ約" + info.apparent +
+          "本</b>です（Jの差は下の「分裂」カードで替えられます）。");
+  } else if (splitSetsOf(g).length === 1 && splitSetsOf(g)[0].j) {
+    el.innerHTML = "中央CH₂の割れ方：フッ素" + g.neighborCount +
+      "個で大きく<b>" + (g.neighborCount + 1) + "本</b>に割れます。";
   } else if (g.neighborCount > 0 && LAB.L === LAB.R) {
     el.innerHTML = "中央CH₂の割れ方：左右は同じブロックで等価な組なので、付け根の水素" +
       g.neighborCount + "個で<b>" + (g.neighborCount + 1) + "本</b>に割れます。";
@@ -8806,14 +8878,14 @@ var ROOMS = {
   ch2: {
     title: "第2章　面積は何を表す？ ― 積分",
     takeaway: "ピークの<b>面積の比</b>で、水素の個数の比が分かります。",
-    feature: "題材はエタノール。CH₃ : CH₂ : OH の面積比 3 : 2 : 1 が、そのまま水素の個数の比です。高さではなく面積で読むのがポイントです。",
-    canSay: "面積で数が分かる ― 面積比 3 : 2 : 1 は水素の個数比そのもの。",
+    feature: "題材はエタノール。CH₃ : CH₂ : OH の面積比 3 : 2 : 1 が、きれいに測れた場合の水素の個数の比です。高さではなく面積で読むのがポイントです。",
+    canSay: "面積で数が分かる ― きれいに測れた面積比 3 : 2 : 1 は水素の個数比。",
     nextQ: "でも、隣に誰がいるかは位置と面積だけでは分からない。",
     next: "ch3", nextLabel: "第3章　なぜ分かれる？ へ"
   },
   ch3: {
     title: "第3章　なぜ分かれる？ ― カップリング",
-    takeaway: "隣に<b>等価な</b>水素が <b>n 個</b>いれば、ピークは <b>n+1 本</b>に割れます。",
+    takeaway: "単純な場合、隣に<b>等価な</b>水素が <b>n 個</b>いればピークは <b>n+1 本</b>に割れます。",
     feature: "まず代表の1個で、核スピンの向きが結合の電子に伝わる様子を見ます。次にエタノールのCH₃（三重線）とCH₂（四重線）で組み合わせを数え、カップリング棚で隣の数を 3→2→1→0 と替えて確かめます。",
     canSay: "各核スピンの向きが電子を通して伝わるから割れる ― 割れ方で隣が分かり、「+1」は向きの組み合わせの種類の数、強さの比はパスカルの三角形。",
     nextQ: "芳香族の水素は、なぜ 7 ppm という遠い場所に出るのだろう？",
@@ -8821,7 +8893,7 @@ var ROOMS = {
   },
   ch4: {
     title: "第4章　なぜ芳香族は7 ppm？ ― 環電流",
-    takeaway: "環の外側では誘起磁場が B₀ に重なって<b>感じる磁場が強くなり</b>、共鳴周波数が高くなって約 7 ppm（左）に出ます。",
+    takeaway: "環の外側では誘起磁場が B₀ に重なって<b>感じる磁場を強め</b>、共鳴周波数が高くなって約 7 ppm（左）に出ます。",
     feature: "題材はトルエン。芳香環の水素の位置に注目してください。o/m/p の並びは低磁場側から m・o・p の順です（なぜこの順になるかは次の章で）。拡大図では o/m/p の割れ方も見えますが、読み方は第6章で扱います。下の磁力線の図で向きを確かめ、環電流の強さを替えて位置の動きを見てください。",
     canSay: "電流でも移動する ― 外側は感じる磁場が強く周波数が高いから ppm が大きく左、環の上・内側では逆に弱く右へ。",
     nextQ: "トルエンでは m・o・p の順に出る。なぜ位置ごとに違うのだろう？",
@@ -8829,7 +8901,7 @@ var ROOMS = {
   },
   ch5: {
     title: "第5章　なぜo/m/pで位置が違う？ ― 置換基の押し引き",
-    takeaway: "置換基の電子の押し込み／引き抜きは、環の中を伝わる仕組み（共鳴）で <b>o位と p位</b>に届き、<b>m位には届きません</b>。だから供与基は o/p を高磁場側へ、吸引基は低磁場側へ寄せます。",
+    takeaway: "置換基の電子の押し込み／引き抜きは、環の中を伝わる仕組み（共鳴）で主に <b>o位と p位</b>に現れ、<b>m位では小さい</b>です。だから供与基は o/p を高磁場側へ、吸引基は低磁場側へ寄せます。",
     feature: "題材はトルエン。上の拡大図で m 約7.25・o 約7.18・p 約7.11 ppm の順を確認し、下の対比図でベンゼン約7.36 ppm（破線）を基準にニトロベンゼンと比べます。ここでは横の位置だけに注目してください（割れ方の本数は次の章で）。",
     canSay: "位置の順番は置換基で決まる ― 効く先は o/p で m は残る。低磁場側からの並びは、供与基なら m・o・p、吸引基なら o・p・m。",
     nextQ: "位置は読めた。では、なぜ o/m/p で割れ方の本数まで違うのだろう？",
@@ -8839,7 +8911,7 @@ var ROOMS = {
     title: "第6章　なぜo/m/pで本数が違う？ ― 複雑な割れ方の読み方",
     takeaway: "割れ方は、<b>相手が誰で・何個いて・どれだけ近いか</b>で決まります。",
     feature: "ベンゼン（全部同じで1本）→ 1,3,5-三置換（置換基3つでも全部同じ）→ para-二置換（2種類）→ 1,2,4-三置換（全部違うが d・dd・d と読める）→ トルエン（全部違って近い）の順に、対称性が崩れる過程を見ます。環の上で位置を選ぶと相手が光ります。最後の屋根効果では、磁場（60 / 400 / 900 MHz）を替えると寄りかかりの強さが変わります。",
-    canSay: "本数の違いは相手の違い ― 全部同じなら1本、相手の組み合わせが位置ごとに違えば本数も形も違う。傾きの方向で相手のいる側が分かる。",
+    canSay: "本数の違いは相手の違い ― 全部同じなら1本、相手の組み合わせが位置ごとに違えば本数も形も違う。傾きは相手のいる側を読む手がかりになる。",
     nextQ: "位置・面積・割れ方を、自由な組み合わせで試してみよう。",
     next: "app", nextLabel: "応用編　ブロック実験室 へ"
   },
@@ -8854,7 +8926,7 @@ var ROOMS = {
   adv: {
     title: "アドバンス編　OHとNHはなぜふらふらする？",
     takeaway: "OH・NHの位置は電気陰性度ではなく、<b>交換と水素結合</b>で決まります。",
-    feature: "題材はエタノール。試料の濃度を替えて、OHピークだけが移動し、CH₂はほぼ動かないことを確かめます。溶媒をDMSOに替えると、交換が遅くなってOHが三重線に割れます。",
+    feature: "題材はエタノール。試料の濃度を替えて、OHピークだけが移動し、CH₂は大きくは動かないことを確かめます。溶媒をDMSOに替えると、交換が遅くなってこの例ではOHの三重線が見えます。",
     canSay: "電気陰性度が素直に効くのは炭素についた水素同士の比較。OH・NHの位置は当てにならないが、そのふらつき自体が水素結合の情報になる。",
     nextQ: "ここまでの読み方で、実際の化合物のピークを帰属できるだろうか？",
     next: "ex", nextLabel: "演習編　ピークを帰属してみよう へ"
@@ -9026,7 +9098,7 @@ function setRoom(room) {
     applyAdv();
     selectGroup("oh");
     $("specTitle").textContent = "¹H NMRスペクトル ― エタノール（OHの位置に注目）";
-    $("specFoot").innerHTML = "緑のOHピークの横の位置だけ見てください。濃度で大きく動きますが、橙のCH₂（約3.6 ppm）はほぼ動きません。OHの位置は代表値で、実際の値は濃度・温度・溶媒で変わります。";
+    $("specFoot").innerHTML = "緑のOHピークの横の位置だけ見てください。濃度で大きく動きますが、橙のCH₂（約3.6 ppm）は大きくは動きません。OHの位置は代表値で、実際の値は濃度・温度・溶媒で変わります。";
     if (hint) hint.textContent = "濃度を替えて、OHピークだけが動くことを確かめてください";
   } else if (room === "ex") {
     if (window.__exRender) window.__exRender();
@@ -9051,10 +9123,10 @@ function applyAdv() {
     p.classList.toggle("on", (p.getAttribute("data-solv-panel") === "dmso") === advState.dmso);
   });
   $("advSolvNote").textContent = advState.dmso
-    ? "DMSOの酸素が水素結合を強く受け、OHの水素を捕まえます。電子が引かれて遮蔽が弱くなり低磁場側（代表値 約4.3 ppm）に出て、交換が遅いため三重線に割れます。"
+    ? "DMSOの酸素が水素結合を強く受け、OHの水素を捕まえます。電子が引かれて遮蔽が弱くなり低磁場側（代表値 約4.3 ppm）に出て、交換が遅いため、この例では三重線が見えます。"
     : "CDCl₃は水素結合を受けにくい溶媒です。OHの相手は主にエタノール同士で、濃度で水素結合の割合が変わります。交換が速いためシングレットです。";
   var rel = advState.dmso
-    ? "DMSOの酸素に捕まって水素結合し、交換が遅くなった状態です。OHが隣のCH₂とカップリングして<b>三重線</b>に割れています。"
+    ? "DMSOの酸素に捕まって水素結合し、交換が遅くなった状態です。OHが隣のCH₂とカップリングして、この例では<b>三重線</b>が見えています。"
     : ohShift > 3.75
     ? "いまはOHが<b>CH₂より低磁場（左）</b>にいます。濃くして水素結合が強くなった状態です。"
     : (ohShift < 3.45
@@ -9372,7 +9444,7 @@ var DEV_STEPS = [
     body: "<p>黄色い層が、超伝導磁石のコイルです。コイルは、ボアを囲むように巻かれています。</p><p>コイルが冷えている間、電気抵抗はゼロです。電流は流れ続けます。そのため、磁場B₀は電源を切っても残り続けます。</p>",
     look: "見る場所：コイルはボアを囲んでいます。磁場B₀はボアに沿って縦向きです。" },
   { lab: "中心だけ見る", title: "試料管・コイル・シムコイル",
-    body: "<p>中心には、試料管とプローブのコイルがあります。茶色の輪がコイルで、破線の軸は横向きです。磁場B₀とは直角で、原理編の受信コイルと同じ向きです。</p><p>コイルの外側には、シムコイルがあります。シムコイルは、磁場のムラを直します。上のスピナーは、試料管を回し続けます。</p>",
+    body: "<p>中心には、試料管とプローブのコイルがあります。茶色の輪がコイルで、破線の軸は横向きです。磁場B₀とは直角で、原理編の受信コイルと同じ向きです。</p><p>コイルの外側には、シムコイルがあります。シムコイルは、磁場のムラを直します。上のスピナーは試料管を支え、回しながら測る場合もあります。</p>",
     look: "見る場所：緑の矢印が、横に倒れて回る磁化です。茶色の輪の軸は横向きです。原理編の矢印は、ここにあります。" }
 ];
 function setDevStep(n) {
@@ -9425,10 +9497,10 @@ var GLOSSARY = {
   tms: ["基準（TMS）", "テトラメチルシラン。¹H NMRの基準物質で、その水素のピークを 0 ppm と決めます。化学シフトは、基準の水素と比べてどれだけ低磁場側（左）へずれているかを表す数です。スペクトルの右端の灰色のピークが基準です。"],
   shielding: ["遮蔽", "水素のまわりの電子雲が、外部磁場を打ち消す方向に働くこと。遮蔽が強い水素は実効磁場が弱くなり、高磁場側（右、小さい ppm）にピークが出ます。酸素など電気陰性度の高い原子の近くでは電子雲が引かれて遮蔽が弱まります。"],
   coupling: ["スピン結合（スピン–スピン分裂）", "隣の水素の各核スピンの向きが、まず結合の電子に伝わり、結合を介して見ている水素まで届いてピークが複数本に割れる現象。空間を飛んで磁石同士が直接引き合うのではありません。割れ方は、水素の各核スピンの向きの組み合わせで決まります。"],
-  multiplicity: ["多重度", "ピークの割れ方（本数と形）の呼び方。1本はシングレット、2本はダブレット、3本はトリプレット、4本はカルテット。隣に等価な水素が n 個あると n+1 本に割れます。相手が別々の組（左右で違う基など）なら、組ごとに (n+1) を掛け算した本数が最大で、結合定数Jが近いと線が重なって見かけの本数はそれより少なくなります。"],
+  multiplicity: ["多重度", "ピークの割れ方（本数と形）の呼び方。1本はシングレット、2本はダブレット、3本はトリプレット、4本はカルテット。単純な場合、隣に等価な水素が n 個あると n+1 本に割れます。相手が別々の組（左右で違う基など）なら、組ごとに (n+1) を掛け算した本数が最大で、結合定数Jが近いと線が重なって見かけの本数はそれより少なくなります。"],
   jconst: ["結合定数 J", "カップリングで割れた線同士の間隔（Hz）。装置の磁場の強さによらず一定です。アルキル同士の隣り合う水素ではどちらも約7 Hzと近いため、別々の組の線が重なって、見かけは合計個数+1本に近づくことが多いです。"],
   integral: ["積分値", "ピークの面積。含まれる水素の個数に比例します。エタノールでは CH₃ : CH₂ : OH ＝ 3 : 2 : 1 になり、基ごとの水素の個数を読み取る手がかりになります。"],
-  ringcurrent: ["環電流", "ベンゼン環のπ電子が、外部磁場の中で環に沿ってぐるぐる回る流れ。外部磁場が環の面に垂直なときに最大になります。生まれる誘起磁場は、環の外側では外部磁場と同じ向きに重なって感じる磁場を強め、環の内側・上下では逆向きに弱めます。感じる磁場が強いほど共鳴周波数は高く ppm は大きくなるため、芳香環の水素は約 7 ppm と軸の左に現れます（「低磁場側」は測定の言葉で、感じる磁場自体は強い）。"],
+  ringcurrent: ["環電流", "ベンゼン環のπ電子の応答を、外部磁場の中で環に沿った環状の流れとして表したもの。外部磁場が環の面に垂直なときに最大になります。生まれる誘起磁場は、環の外側では外部磁場と同じ向きに重なって感じる磁場を強め、環の内側・上下では逆向きに弱めます。感じる磁場が強いほど共鳴周波数は高く ppm は大きくなるため、芳香環の水素は約 7 ppm と軸の左に現れます（「低磁場側」は測定の言葉で、感じる磁場自体は強い）。"],
   anisotropy: ["磁気異方性（電流効果）", "π電子を持つ基（ベンゼン環、カルボニル基、三重結合）のまわりでは、外部磁場によって誘起された電流が、場所によって感じる磁場を強めたり弱めたりします。この場所による偏りが磁気異方性です。電流が流れる向きは基ごとに違い、ベンゼン環とカルボニル基では外部磁場が平面に垂直なとき、三重結合では外部磁場が結合の軸と平行なときに効果が最大になります。ベンゼン環では平面内・外側が感じる磁場を強める空間（脱遮蔽ゾーン）で周波数が高く ppm が大きく、上下が弱める空間（遮蔽ゾーン）で周波数が低く ppm が小さくなります。水素がどちらの空間にあるかでピーク位置が大きく変わります。"],
   roof: ["屋根効果（roof effect）", "カップリングする相手同士のピークで、内側の線が高く外側の線が低くなり、屋根のように相手の方へ傾いて見える現象。強さはシフト差 Δν（Hz）と結合定数 J の比 Δν/J で決まり、相手が近いほど強く出ます。傾きの高い側に相手がいるので、誰とカップリングしているかを読む手がかりになります。なお、なぜ内側の線が強くなるかは、2つの水素のスピンの状態が混ざり合う量子力学の話で、直感だけでは正確に説明できません（第6章の「なぜ？」に正直に書いてあります）。"],
   multiplet: ["マルチプレット", "複雑に割れたピークのまとまりの呼び方。フェニル基のように、化学シフトの近い水素同士が互いにカップリングすると、きれいな n+1 本にはならず、ごちゃっとしたマルチプレットになります。芳香族の水素が約 7 ppm 付近にまとまって出るのが典型です。"],
@@ -9438,8 +9510,8 @@ var GLOSSARY = {
   precession: ["歳差運動", "磁化の矢印が、コマの首振りのように、磁場 B₀ のまわりを回り続けることです。横に倒れた磁化が回ると、受信コイルに波が出ます。"],
   larmor: ["ラーモア周波数", "磁化の矢印が磁場 B₀ のまわりを回る速さです。磁場 B₀ が強いほど、矢印は速く回ります。矢印の回る速さが、そのまま受信コイルの波の速さになります。"],
   flip: ["フリップ角", "電波のパルスで、合計の磁化が倒れる角度です。90°倒すと、横向きの成分が一番大きくなります。そのため、受信コイルの波も一番大きくなります。180°倒すと、合計の磁化は真逆の縦向きになります。そのため、180°倒した直後は波が出ません。"],
-  t1: ["T1（縦向きの成分が戻る速さ）", "横に倒れた磁化の縦向きの成分が、元の大きさへ戻っていく速さです。縦向きの成分が戻ると、次の測定でまた磁化を倒せるようになります。"],
-  t2: ["T2（横向きの成分が小さくなる速さ）", "横に倒れた成分が、小さくなっていく速さです。個々の核の回るタイミングがバラバラになると、横向きの成分は打ち消し合って小さくなります。横向きの成分が小さくなると、受信コイルの波も小さくなります。"],
+  t1: ["T1（縦向きの成分が戻るまでの時間の目安）", "横に倒れた磁化の縦向きの成分が、元の大きさへ戻るまでの時間の目安です。大きいほど戻るのは遅くなります。"],
+  t2: ["T2（横向きの成分が小さくなるまでの時間の目安）", "横に倒れた成分が、小さくなるまでの時間の目安です。大きいほど消えるのは遅くなります。個々の核の回るタイミングがバラバラになると、横向きの成分は打ち消し合って小さくなり、受信コイルの波も小さくなります。"],
   fid: ["FID（受信コイルの波）", "電波を止めたあとに、受信コイルで受け取る波です。波は振動しながら、だんだん小さくなります。波の中から磁化の回る速さを取り出すと、スペクトルのピークになります。"],
   rotframe: ["回転座標系", "水素の磁化と一緒に回る視点です。その視点から見ると、磁化の回転は止まって見えます。"],
   b0: ["B₀（装置が作る強い磁場）", "試料にかける、強い磁場です。合計の磁化は、最初はこの磁場と同じ縦向きになります。磁場 B₀ が強いほど、磁化の矢印は速く回ります。"]
@@ -9527,11 +9599,11 @@ var STAGES = [
     try_: "試す：「倒して、戻る様子を見る」を押してください。横に倒れた成分（橙の線）が下がるのを見てください。縦向きの成分（青の線）が上がるのも見てください。受信コイルの波が小さくなるのも見てください。",
     insight: "波が出る理由は、磁化が元に戻ることではありません。波が出る理由は、横に倒れた磁化が回ることです。実際の試料では、横に倒れた成分はだんだん小さくなります。横に倒れた成分が小さくなるにつれて、受信コイルの波も小さくなります。縦向きの成分は、元の大きさへ戻っていきます。縦向きの成分が戻ると、次の測定の準備が整います。次の測定では、また磁化を倒せます。",
     note: "単純化の話です。磁化が戻る速さは、見やすいように調整しています。実際の磁化が戻る速さは、試料によって大きく違います。縦向きの成分が戻るまでに、秒くらいかかることも珍しくありません。",
-    why: "縦向きの成分が戻る速さを「T1」と呼びます。横に倒れた成分が小さくなる速さを「T2」と呼びます。T1とT2は、別々の変化です。そのため、T1の速さとT2の速さは、同じとは限りません。磁場にむらがあると、場所ごとに磁化の回る速さが少しずれます。回る速さがずれると、横に倒れた成分は、余分に早く消えて見えます。その見かけの消え方を「T2*」と呼びます。" },
+    why: "縦向きの成分が戻るまでの時間の目安を「T1」と呼びます。横に倒れた成分が小さくなるまでの時間の目安を「T2」と呼びます。どちらも大きいほど変化は遅く、別々の変化なので同じとは限りません。磁場にむらがあると、場所ごとに磁化の回る速さが少しずれます。回る速さがずれると、横に倒れた成分は、余分に早く消えて見えます。その見かけの消え方を「T2*」と呼びます。" },
   { short: "ピークになる", title: "波の中から、回る速さを取り出す？",
     q: "受信コイルで測ったものは、波です。波のままでは、まだピークではありません。ただし、波の中には、磁化の回る速さが入っています。波の中から回る速さを取り出すと、その速さのところにピークが立ちます。水素の種類が増えると、回る速さも種類の数だけあります。その場合、受信コイルの波は、種類ごとの波が重なった形になります。重なった波から回る速さを取り出すと、ピークは水素の種類ごとに分かれます。波そのものは、段階6で見た緩和で、だんだん小さくなっていきます。",
     try_: "試す：まず「① 倒して、波を測る」を押してください。受信コイルの波が出て、緩和でだんだん小さくなるのを見てください。少し待ってから、モニターの「② 波の中から周波数を取り出す」を押してください。ピークが現れることを見てください。次に、水素を「2種類」に切り替えてください。①から測り直してください。波が重なった形になることを見てください。②を押して、ピークが2本現れることを見てください。最後に、水素を「3種類」に切り替えて、同じことを確かめてください。ピークは3本に分かれます。",
-    insight: "磁化の回る速さは、ピークの位置になります。波の速さを変えて測り直すと、ピークの位置も変わります。波が速いほど、ピークは右へ動きます。波が遅いほど、ピークは左へ動きます。スペクトルで読んでいるピークの位置は、受信コイルの波の速さそのものです。水素の種類が増えると、受信コイルの波は重なります。重なった波でも、回る速さを取り出すと、ピークは水素の種類ごとに分かれます。受信コイルの波は、緩和でだんだん小さくなります。その消え方が、ピークの太さになります。",
+    insight: "磁化の回る速さは、ピークの位置になります。ここでは割れ（カップリング）はなしとして、種類の数だけ見ています。波が速いほどピークは左へ、遅いほど右へ動きます（NMRスペクトルと同じ向きです）。スペクトルで読んでいるピークの位置は、受信コイルの波の速さそのものです。水素の種類が増えると、受信コイルの波は重なります。重なった波でも、回る速さを取り出すと、ピークは水素の種類ごとに分かれます。受信コイルの波は、緩和でだんだん小さくなります。その消え方が、ピークの太さになります。",
     note: "誇張の話です。水素の種類ごとの回る速さの違いは、見やすいように大きく誇張しています。実際の装置では、400 MHzそのものを表示しません。実際の装置では、基準の速さとの差を取り出します。その差をppmに換算して、スペクトルに表示します。",
     why: "受信コイルの波そのものを「FID」と呼びます。波から回る速さを取り出す計算を「フーリエ変換」と呼びます。この画面の「波の中から周波数を取り出す」ボタンは、その計算をしています。実際の装置でも、同じ計算を装置が行います。水素の種類が増えると、波は重なります。波が重なっても、回る速さを取り出すと、水素の種類ごとにピークが分かれます。波を長く測るほど、近い速さ同士を取り分けやすくなります。" }
 ];
@@ -10025,7 +10097,8 @@ function drawSpectrum() {
   var freqs = specData.freqs, mags = specData.mags, maxM = 0;
   mags.forEach(function (m) { if (m > maxM) maxM = m; });
   if (maxM <= 0) return;
-  function X(f) { return left + (right - left) * (f - fMin) / (fMax - fMin); }
+  /* NMR direction: faster rotation (higher frequency) to the left */
+  function X(f) { return left + (right - left) * (fMax - f) / (fMax - fMin); }
   function Y(m) { return base - (m / maxM) * (base - top); }
   ctx.strokeStyle = "#e3eaf2"; ctx.lineWidth = 1;
   ctx.fillStyle = "#8fa1b5"; ctx.font = "500 10px 'IBM Plex Mono', monospace";
@@ -10034,24 +10107,24 @@ function drawSpectrum() {
     ctx.beginPath(); ctx.moveTo(X(f), top); ctx.lineTo(X(f), base); ctx.stroke();
     if (Math.abs(f * 2 - Math.round(f * 2)) < 1e-6) ctx.fillText(f.toFixed(1), X(f), Hh - 6);
   }
-  ctx.textAlign = "right"; ctx.fillText("回る速さ（表示Hz）→", right, top - 3);
+  ctx.textAlign = "left"; ctx.fillText("← 回る速さ（表示Hz）", left, top - 3);
   ctx.strokeStyle = "#c3d0df";
   ctx.beginPath(); ctx.moveTo(left, base); ctx.lineTo(right, base); ctx.stroke();
   /* shade peak areas */
   ctx.beginPath();
   var started = false;
-  for (var k = 0; k < freqs.length; k++) {
-    if (freqs[k] < fMin) continue;
-    if (freqs[k] > fMax) break;
+  for (var k = freqs.length - 1; k >= 0; k--) {
+    if (freqs[k] > fMax) continue;
+    if (freqs[k] < fMin) break;
     if (!started) { ctx.moveTo(X(freqs[k]), base); started = true; }
     ctx.lineTo(X(freqs[k]), Y(mags[k]));
   }
-  ctx.lineTo(X(fMax), base); ctx.closePath();
+  ctx.lineTo(X(fMin), base); ctx.closePath();
   ctx.fillStyle = "rgba(37,99,235,.13)"; ctx.fill();
   ctx.beginPath(); started = false;
-  for (var k2 = 0; k2 < freqs.length; k2++) {
-    if (freqs[k2] < fMin) continue;
-    if (freqs[k2] > fMax) break;
+  for (var k2 = freqs.length - 1; k2 >= 0; k2--) {
+    if (freqs[k2] > fMax) continue;
+    if (freqs[k2] < fMin) break;
     if (!started) { ctx.moveTo(X(freqs[k2]), Y(mags[k2])); started = true; }
     else ctx.lineTo(X(freqs[k2]), Y(mags[k2]));
   }
@@ -10997,7 +11070,7 @@ var EX = [
     { d: 3.48, mult: "カルテット（q, J≈7.1 Hz）", pat: "q", j: 7.1, int: 4, part: "ch2",
       why: "酸素の隣なので低磁場の3.48 ppm（CDCl₃中の代表値）。隣のCH₃（水素3個）で4本に割れ、左右等価なCH₂が2つで面積4Hです。" },
     { d: 1.21, mult: "トリプレット（t, J≈7.1 Hz）", pat: "t", j: 7.1, int: 6, part: "ch3",
-      why: "酸素から遠いので高磁場の1.21 ppm。隣のCH₂（水素2個）で3本に割れ、等価なCH₃が2つで面積6H。Jが同じことが相手同士の証拠です。" }
+      why: "酸素から遠いので高磁場の1.21 ppm。隣のCH₂（水素2個）で3本に割れ、等価なCH₃が2つで面積6H。Jが同じことが相手同士の手がかりです。" }
   ]
 },
 {
@@ -11128,7 +11201,7 @@ var EX = [
   name: "イブプロフェン", formula: "C₁₃H₁₈O₂", level: "総合", solvent: "CDCl₃",
   ppm: [12.5, 0],
   intro: "総合問題です。para-二置換の二重線2つ、CHのカルテット、イソブチル基の二重線。Jが同じペアを探すと一気に解けます。",
-  hint: "カルテットと二重線の1つはJが同じペアです。高磁場側の二重線は等価なCH₃が2つ重なったもの。環の二重線2つは屋根が向き合っています。",
+  hint: "カルテットと二重線の1つはJが同じペアです。高磁場側の二重線は、近い位置に重なった2つのCH₃です。環の二重線2つは屋根が向き合っています。",
   mol: { atoms: [["C",-5.532,0.355],["C",-4.035,0.446],["C",-3.366,1.789],["C",-3.207,-0.804],["C",-1.71,-0.712],["C",-0.881,-1.963],["C",0.616,-1.871],["C",1.285,-0.528],["C",2.782,-0.437],["C",3.61,-1.687],["C",3.451,0.906],["O",2.623,2.157],["O",4.948,0.998],["C",0.457,0.722],["C",-1.041,0.63]],
     bonds: [[0,1,1],[1,2,1],[1,3,1],[3,4,1],[4,5,1.5],[5,6,1.5],[6,7,1.5],[7,8,1],[8,9,1],[8,10,1],[10,11,2],[10,12,1],[7,13,1.5],[13,14,1.5],[14,4,1.5]],
     rings: [[4,5,6,7,13,14]], dblA: [4,6,13], labels: { 12: "OH" },
@@ -11160,13 +11233,13 @@ var EX = [
     { d: 1.51, mult: "二重線（d, J≈7.2 Hz）", pat: "d", j: 7.2, int: 3, part: "acme",
       why: "CHの隣のCH₃。隣1個で二重線、カルテットとJが同じペアです。" },
     { d: 0.90, mult: "二重線（d, J≈6.6 Hz）", pat: "d", j: 6.6, int: 6, part: "isome",
-      why: "等価なCH₃が2つで面積6H。隣はCH1個なので二重線です。" }
+      why: "近い位置に重なった2つのCH₃で面積6H。隣はCH1個なので二重線です。" }
   ]
 },
 {
   name: "メントール", formula: "C₁₀H₂₀O", level: "発展（実務）", solvent: "CDCl₃",
   ppm: [4, 0],
-  intro: "最後は脂肪族だけの化合物です（立体はメントール：OH・イソプロピル基・環のCH₃が全トランスで、太いくさびが手前、破線が奥）。ピークが重なりまくります。全部は帰属できない——それを言えることも実務の力です。",
+  intro: "最後は脂肪族だけの化合物です（立体はメントール：安定な椅子形では3つの置換基が全部エクアトリアルで、太いくさびが手前、破線が奥）。ピークが重なりまくります。全部は帰属できない——それを言えることも実務の力です。",
   hint: "酸素の隣のCHだけは3.4 ppmに離れて出ます。残りは0.8–2.2 ppmに全部重なります。山の形で大まかに切り分けてみましょう。",
   mol: { atoms: [["C",3.825,0.022],["C",2.328,0.106],["C",1.652,1.445],["C",0.154,1.529],["C",-0.668,0.274],["C",0.009,-1.065],["C",1.506,-1.149],["O",-0.813,-2.32],["C",-2.165,0.358],["C",-2.841,1.697],["C",-2.987,-0.897]],
     bonds: [[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1],[5,7,1],[4,8,1],[8,9,1],[8,10,1],[6,1,1]],
