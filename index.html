@@ -3060,7 +3060,7 @@
         html[lang="en"] body[data-room="device"] .ps-method::before{ content:"Instrument"; }
       }
     </style>
-      <meta property="og:title" content="NMRって何を見てる？｜イメージで感じるNMR">
+        <meta property="og:title" content="NMRって何を見てる？｜イメージで感じるNMR">
 <meta property="og:description" content="なぜ移動する？面積は何を表す？なぜ分かれる？スペクトル1枚から分子を読むための順路。">
 <meta property="og:image" content="https://yokobo103.github.io/nmr-playground/ogp.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -4346,13 +4346,13 @@
               <div id="exStruct"></div>
             </div>
             <div class="ex-spec-box">
-              <p class="ex-box-lab">¹H NMRスペクトル（400 MHz・代表値の模式スペクトル）― ピークをドラッグできます</p>
+              <p class="ex-box-lab">¹H NMRスペクトル（代表値の模式スペクトル、割れ幅は見やすいよう拡大）― ピークをドラッグできます</p>
               <div id="exSpec"></div>
               <div class="ex-spec-note" id="exSpecNote">
                 <p>位置と割れ方で考え、詰まったら積分値（ヒント）を開けてください。</p>
                 <details>
                   <summary>詳しい説明を開く</summary>
-                  <p>割れ幅は400 MHz換算（J Hz ÷ 400 = ppm）どおりで、重なり具合も400 MHzで見える姿にそろえ、高さだけ圧縮しています。これは文献の代表値をもとにした模式スペクトルで、帰属は位置・割れ方（開けば積分）からの推定です。実測では溶媒・濃度・温度で位置が動き、重なった芳香族水素のように厳密には分けられないものは、実務では2D NMRなどで確認します。ピークをタップで選び、ラベルを構造の部位へドラッグして全部置いてから、「これで決定」で提出してください。</p>
+                  <p>割れ幅は、本数が数えられるよう見やすい幅に広げて表示しています（本編と同じ扱いで、実際の400 MHzの全範囲表示ではもっと細く潰れて見えます）。位置と積分は代表値どおりで、高さだけ圧縮しています。これは文献の代表値をもとにした模式スペクトルで、帰属は位置・割れ方（開けば積分）からの推定です。実測では溶媒・濃度・温度で位置が動き、重なった芳香族水素のように厳密には分けられないものは、実務では2D NMRなどで確認します。ピークをタップで選び、ラベルを構造の部位へドラッグして全部置いてから、「これで決定」で提出してください。</p>
                 </details>
               </div>
               <button class="ex-btn" id="exIntBtn" type="button" aria-expanded="false">ヒント：積分値を見る</button>
@@ -5506,10 +5506,10 @@ var DICT = {
 "演習の化合物": "Exercise compounds",
 "帰属演習": "Assignment exercises",
 "構造式（炭素は折れ点・端点）― ラベルを部位（破線の丸）へドラッグ、またはタップ": "Structure (carbons are the bends and ends) ― drag a label to a site (dashed circle), or tap",
-"¹H NMRスペクトル（400 MHz・代表値の模式スペクトル）― ピークをドラッグできます": "¹H NMR spectrum (400 MHz, schematic from representative values) ― peaks can be dragged",
+"¹H NMRスペクトル（代表値の模式スペクトル、割れ幅は見やすいよう拡大）― ピークをドラッグできます": "¹H NMR spectrum (schematic from representative values, splitting widened for visibility) ― peaks can be dragged",
 "位置と割れ方で考え、詰まったら積分値（ヒント）を開けてください。": "Think by position and splitting pattern; if stuck, open the integral values (hint).",
 "詳しい説明を開く": "Open the detailed explanation",
-"割れ幅は400 MHz換算（J Hz ÷ 400 = ppm）どおりで、重なり具合も400 MHzで見える姿にそろえ、高さだけ圧縮しています。これは文献の代表値をもとにした模式スペクトルで、帰属は位置・割れ方（開けば積分）からの推定です。実測では溶媒・濃度・温度で位置が動き、重なった芳香族水素のように厳密には分けられないものは、実務では2D NMRなどで確認します。ピークをタップで選び、ラベルを構造の部位へドラッグして全部置いてから、「これで決定」で提出してください。": "Splitting widths follow the 400 MHz conversion (J in Hz ÷ 400 = ppm) and the overlap matches what you would see at 400 MHz; only the heights are compressed. This is a schematic spectrum based on representative literature values, and the assignment is an estimate from position and splitting pattern (and the integral, if opened). In real measurements positions move with solvent, concentration, and temperature, and things that cannot be separated strictly, like overlapping aromatic hydrogens, are confirmed in practice with 2D NMR and the like. Tap to select a peak, drag the labels onto the structure sites, place them all, then submit with \"Decide.\"",
+"割れ幅は、本数が数えられるよう見やすい幅に広げて表示しています（本編と同じ扱いで、実際の400 MHzの全範囲表示ではもっと細く潰れて見えます）。位置と積分は代表値どおりで、高さだけ圧縮しています。これは文献の代表値をもとにした模式スペクトルで、帰属は位置・割れ方（開けば積分）からの推定です。実測では溶媒・濃度・温度で位置が動き、重なった芳香族水素のように厳密には分けられないものは、実務では2D NMRなどで確認します。ピークをタップで選び、ラベルを構造の部位へドラッグして全部置いてから、「これで決定」で提出してください。": "Splitting widths are widened so the lines can be counted (the same treatment as the main chapters; on a real full-range 400 MHz plot they would look much narrower and squashed). Positions and integrals follow the representative values; only the heights are compressed. This is a schematic spectrum based on representative literature values, and the assignment is an estimate from position and splitting pattern (and the integral, if opened). In real measurements positions move with solvent, concentration, and temperature, and things that cannot be separated strictly, like overlapping aromatic hydrogens, are confirmed in practice with 2D NMR and the like. Tap to select a peak, drag the labels onto the structure sites, place them all, then submit with \"Decide.\"",
 "ヒント：積分値を見る": "Hint: show integral values",
 "ヒントを開く": "Open a hint",
 "これで決定": "Decide",
@@ -13460,7 +13460,9 @@ var EX = [
 },
 {
   name: "アスピリン", formula: "C₉H₈O₄", level: "応用", solvent: "CDCl₃",
-  ppm: [12, 0],
+  /* axis cropped to the peaks (COOH 11.2 to acetyl 2.35) so the
+     four crowded aromatic patterns keep countable width */
+  ppm: [11.9, 1.9],
   intro: "芳香族の水素4個が全部違う環境で、1Hずつ4本に分かれます。置換基2つの押し引きで順番を決めてみましょう。",
   hint: "カルボン酸（COOH）は電子吸引基でo/pを低磁場へ、アセトキシ基（–OCOCH₃）は供与基でo/pを高磁場へ（第5章）。端の水素はdd、真ん中の2つはtdっぽくなります（第6章）。",
   mol: { atoms: [["C",3.812,-1.287],["C",2.699,-0.282],["O",3.012,1.185],["O",1.272,-0.744],["C",0.158,0.261],["C",0.472,1.728],["C",-0.642,2.733],["C",-2.069,2.271],["C",-2.383,0.804],["C",-1.269,-0.201],["C",-1.583,-1.668],["O",-0.469,-2.673],["O",-3.01,-2.129]],
@@ -13608,9 +13610,20 @@ function correctCount(s, c) {
 }
 
 /* ----- spectrum drawing ----- */
-/* All exercise spectra are drawn as they would look at 400 MHz:
-   a splitting of J Hz spans J/400 ppm, so close multiplets
-   overlap the way they do on a real 400 MHz spectrum. */
+/* Peak positions and integrals are representative 400 MHz values,
+   but the splitting width is widened schematically (the same
+   treatment as the main chapters: "見やすいよう間隔は広げて表示").
+   At true J/400 ppm spacing on a full-range axis a quartet spans
+   under 3 px and every named multiplicity collapses into what
+   looks like a singlet, so the splitting -- the information the
+   exercise asks the reader to use before opening the integral
+   hint -- would not be on the page at all. exGeom widens each
+   pattern until a J = 7 Hz spacing is about 6.8 px, enforces a
+   minimum gap between adjacent lines (the small J of a dd/td),
+   and caps the half-width against the nearest neighbour so
+   crowded patterns (aspirin's aromatic four) stay separate.
+   Singlet / broad / envelope / toluene-aromatic patterns keep
+   their true width: the aromatic overlap is itself the lesson. */
 function peakLines(p) {
   var s = (p.j || 7) / 400, i, out = [];
   if (p.pat === "s" || p.pat === "br") return [[0, 1]];
@@ -13661,6 +13674,39 @@ function peakLines(p) {
   }
   return p.lines || [[0, 1]];
 }
+var EX_WIDEN = { d: 1, t: 1, q: 1, dd: 1, td: 1, m: 1 };
+/* per-peak drawing geometry in px: widened line offsets from the
+   peak centre, half-spread, and Lorentzian half-width */
+function exGeom(c, pxPerPpm, cxOf) {
+  var k = Math.min(8, Math.max(1, 6.8 / ((7 / 400) * pxPerPpm)));
+  return c.peaks.map(function (p, i) {
+    var widen = !!EX_WIDEN[p.pat];
+    var lines = peakLines(p).map(function (l) {
+      return [-l[0] * pxPerPpm * (widen ? k : 1), l[1]];
+    });
+    if (widen && lines.length > 1) {
+      lines.sort(function (a, b) { return a[0] - b[0]; });
+      for (var j = 1; j < lines.length; j++) {
+        var gap = lines[j][0] - lines[j - 1][0];
+        if (gap < 4.2) lines[j][0] += 4.2 - gap;
+      }
+      var mean = lines.reduce(function (a, l) { return a + l[0]; }, 0) / lines.length;
+      lines = lines.map(function (l) { return [l[0] - mean, l[1]]; });
+      var nearest = Infinity;
+      c.peaks.forEach(function (o, oj) {
+        if (oj !== i) nearest = Math.min(nearest, Math.abs(cxOf(o) - cxOf(p)));
+      });
+      var half = Math.max.apply(null, lines.map(function (l) { return Math.abs(l[0]); }));
+      var cap = Math.max(5, 0.42 * nearest);
+      if (half > cap) lines = lines.map(function (l) { return [l[0] * cap / half, l[1]]; });
+    }
+    return {
+      lines: lines,
+      spread: Math.max.apply(null, lines.map(function (l) { return Math.abs(l[0]); })),
+      w: p.pat === "br" ? 11 : (p.pat === "env" ? 9 : ((p.pat === "m" || p.pat === "tolAr") ? 1.1 : 0.6))
+    };
+  });
+}
 function drawSpec(c, s) {
   var W = 720, H = 292, x0 = 46, x1 = 700, base = 238, top = 30;
   var pMax = c.ppm[0], pMin = c.ppm[1];
@@ -13676,12 +13722,12 @@ function drawSpec(c, s) {
   var heights = raws.map(function (r) {
     return Math.max(30, (base - top - 26) * Math.sqrt(r / rawMax));
   });
+  var geoms = exGeom(c, (x1 - x0) / (pMax - pMin), function (p) { return X(p.d); });
   var out = [];
   /* selected band */
   var sp = c.peaks[s.sel];
   if (sp) {
-    var sLines = peakLines(sp);
-    var sHalf = Math.max(24, (Math.max.apply(null, sLines.map(function (l) { return Math.abs(l[0]); })) ) * (x1 - x0) / (pMax - pMin) + 16);
+    var sHalf = Math.max(20, geoms[s.sel].spread + 10);
     out.push('<rect x="' + n1(X(sp.d) - sHalf) + '" y="24" width="' + n1(sHalf * 2) + '" height="' + (base - 24) + '" fill="#dbeafe" opacity="0.75" rx="6" stroke="#93c5fd" stroke-width="1.6" stroke-dasharray="6 4"/>');
   }
   /* axis + ticks */
@@ -13698,19 +13744,19 @@ function drawSpec(c, s) {
   var letterXs = [];
   var hitAreas = [];
   c.peaks.forEach(function (p, i) {
-    var lines = peakLines(p);
+    var lines = geoms[i].lines;
     var cx = X(p.d);
-    var spreadPx = Math.max.apply(null, lines.map(function (l) { return Math.abs(l[0]); })) * (x1 - x0) / (pMax - pMin);
-    var w = p.pat === "br" ? 11 : (p.pat === "env" ? 9 : ((p.pat === "m" || p.pat === "tolAr") ? 1.1 : 0.9));
+    var spreadPx = geoms[i].spread;
+    var w = geoms[i].w;
     var hMax = heights[i];
     var lineMax = Math.max.apply(null, lines.map(function (l) { return l[1]; }));
-    var xa = Math.max(x0, cx - spreadPx - w * 4), xb = Math.min(x1, cx + spreadPx + w * 4);
+    var margin = w < 2 ? w * 7 : w * 4;
+    var xa = Math.max(x0, cx - spreadPx - margin), xb = Math.min(x1, cx + spreadPx + margin);
     var samples = [], yPeak = 0;
-    for (var px = xa; px <= xb; px += 0.7) {
+    for (var px = xa; px <= xb; px += (w < 1 ? 0.35 : 0.7)) {
       var yv = 0;
       lines.forEach(function (l) {
-        var lx = X(p.d + l[0]);
-        var dx = px - lx;
+        var dx = px - (cx + l[0]);
         yv += (l[1] / lineMax) * w * w / (dx * dx + w * w);
       });
       samples.push([px, yv]);
@@ -13722,7 +13768,7 @@ function drawSpec(c, s) {
     var known = s.submitted;
     var col = known ? COLORS[i % COLORS.length] : (i === s.sel ? "#1d4ed8" : "#33506e");
     out.push('<path d="' + dAttr + "L" + n1(xb) + "," + base + " L" + n1(xa) + "," + base + ' Z" fill="' + col + '" opacity="0.10"/>');
-    out.push('<path d="' + dAttr + '" fill="none" stroke="' + col + '" stroke-width="' + (i === s.sel ? 2.8 : 2.2) + '" stroke-linejoin="round"/>');
+    out.push('<path d="' + dAttr + '" fill="none" stroke="' + col + '" stroke-width="' + (i === s.sel ? 2.5 : 2.0) + '" stroke-linejoin="round"/>');
     /* letter badge: every peak carries its A / B / C ... label in
        its own colour; selected and placed ones are filled (placed
        says nothing about correctness), the rest are outlines */
